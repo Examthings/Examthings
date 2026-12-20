@@ -798,8 +798,7 @@
     </section>
 
        <!-- लाइव डेली क्विज़ सेक्शन -->
-        const QUIZ_DATA = [
-      {
+        
         q: "1. भारतीय संसद के संबंध में निम्नलिखित कथनों पर विचार कीजिए:<br>1. संसद में राष्ट्रपति, लोकसभा और राज्यसभा शामिल होते हैं।<br>2. राष्ट्रपति संसद के किसी भी सदन का सदस्य नहीं होता है।<br>3. संसद की बैठक बुलाने का अधिकार राष्ट्रपति को है।<br>सही कथन कौन-से हैं?",
         opts: ["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "1, 2 और 3"],
         ans: 3
@@ -1647,6 +1646,43 @@
 
     renderPDFs();
     renderArticles();
+  const QUIZ_DATA = [ ... ];
+        function renderQuiz() {
+      const box = document.getElementById("quizBox");
+      if (!box) return;
+      const labels = ["(A)", "(B)", "(C)", "(D)"];
+      box.innerHTML = QUIZ_DATA.map((item, i) => `
+        <div style="background:var(--white); border:1px solid var(--border); border-radius:10px; padding:16px; margin-bottom:16px; box-shadow:0 2px 6px rgba(0,0,0,0.05);">
+          <p style="font-weight:700; font-size:15px; line-height:1.6; margin:0 0 12px 0; color:var(--text);">${item.q}</p>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            ${item.opts.map((opt, j) => `
+              <button onclick="checkAns(this, ${j === item.ans}, ${i})" style="text-align:left; padding:10px 14px; border:1px solid var(--border); border-radius:8px; cursor:pointer; background:var(--bg); color:var(--text); font-size:14px; line-height:1.4;">
+                <strong>${labels[j]}</strong> ${opt}
+              </button>
+            `).join("")}
+          </div>
+          <p id="res-${i}" style="margin:10px 0 0 0; font-size:13px; font-weight:700;"></p>
+        </div>
+      `).join("");
+    }
+
+    function checkAns(btn, isCorrect, qIndex) {
+      const res = document.getElementById("res-" + qIndex);
+      if (isCorrect) {
+        btn.style.background = "#1b6b3a";
+        btn.style.color = "#ffffff";
+        btn.style.borderColor = "#1b6b3a";
+        res.style.color = "#1b6b3a";
+        res.textContent = "✅ सही उत्तर!";
+      } else {
+        btn.style.background = "#b31312";
+        btn.style.color = "#ffffff";
+        btn.style.borderColor = "#b31312";
+        res.style.color = "#b31312";
+        res.textContent = "❌ गलत उत्तर! दोबारा कोशिश करें।";
+      }
+    }
+    renderQuiz();
   </script>
 </body>
 </html>
