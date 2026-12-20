@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>⚡ डेली चैलेंज (BPSC Daily Quiz) - ExamThings</title>
+  <style>
+    :root {
+      --bg: #faf8f5;
+      --card: #ffffff;
+      --text: #1c1917;
+      --muted: #57534e;
+      --border: #e7e5e4;
+      --opt-bg: #f5f3ef;
+      --maroon: #8b1a24;
+      --green-bg: #e6f4ea;
+      --green-border: #1b6b3a;
+      --green-text: #134e2a;
+      --red-bg: #fde8e8;
+      --red-border: #b31312;
+      --red-text: #7f1d1d;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans Devanagari', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    /* टॉप नेविगेशन बार */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--maroon);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-score {
+      font-size: 14px;
+      font-weight: 700;
+      background: #f3f4f6;
+      padding: 5px 11px;
+      border-radius: 20px;
+      color: var(--text);
+    }
+
+    .home-btn {
+      text-decoration: none;
+      background: var(--maroon);
+      color: #ffffff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 20px 14px;
+    }
+
+    /* हेडर सेक्शन */
+    .hero {
+      margin-bottom: 22px;
+    }
+
+    .hero-title {
+      font-size: 26px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 8px;
+    }
+
+    .hero-stats {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .hero-desc {
+      color: var(--muted);
+      font-size: 15px;
+    }
+
+    /* प्रोग्रेस बार */
+    .progress-wrap {
+      width: 100%;
+      height: 7px;
+      background: #e7e5e4;
+      border-radius: 10px;
+      margin-top: 14px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--maroon), #1b6b3a);
+      transition: width 0.35s ease;
+    }
+
+    /* प्रश्न कार्ड */
+    .q-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 22px 0 8px 4px;
+    }
+
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    .q-code {
+      font-weight: 800;
+      color: #292524;
+    }
+
+    .badge-bpsc {
+      background: var(--maroon);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 11px;
+      padding: 3px 9px;
+      border-radius: 20px;
+      letter-spacing: 0.4px;
+    }
+
+    .q-topic {
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 16px;
+      line-height: 1.55;
+    }
+
+    /* विकल्प (Options) */
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opt-btn {
+      width: 100%;
+      text-align: left;
+      background: var(--opt-bg);
+      border: 1.5px solid #e5e2dc;
+      border-radius: 12px;
+      padding: 13px 14px;
+      font-size: 15px;
+      color: var(--text);
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: all 0.2s ease;
+      font-family: inherit;
+    }
+
+    .opt-btn:hover:not(:disabled) {
+      border-color: #a8a29e;
+      background: #efece6;
+    }
+
+    .opt-key {
+      font-weight: 800;
+      min-width: 18px;
+      color: #44403c;
+    }
+
+    .opt-btn.correct {
+      background: var(--green-bg);
+      border-color: var(--green-border);
+      color: var(--green-text);
+      font-weight: 700;
+    }
+
+    .opt-btn.correct .opt-key { color: var(--green-border); }
+
+    .opt-btn.wrong {
+      background: var(--red-bg);
+      border-color: var(--red-border);
+      color: var(--red-text);
+      font-weight: 700;
+    }
+
+    .opt-btn.wrong .opt-key { color: var(--red-border); }
+
+    /* कार्ड के नीचे के बटन */
+    .card-actions {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      gap: 10px;
+    }
+
+    .action-btn {
+      background: transparent;
+      border: 1px solid var(--border);
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: inherit;
+      transition: 0.2s;
+    }
+
+    .action-btn.saved {
+      background: #fef3c7;
+      border-color: #f59e0b;
+      color: #b45309;
+    }
+
+    .action-btn.reveal-btn {
+      color: var(--maroon);
+      border-color: #e2c5c8;
+      background: #fdf2f3;
+    }
+
+    /* छुपा हुआ उत्तर बॉक्स */
+    .answer-box {
+      display: none;
+      margin-top: 14px;
+      padding: 13px 15px;
+      background: #f0fdf4;
+      border-left: 4px solid var(--green-border);
+      border-radius: 8px;
+      font-size: 14.5px;
+      color: #14532d;
+    }
+
+    .answer-box.show {
+      display: block;
+      animation: fadeIn 0.25s ease;
+    }
+
+    .answer-box strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 15px;
+    }
+
+    .exam-tag {
+      margin-top: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #78716c;
+    }
+
+    /* फाइनल बोनस XP कार्ड */
+    .result-card {
+      display: none;
+      margin-top: 26px;
+      background: linear-gradient(135deg, #8b1a24, #4c0d13);
+      color: #ffffff;
+      padding: 22px;
+      border-radius: 16px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(139, 26, 36, 0.25);
+    }
+
+    .result-card.show { display: block; }
+    .result-card h2 { font-size: 22px; margin-bottom: 8px; }
+    .result-card p { font-size: 15px; opacity: 0.95; margin-bottom: 14px; }
+
+    .retry-btn {
+      background: #ffffff;
+      color: var(--maroon);
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="index.html" class="home-btn">← Home</a>
+    <div class="brand-title">⚡ BPSC डेली क्विज़</div>
+    <div class="live-score" id="topScore">0/10 · ✅ 0</div>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <div class="hero-title">
+        <span>⚡ डेली चैलेंज</span>
+        <span class="hero-stats" id="heroScore">0/10 · ✅ 0</span>
+      </div>
+      <p class="hero-desc">आज सबके लिए एक जैसे 10 असली BPSC प्रश्न। हर आधी रात नया सेट। सभी 10 हल करें और बोनस XP पाएँ।</p>
+      <div class="progress-wrap">
+        <div class="progress-fill" id="progressBar"></div>
+      </div>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="result-card" id="resultCard">
+      <h2>🎉 डेली चैलेंज पूरा हुआ!</h2>
+      <p id="resultText"></p>
+      <button class="retry-btn" onclick="location.reload()">🔄 दोबारा अभ्यास करें</button>
+    </div>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        code: "P24-019",
+        topic: "संसद: प्रक्रिया और शक्तियाँ",
+        q: "एक M.P. की सीट को रिक्त घोषित किया जा सकता है, यदि वह सदन से लगातार _____ की अवधि के लिए अनुपस्थित रहता है।",
+        opts: ["6 माह", "2 माह", "3 माह", "एक वर्ष", "उपरोक्त में से कोई नहीं/ उपरोक्त में से एक से अधिक"],
+        ans: 1,
+        exp: "बिना अवकाश 60 दिन (2 माह) अनुपस्थित रहने पर सीट रिक्त घोषित हो सकती है।",
+        exam: "60th to 62nd B.P.S.C. (Pre) 2016"
+      },
+      {
+        code: "P25-002",
+        topic: "बिहार · अस्थायी और विशेष उपबंध (अनु. 370, 371)",
+        q: "निम्नलिखित में से किस राज्य को केंद्र सरकार द्वारा विशेष श्रेणी दर्जा (SCS) कभी प्रदान नहीं किया गया?",
+        opts: ["बिहार", "सिक्किम", "हिमाचल प्रदेश", "जम्मू और कश्मीर", "उपर्युक्त में से कोई नहीं/ उपर्युक्त में से एक से अधिक"],
+        ans: 0,
+        exp: "बिहार लंबे समय से विशेष श्रेणी के दर्जे की माँग करता रहा है, परंतु उसे यह कभी नहीं मिला। सिक्किम, हिमाचल प्रदेश और जम्मू-कश्मीर विशेष श्रेणी के राज्य थे।",
+        exam: "65th B.P.S.C. (Pre) 2019"
+      },
+      {
+        code: "P19-011",
+        topic: "प्रधानमंत्री और मंत्रिपरिषद",
+        q: "संविधान में मंत्रिमंडल शब्द का एक ही बार प्रयोग हुआ है और वह–",
+        opts: ["अनुच्छेद 352 में", "अनुच्छेद 74 में", "अनुच्छेद 356 में", "अनुच्छेद 76 में"],
+        ans: 0,
+        exp: "भारतीय संविधान में 'मंत्रिमंडल' (Cabinet) शब्द का प्रयोग केवल एक बार अनुच्छेद 352(3) में 44वें संशोधन (1978) द्वारा किया गया है।",
+        exam: "41st B.P.S.C. (Pre) 1996"
+      },
+      {
+        code: "P21-004",
+        topic: "उच्चतम न्यायालय",
+        q: "1990 के दशक के उत्तरार्ध में ए.एस. आनंद निम्नलिखित में से किस पद पर थे?",
+        opts: ["नियंत्रक-महालेखापरीक्षक", "भारत के मुख्य न्यायाधीश", "मुख्य सतर्कता आयुक्त", "महान्यायवादी", "उपर्युक्त में से कोई नहीं/उपर्युक्त में से एक से अधिक"],
+        ans: 1,
+        exp: "ए.एस. आनंद 1998 से 2001 तक भारत के मुख्य न्यायाधीश रहे।",
+        exam: "67th B.P.S.C. (Pre) 2021"
+      },
+      {
+        code: "P19-005",
+        topic: "प्रधानमंत्री और मंत्रिपरिषद",
+        q: "राष्ट्रीय रक्षा समिति का प्रमुख कौन होता है?",
+        opts: ["गृह मंत्री", "प्रधानमंत्री", "राष्ट्रपति", "उपराष्ट्रपति"],
+        ans: 1,
+        exp: "प्रधानमंत्री राष्ट्रीय रक्षा समिति के प्रमुख हैं।",
+        exam: "53rd to 55th B.P.S.C. (Pre) 2011"
+      },
+      {
+        code: "P32-006",
+        topic: "विविध और अंतरराष्ट्रीय मामले",
+        q: "अंतरराष्ट्रीय न्यायालय का मुख्यालय कहां है?",
+        opts: ["हेग", "न्यूयॉर्क", "जेनेवा", "पेरिस"],
+        ans: 0,
+        exp: "अंतरराष्ट्रीय न्यायालय (ICJ) का मुख्यालय नीदरलैंड के 'हेग' (The Hague) शहर में स्थित है।",
+        exam: "53rd to 55th B.P.S.C. (Pre) 2011 · U.P.P.C.S. (Pre) 1994"
+      },
+      {
+        code: "P10-016",
+        topic: "भारतीय राज्य की विशेषताएँ और संघवाद",
+        q: "शासन के संसदीय स्वरूप के संबंध में निम्नलिखित में से कौन-सा कथन सही है?",
+        opts: [
+          "विधायिका न्यायपालिका के प्रति उत्तरदायी है",
+          "विधायिका कार्यपालिका के प्रति उत्तरदायी है",
+          "विधायिका और कार्यपालिका स्वतंत्र हैं",
+          "राष्ट्रपति न्यायपालिका के प्रति उत्तरदायी है",
+          "उपर्युक्त में से कोई नहीं/उपर्युक्त में से एक से अधिक"
+        ],
+        ans: 4,
+        exp: "संसदीय शासन प्रणाली में कार्यपालिका (मंत्रिपरिषद) विधायिका के प्रति उत्तरदायी होती है, न कि विधायिका कार्यपालिका के प्रति। अतः विकल्प (E) सही है।",
+        exam: "65th B.P.S.C. (Pre) 2019"
+      },
+      {
+        code: "P17-128",
+        topic: "राष्ट्रपति",
+        q: "श्रीमती प्रतिभा पाटिल का भारतीय गणतंत्र के राष्ट्रपति के रूप में क्रम क्या है?",
+        opts: ["10वां", "11वां", "12वां", "13वां"],
+        ans: 2,
+        exp: "श्रीमती प्रतिभा देवीसिंह पाटिल व्यक्ति के रूप में भारत की 12वीं राष्ट्रपति (2007–2012) थीं।",
+        exam: "48th to 52nd B.P.S.C. (Pre) 2008 · U.P. Lower Sub. (Pre) 2015"
+      },
+      {
+        code: "P41-101",
+        topic: "पंचायती राज और स्थानीय शासन",
+        q: "जिस समिति की अनुशंसा पर देश में ‘पंचायती राज’ लागू किया गया, उसके प्रमुख थे–",
+        opts: ["जीवराज मेहता", "बलवंत राय मेहता", "श्रीमन्नारायण", "जगजीवन राम"],
+        ans: 1,
+        exp: "बलवंत राय मेहता समिति (1957) की सिफारिश पर देश में त्रि-स्तरीय पंचायती राज व्यवस्था लागू की गई।",
+        exam: "47th B.P.S.C. (Pre) 2005 · M.P.P.C.S. (Pre) 1996 · Uttarakhand U.D.A./L.D.A. 2007"
+      },
+      {
+        code: "P14-044",
+        topic: "मूल अधिकार",
+        q: "भारत के संविधान का निम्नलिखित में से कौन-सा अनुच्छेद प्रेस की स्वतंत्रता से संबंधित है?",
+        opts: ["अनुच्छेद 19", "अनुच्छेद 20", "अनुच्छेद 21", "अनुच्छेद 22"],
+        ans: 0,
+        exp: "प्रेस की स्वतंत्रता भारतीय संविधान के अनुच्छेद 19(1)(a) के अंतर्गत 'वाक् एवं अभिव्यक्ति की स्वतंत्रता' में निहित है।",
+        exam: "47th B.P.S.C. (Pre) 2005"
+      }
+    ];
+
+    const LETTERS = ["A", "B", "C", "D", "E"];
+    let attempted = 0;
+    let correctCount = 0;
+    const answeredState = new Array(QUESTIONS.length).fill(false);
+
+    function renderQuiz() {
+      const container = document.getElementById("quizContainer");
+      container.innerHTML = QUESTIONS.map((item, qIdx) => `
+        <div class="q-label">Q${qIdx + 1}</div>
+        <div class="q-card" id="card-${qIdx}">
+          <div class="q-meta">
+            <span class="q-code">${item.code}</span>
+            <span class="badge-bpsc">BPSC</span>
+            <span class="q-topic">${item.topic}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="options" id="opts-${qIdx}">
+            ${item.opts.map((opt, oIdx) => `
+              <button class="opt-btn" onclick="selectOption(${qIdx}, ${oIdx}, this)">
+                <span class="opt-key">${LETTERS[oIdx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join("")}
+          </div>
+          <div class="card-actions">
+            <button class="action-btn" onclick="toggleSave(this)">☆ सहेजें</button>
+            <button class="action-btn reveal-btn" onclick="toggleAnswer(${qIdx})">उत्तर देखें</button>
+          </div>
+          <div class="answer-box" id="ans-${qIdx}">
+            <strong>उत्तर: (${LETTERS[item.ans]}) ${item.opts[item.ans]}</strong>
+            ${item.exp}
+          </div>
+          <div class="exam-tag">${item.exam}</div>
+        </div>
+      `).join("");
+    }
+
+    function selectOption(qIdx, oIdx, btn) {
+      if (answeredState[qIdx]) return;
+      answeredState[qIdx] = true;
+      attempted++;
+
+      const item = QUESTIONS[qIdx];
+      const buttons = document.querySelectorAll(`#opts-${qIdx} .opt-btn`);
+      buttons.forEach(b => b.disabled = true);
+
+      if (oIdx === item.ans) {
+        btn.classList.add("correct");
+        correctCount++;
+      } else {
+        btn.classList.add("wrong");
+        buttons[item.ans].classList.add("correct");
+      }
+
+      document.getElementById(`ans-${qIdx}`).classList.add("show");
+      updateScore();
+    }
+
+    function toggleAnswer(qIdx) {
+      const box = document.getElementById(`ans-${qIdx}`);
+      box.classList.toggle("show");
+    }
+
+    function toggleSave(btn) {
+      btn.classList.toggle("saved");
+      btn.textContent = btn.classList.contains("saved") ? "★ सहेजा गया" : "☆ सहेजें";
+    }
+
+    function updateScore() {
+      const scoreStr = `${attempted}/${QUESTIONS.length} · ✅ ${correctCount}`;
+      document.getElementById("topScore").textContent = scoreStr;
+      document.getElementById("heroScore").textContent = scoreStr;
+      document.getElementById("progressBar").style.width = `${(attempted / QUESTIONS.length) * 100}%`;
+
+      if (attempted === QUESTIONS.length) {
+        const xp = correctCount * 10 + 50;
+        const resultCard = document.getElementById("resultCard");
+        document.getElementById("resultText").textContent =
+          `आपने 10 में से ${correctCount} सही उत्तर दिए और +${xp} बोनस XP अर्जित किए!`;
+        resultCard.classList.add("show");
+      }
+    }
+
+    renderQuiz();
+  </script>
+</body>
+</html>
