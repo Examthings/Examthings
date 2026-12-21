@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>बिहार विशेष करंट अफेयर्स 2026 — BPSC नोट्स | ExamThings</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #e2e8f0;
+      --primary: #146c43;
+      --accent: #8b1a24;
+      --soft-green: #ecfdf5;
+      --soft-blue: #eff6ff;
+      --blue-border: #2563eb;
+      --soft-amber: #fffbeb;
+      --amber-border: #d97706;
+      --soft-red: #fef2f2;
+      --red-border: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 65px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .bar-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0f5132, #146c43 60%, #8b1a24);
+      color: #fff;
+      padding: 20px 16px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(20, 108, 67, 0.18);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 { font-size: 21px; line-height: 1.35; margin-bottom: 6px; }
+    .hero p { font-size: 13.8px; opacity: 0.95; }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 108, 67, 0.12);
+    }
+
+    .toc-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .toc-wrap::-webkit-scrollbar { display: none; }
+
+    .toc-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toc-chip.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .sec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      scroll-margin-top: 115px;
+      display: none;
+    }
+
+    .sec-card.active { display: block; }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--soft-green);
+    }
+
+    .sec-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      min-width: 36px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sec-header h2 { font-size: 17.5px; color: #0f172a; }
+
+    .topic-item {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .topic-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    h3 {
+      font-size: 15.5px;
+      color: var(--accent);
+      margin: 6px 0 7px;
+      padding-left: 9px;
+      border-left: 3.5px solid var(--accent);
+    }
+
+    p, li { font-size: 14.5px; color: #1e293b; }
+    ul { padding-left: 20px; margin-bottom: 8px; }
+    li { margin-bottom: 6px; }
+
+    .static-box, .trap-box, .extra-box {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.8px;
+      margin-top: 7px;
+      border-left: 4px solid;
+    }
+
+    .static-box { background: var(--soft-blue); border-color: var(--blue-border); color: #1e3a8a; }
+    .trap-box { background: var(--soft-red); border-color: var(--red-border); color: #7f1d1d; }
+    .extra-box { background: var(--soft-amber); border-color: var(--amber-border); color: #78350f; }
+
+    .top-float {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="current-affairs.html" class="nav-btn outline">← Current Affairs</a>
+    <div class="bar-title">🗺️ Bihar Special 2026</div>
+    <a href="index.html" class="nav-btn">Home</a>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <span class="hero-badge">🗺️ BPSC विशेष संकलन (जनवरी – दिसंबर 2026)</span>
+      <h1>BPSC बिहार विशेष करंट अफेयर्स — विस्तृत नोट्स</h1>
+      <p>तिमाही-वार (Q1–Q4) सभी 66 बिंदु, संवैधानिक व विधिक संदर्भ, एग्जाम ट्रैप्स और BPSC परीक्षा के अतिरिक्त महत्त्वपूर्ण बिंदु।</p>
+    </div>
+
+    <input type="text" id="biharSearch" class="search-box" placeholder="🔍 कीवर्ड खोजें (जैसे: कैमूर, पटना HC, कजरा, सोन, बजट, GI टैग, नीतीश सेतु, PMFME)...">
+
+    <div class="toc-wrap" role="tablist">
+      <button type="button" class="toc-chip active" data-target="q1">तिमाही 1 (जन–मार्च)</button>
+      <button type="button" class="toc-chip" data-target="q2">तिमाही 2 (अप्रै–जून)</button>
+      <button type="button" class="toc-chip" data-target="q3">तिमाही 3 (जुलाई–सितं)</button>
+      <button type="button" class="toc-chip" data-target="q4">तिमाही 4 (अक्टू–दिसं)</button>
+      <button type="button" class="toc-chip" data-target="extra">📌 BPSC अतिरिक्त</button>
+      <button type="button" class="toc-chip" data-target="all">सभी देखें</button>
+    </div>
+
+    <!-- Q1 -->
+    <section class="sec-card active" id="q1">
+      <div class="sec-header"><span class="sec-num">Q1</span><h2>तिमाही 1: जनवरी – मार्च 2026</h2></div>
+
+      <div class="topic-item">
+        <h3>1. कैमूर बनेगा बिहार का दूसरा टाइगर रिजर्व (January 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> पूर्वी विंध्य पर्वतमाला (कैमूर पठार) में कैमूर और रोहतास जिलों के कुछ हिस्सों में फैले कैमूर वन्यजीव अभयारण्य को बिहार का दूसरा टाइगर रिजर्व बनाने का प्रस्ताव है। NTCA पहले ही सैद्धांतिक स्वीकृति दे चुका था, जिसकी पुष्टि Ministry of Environment ने March 2022 में की; NTCA की तकनीकी समिति ने 2024 में प्रस्ताव पर पुनः विचार किया। बाद में बिहार मंत्रिमंडल ने January 2026 में प्रस्ताव मंजूर किया। अंतिम घोषणा के लिए वन्यजीव (संरक्षण) अधिनियम, 1972 की धारा 38V की वैधानिक प्रक्रिया पूरी करना और राज्य सरकार की अधिसूचना आवश्यक है।</p>
+        <p><strong>संदर्भ:</strong> अभी बिहार का एकमात्र टाइगर रिजर्व पश्चिम चंपारण का वाल्मीकि टाइगर रिजर्व है, जिसकी सीमा नेपाल के चितवन राष्ट्रीय उद्यान से लगती है। कैमूर के पलामू (झारखंड) और संजय दुबरी (MP) के बाघ परिदृश्यों से गलियारे द्वारा जुड़ने की अपेक्षा है।</p>
+        <div class="static-box">
+          <strong>📘 संवैधानिक, विधिक व संरक्षित क्षेत्र संदर्भ:</strong>
+          <ul>
+            <li>सातवीं अनुसूची की समवर्ती सूची में वन व वन्यजीव संरक्षण (प्रविष्टि 17B); अनुच्छेद 48A (DPSP) तथा अनुच्छेद 51A(g) (मूल कर्तव्य)।</li>
+            <li>धारा 38V (NTCA की सिफारिश पर राज्य सरकार की अधिसूचना); NTCA (2006, धारा 38L); Project Tiger (1 April 1973, 9 रिजर्व, पहला जिम कॉर्बेट; भारत में 58 टाइगर रिजर्व, 2022 आकलन 3,682)।</li>
+            <li>वाल्मीकि टाइगर रिजर्व (पश्चिम चंपारण, 1989–90, 18वाँ रिजर्व, 2012 सूची, गंडक/मसान, सोमेश्वर श्रेणी ~880m)। कैमूर अभयारण्य (सबसे बड़ा, कर्मनाशा नदी, तेलहर कुंड, करकटगढ़, अनुपम झील, मुंडेश्वरी मंदिर); ESZ (6 Jan 2026, 523.52 sq km, 252 गाँव)।</li>
+            <li>अन्य: भीमबांध, गौतम बुद्ध, राजगीर, उदयपुर, विक्रमशिला गंगा डॉल्फिन, कंवर झील।</li>
+          </ul>
+        </div>
+        <div class="extra-box"><strong>💡 BPSC अतिरिक्त बिंदु:</strong> बाघों की संख्या में MP, कर्नाटक व उत्तराखंड के बाद बिहार की स्थिति और वन्यजीव गलियारों के महत्व पर ध्यान दें।</div>
+        <div class="trap-box"><strong>⚠️ Exam Traps:</strong> मंत्रिमंडल ने केवल प्रस्ताव मंजूर किया; NTCA सिफारिश करता है, अधिसूचना राज्य सरकार जारी करती है।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>2. न्यायमूर्ति संगम कुमार साहू बने पटना उच्च न्यायालय के 47वें मुख्य न्यायाधीश (January 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> पूर्व में Orissa High Court के न्यायाधीश रहे न्यायमूर्ति संगम कुमार साहू को राज्यपाल आरिफ मोहम्मद खान ने Patna High Court के 47वें मुख्य न्यायाधीश की शपथ दिलाई। उन्होंने न्यायमूर्ति पी. बी. बजंत्री (46वें) का स्थान लिया; न्यायमूर्ति सुधीर सिंह 6 January 2026 तक कार्यवाहक मुख्य न्यायाधीश रहे। राष्ट्रपति द्रौपदी मुर्मू ने 2 और न्यायाधीशों (रितेश कुमार और प्रवीण कुमार) की नियुक्ति की, जिससे कार्यरत संख्या 36 हुई।</p>
+        <div class="static-box"><strong>📘 संवैधानिक व न्यायिक पृष्ठभूमि:</strong> अनुच्छेद 214, 216, 217 (62 वर्ष), 219 (राज्यपाल द्वारा शपथ), 223, 226, 227, 231। न्यायाधीश मामले (1981, 1993, 1998); NJAC (99वाँ संशोधन) निरस्त। Patna High Court स्थापना 3 February 1916।</div>
+        <div class="trap-box"><strong>⚠️ Exam Traps:</strong> शपथ राज्यपाल दिलाते हैं, नियुक्ति राष्ट्रपति करते हैं। 2026 बदलाव: साहू (47वें) → मीनाक्षी मदन राय (48वीं, 5 June–11 July) → वी. कामेश्वर राव (49वें, 13 Sept से); बीच में सुधीर सिंह कार्यवाहक।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>3. कजरा (लखीसराय) सौर और बैटरी भंडारण परियोजना चालू (January 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> लखीसराय में BSPGCL द्वारा क्रियान्वित कजरा सौर व बैटरी ऊर्जा भंडारण परियोजना का चरण I चालू: 185 MW सौर क्षमता + 254 MWh LiFePO4 बैटरी भंडारण (132 kV लाइन)। पूर्ण परियोजना 301 MW सौर + 495 MWh; चरण II (116 MW + 241 MWh) January 2027 तक।</p>
+        <div class="static-box"><strong>📘 संदर्भ:</strong> बिजली समवर्ती सूची (प्रविष्टि 38); BESS (LiFePO4), VGF योजना (Sept 2023); पंचामृत लक्ष्य; BSEB पुनर्गठन (BSPHCL, BSPGCL, BSPTCL, NBPDCL, SBPDCL, BREDA)।</div>
+        <div class="trap-box"><strong>⚠️ Exam Traps:</strong> MW (शक्ति) व MWh (ऊर्जा) में अंतर; चरण I (185 MW + 254 MWh) व कुल (301 MW + 495 MWh)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>4. सोन नदी जल-बँटवारे पर झारखंड से MoU; इंद्रपुरी जलाशय (January &amp; August 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> बाणसागर समझौते (1973) में 7.75 MAF में से बिहार को 5.75 MAF और झारखंड को 2.0 MAF। 31 August 2026 को औपचारिक MoU; इंद्रपुरी जलाशय (कदवन बाँध) का रास्ता साफ, दक्षिण-पश्चिम बिहार के 8 जिलों को लाभ।</p>
+        <div class="static-box"><strong>📘 संदर्भ:</strong> अनुच्छेद 262, 263; Eastern Zonal Council; सोन (अमरकंटक → गंगा, सहायक रिहंद व उत्तरी कोयल)।</div>
+        <div class="trap-box"><strong>⚠️ Exam Traps:</strong> क्षेत्रीय परिषदें संवैधानिक नहीं; अनुच्छेद 262 व 263 भिन्न।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>5. मुख्यमंत्री नीतीश कुमार की समृद्धि यात्रा (January 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> बेतिया से शुरू; चरण 1 (16–24 January 2026), 9 जिलों में चलकर वैशाली में समाप्त। पहले दिन 125 शिलान्यास (₹153 करोड़) व 36 उद्घाटन (₹29 करोड़); गोपालगंज में ₹316 करोड़ की 40 योजनाएँ।</p>
+        <div class="static-box"><strong>📘 संदर्भ:</strong> चंपारण सत्याग्रह (1917), वैशाली (वज्जि संघ, द्वितीय बौद्ध संगीति)।</div>
+        <div class="trap-box"><strong>⚠️ Exam Traps:</strong> भारत में पहला सत्याग्रह चंपारण (1917); सर्वप्रथम दक्षिण अफ्रीका (1906)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>6. 14वीं एकीकृत रेटिंग में बिहार की DISCOMs को "A" ग्रेड (January 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> PFC की 14वीं रेटिंग में NBPDCL व SBPDCL को "A" ग्रेड; 2024–25 में AT&amp;C हानि 15.54%; स्मार्ट प्रीपेड मीटर हेतु Digitech Awards में स्वर्ण।</p>
+        <div class="trap-box"><strong>⚠️ Exam Traps:</strong> रेटिंग PFC प्रकाशित करता है; बिहार में 2 DISCOMs।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>7. मुख्यमंत्री महिला रोजगार योजना: दूसरी किस्त मंजूर (January 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> February 2026 से दूसरी किस्त; DBT से ₹10,000 (1.56 करोड़+ महिलाएँ), प्रदर्शन पर ₹2 लाख तक अतिरिक्त।</p>
+        <div class="static-box"><strong>📘 संदर्भ:</strong> JEEVIKA (2006), DAY-NRLM (2011), लखपति दीदी।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>8. बिहार विधानमंडल का बजट सत्र; बिहार बजट 2026–27 और आर्थिक सर्वेक्षण (February 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 2 Feb को 20वाँ आर्थिक सर्वेक्षण; 3 Feb को बजट 2026–27 (₹3,47,589.76 करोड़)। GSDP वृद्धि 8.6% (स्थिर) / 13.1% (चालू); प्रति व्यक्ति GSDP ₹76,490; राजकोषीय घाटा लक्ष्य 3%।</p>
+        <div class="static-box"><strong>📘 संदर्भ:</strong> अनुच्छेद 202, 198, 207, 176, 169; विधानसभा 243, विधान परिषद 75।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>9. केंद्रीय बजट में बिहार: पटना जहाज-मरम्मत केंद्र और वाराणसी-सिलीगुड़ी हाई-स्पीड रेल (February 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> NW-1 के लिए पटना में जहाज-मरम्मत व्यवस्था; 7 HSR गलियारों में वाराणसी-सिलीगुड़ी; 16वें वित्त आयोग में बिहार का हिस्सा 9.95%।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>10. बिहार में नई चीनी मिलों की योजना: 25 जिलों में भूमि माँगी गई (February 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 25 जिलों के DMs को भूमि खोजने के निर्देश; रैयाम व सकरी; सात निश्चय-3 का हिस्सा।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>11. अंतिम सशस्त्र माओवादी कमांडर के आत्मसमर्पण के बाद बिहार "नक्सल-मुक्त" घोषित (February 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> सुरेश कोड़ा उर्फ मुस्तकीम का मुंगेर में आत्मसमर्पण; ₹3 लाख इनाम + ₹5 लाख प्रोत्साहन।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>12. बिहार सेमीकंडक्टर नीति 2026 (February 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> पहली सेमीकंडक्टर नीति (29 Jan 2026); ₹100 करोड़ लागत पर ₹1/एकड़ भूमि; लक्ष्य ₹25,000 करोड़ निवेश।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>13. मंत्रिमंडल ने सोनपुर ग्रीनफील्ड अंतरराष्ट्रीय हवाई अड्डे (सारण) को मंजूरी दी (February 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 20 Feb को ~4,200 एकड़ पर मंजूरी (₹1,302 करोड़ भूमि अधिग्रहण, लक्ष्य 2030)।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>14. लेफ्टिनेंट जनरल (सेवानिवृत्त) सैयद अता हसनैन बने बिहार के 43वें राज्यपाल (March 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 5 March को नियुक्ति, 14 March को शपथ (मुख्य न्यायाधीश संगम कुमार साहू ने दिलाई); अनुच्छेद 153–159।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>15. नीतीश कुमार राज्यसभा के लिए निर्वाचित; मुख्यमंत्री का रिकॉर्ड कार्यकाल समाप्त (March 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 16 March को मतदान; April 2026 में पद छोड़ा; अनुच्छेद 80, 83(1); बिहार में राज्यसभा 16 सीटें।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>16. बिहार दिवस 2026: 114वाँ स्थापना दिवस, विषय "उन्नत बिहार, उज्ज्वल बिहार" (March 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 22 March 2026 (22–24 March, गांधी मैदान); 38 जिले, 9 प्रमंडल, ~94,163 sq km।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>17. Supreme Court ने बिहार का 2015 का सिन्हा लाइब्रेरी अधिग्रहण कानून निरस्त किया (March 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 10 March 2026 (Anurag Krishna Sinha v. State of Bihar); अनुच्छेद 14 व 300A।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>18. राजकोषीय स्वास्थ्य सूचकांक 2026: बिहार 12वें स्थान पर, "Performer" (March 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 18 बड़े राज्यों में 30.9 अंक के साथ 12वाँ (ओडिशा प्रथम); FRBM अधिनियम।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>19. Officers Training Academy, गया से 281 अधिकारी कमीशन प्राप्त (March 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 7 March 2026 को 281 कैडेट (253 पुरुष, 28 महिलाएँ)।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>20. दरभंगा हवाई अड्डे की सुरक्षा CISF को; पटना ताज होटल PPP (March 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> दरभंगा सुरक्षा CISF को; बाँकीपुर में 500 कमरों का Taj होटल PPP; नेपाल सीमा SSB।</p>
+      </div>
+    </section>
+
+    <!-- Q2 -->
+    <section class="sec-card" id="q2">
+      <div class="sec-header"><span class="sec-num">Q2</span><h2>तिमाही 2: अप्रैल – जून 2026</h2></div>
+
+      <div class="topic-item"><h3>21. सम्राट चौधरी ने बिहार के पहले BJP मुख्यमंत्री के रूप में शपथ ली (April 2026)</h3><p><strong>मुख्य तथ्य:</strong> 15 April को 24वें CM की शपथ; विजय कुमार चौधरी व बिजेंद्र प्रसाद यादव उपमुख्यमंत्री; अनुच्छेद 163–164।</p></div>
+      <div class="topic-item"><h3>22. बिहार AI मिशन, संशोधित EV योजना और वैशाली में NIFTEM को मंत्रिमंडल की मंजूरी (May 2026)</h3><p><strong>मुख्य तथ्य:</strong> 13 May को मंजूरी; वैशाली में NIFTEM हेतु 100 एकड़ भूमि; DA 58% → 60%।</p></div>
+      <div class="topic-item"><h3>23. बिहार मंत्रिपरिषद का 35 सदस्यों तक विस्तार (May 2026)</h3><p><strong>मुख्य तथ्य:</strong> अनुच्छेद 164(1A) के अनुसार अधिकतम 36 (243 का 15%)।</p></div>
+      <div class="topic-item"><h3>24. बिहार को 3 नए GI टैग: पत्थरकट्टी शिल्प, बावन बूटी और पिड़िया चित्रकला (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> पत्थरकट्टी (गया), बावन बूटी (नालंदा), पिड़िया (भोजपुर)।</p></div>
+      <div class="topic-item"><h3>25. न्यायमूर्ति मीनाक्षी मदन राय Patna High Court की मुख्य न्यायाधीश नियुक्त (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> 5 June को 48वीं मुख्य न्यायाधीश की शपथ; 11 July को सेवानिवृत्त।</p></div>
+      <div class="topic-item"><h3>26. मत्स्य क्षेत्र को बढ़ावा: भोजपुर में एकीकृत एक्वा पार्क और पटना में NFDB क्षेत्रीय केंद्र (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> वनासुर (भोजपुर) में ₹31.21 करोड़ एक्वा पार्क; उत्पादन 10.2 लाख टन+।</p></div>
+      <div class="topic-item"><h3>27. खिजरसराय (गया) में MSME प्रौद्योगिकी केंद्र और नए औद्योगिक क्षेत्र (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> ₹170 करोड़ MSME केंद्र; सहरसा, पूर्णिया, कैमूर में औद्योगिक क्षेत्र; समस्तीपुर मेगा पार्क।</p></div>
+      <div class="topic-item"><h3>28. बिहार राज्य फसल सहायता योजना का स्थान PMFBY लेगी; VB-G RAM G अपनाया (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> रबी 2026–27 से PMFBY; VB-G RAM G (125 दिन कार्य)।</p></div>
+      <div class="topic-item"><h3>29. CBSE पाठ्यक्रम में मैथिली; ज्ञान भारतम् के अंतर्गत वैशाली की पांडुलिपियाँ (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> 2026–27 से CBSE में मैथिली (8वीं अनुसूची); पातेपुर मठ से 52 पांडुलिपियाँ।</p></div>
+      <div class="topic-item"><h3>30. वाल्मीकि टाइगर रिजर्व: हेली-पर्यटन, रिकॉर्ड पर्यटक और थारू होमस्टे (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> पर्यटक 6.2 लाख+; हेली-पर्यटन; थारू होमस्टे; राजगीर ईको-रिसॉर्ट।</p></div>
+      <div class="topic-item"><h3>31. विरासत चर्चा में: विष्णुपद मंदिर, मलमास मेला, कोईलवर पुल, बोधगया में म्यांमार राष्ट्रपति (May–June 2026)</h3><p><strong>मुख्य तथ्य:</strong> विष्णुपद मंदिर (फल्गु), मलमास मेला (राजगीर), कोईलवर पुल (1862), म्यांमार राष्ट्रपति यात्रा।</p></div>
+            <div class="topic-item"><h3>32. बिहार के युवा चर्चा में: वैभव सूर्यवंशी (IPL Orange Cap) और JEE Advanced टॉपर (June–November 2026)</h3><p><strong>मुख्य तथ्य:</strong> वैभव सूर्यवंशी (776 रन), शुभम कुमार (AIR 1), पीयूष राज।</p></div>
+      <div class="topic-item"><h3>33. भारत का पहला AI-आधारित साइबर हेल्पलाइन कॉल सेंटर (Bihar Police) (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> CCSU द्वारा संचालित; 1930 व I4C से जुड़ा।</p></div>
+      <div class="topic-item"><h3>34. बिहार में अवसंरचना: एलिवेटेड सड़क, राम-जानकी गलियारा, गंगा पुल, नई रेल लाइन (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> दानापुर-बिहटा एलिवेटेड, राम-जानकी गलियारा, महात्मा गांधी सेतु समानांतर पुल।</p></div>
+      <div class="topic-item"><h3>35. पटना स्मार्ट सिटी परियोजनाएँ और पश्चिम चंपारण में CBG संयंत्र (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> मीठापुर CSC, JP Ganga Path Riverfront, कुमारबाग CBG संयंत्र।</p></div>
+      <div class="topic-item"><h3>36. शासन: नए महाधिवक्ता, भूमि नियम और स्कूल वर्दी (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> एस. डी. संजय महाधिवक्ता (अनुच्छेद 165); भूमि हस्तांतरण सीमा।</p></div>
+      <div class="topic-item"><h3>37. चीनी और खेल: मिलें फिर खुलेंगी, डुमरी स्पोर्ट्स सिटी (June 2026)</h3><p><strong>मुख्य तथ्य:</strong> डुमरी स्पोर्ट्स सिटी (बक्सर, ₹574 करोड़); तेलकप (रोहतास) को 2nd पुरस्कार।</p></div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="sec-card" id="q3">
+      <div class="sec-header"><span class="sec-num">Q3</span><h2>तिमाही 3: जुलाई – सितंबर 2026</h2></div>
+
+      <div class="topic-item"><h3>38. Patna High Court में एक वर्ष में 3 मुख्य न्यायाधीश (July–September 2026)</h3><p><strong>मुख्य तथ्य:</strong> सुधीर सिंह कार्यवाहक; 13 Sept को वी. कामेश्वर राव 49वें मुख्य न्यायाधीश।</p></div>
+      <div class="topic-item"><h3>39. बिहार का प्रथम अनुपूरक बजट और MSME नीति 2026 (July–October 2026)</h3><p><strong>मुख्य तथ्य:</strong> प्रथम अनुपूरक बजट (₹87,383.43 करोड़); MSME नीति 2026 (BEIN से 1 करोड़ MSME)।</p></div>
+      <div class="topic-item"><h3>40. लसीका फाइलेरिया: बिहार अपना पहला संचरण आकलन सर्वेक्षण उत्तीर्ण (July 2026)</h3><p><strong>मुख्य तथ्य:</strong> TAS-1 पार (57 में 55 इकाइयाँ); लक्ष्य 2027।</p></div>
+      <div class="topic-item"><h3>41. नए हवाई अड्डे और सड़कें: अजगैबीनाथ धाम, बक्सर-भागलपुर एक्सप्रेसवे, कच्ची दरगाह-बिदुपुर पुल (July 2026)</h3><p><strong>मुख्य तथ्य:</strong> सुल्तानगंज हवाई अड्डा, बक्सर-भागलपुर एक्सप्रेसवे, नीतीश सेतु।</p></div>
+      <div class="topic-item"><h3>42. समुद्र मार्ग से मिथिला मखाने का निर्यात; मिथिला बागवानी क्लस्टर (August 2026)</h3><p><strong>मुख्य तथ्य:</strong> मिथिला मखाना (GI 2022) ऑस्ट्रेलिया निर्यात; National Makhana Board।</p></div>
+      <div class="topic-item"><h3>43. एक दिन में 211 नए डिग्री कॉलेज; शिक्षा सुधार (September 2026)</h3><p><strong>मुख्य तथ्य:</strong> 211 अंगीभूत कॉलेज (272 से 483); Google India-SCERT MoU।</p></div>
+      <div class="topic-item"><h3>44. बिहार बाढ़ 2026 और फरक्का संधि का नवीनीकरण (September–December 2026)</h3><p><strong>मुख्य तथ्य:</strong> 11 जिलों के ~19.57 लाख प्रभावित; 1996 गंगा जल संधि नवीनीकरण वार्ता।</p></div>
+      <div class="topic-item"><h3>45. Bihar Police: दंगा-रोधी बल, सामुदायिक पुलिसिंग और संशोधित CBI सहमति (September 2026)</h3><p><strong>मुख्य तथ्य:</strong> 49 कंपनियाँ, 100 फास्ट-ट्रैक अदालतें, CBI सहमति संशोधन।</p></div>
+      <div class="topic-item"><h3>46. बिहार चर्चा में: NFHS-6 में सुधार, स्वच्छ वायु सर्वेक्षण, दरभंगा के वैज्ञानिक के नेतृत्व में ISRO का EOS-05 (September 2026)</h3><p><strong>मुख्य तथ्य:</strong> पटना 16वाँ; EOS-05 निदेशक इम्तियाज अहमद (दरभंगा)।</p></div>
+      <div class="topic-item"><h3>47. संस्कृति और खेल: "काकोरी" को राष्ट्रीय पुरस्कार; संजय मिश्रा; East Zone ने Duleep Trophy जीती (September 2026)</h3><p><strong>मुख्य तथ्य:</strong> 72वें राष्ट्रीय फिल्म पुरस्कार; East Zone (ईशान किशन) विजेता।</p></div>
+      <div class="topic-item"><h3>48. महिलाएँ और किसान: समृद्ध महिला समृद्ध बिहार, ड्रोन किराया केंद्र, फ्रोजन सीमेन स्टेशन (September 2026)</h3><p><strong>मुख्य तथ्य:</strong> ~₹600 करोड़ सहायता, 480 ड्रोन केंद्र, लखीसराय सीमेन स्टेशन।</p></div>
+      <div class="topic-item"><h3>49. विरासत: मुंगेर का 700 वर्ष पुराना बरगद; महावीर मंदिर; विक्रमशिला का पुनरुद्धार (July 2026)</h3><p><strong>मुख्य तथ्य:</strong> मुंगेर बरगद ~700 वर्ष, विक्रमशिला आधुनिकीकरण, 83 km मरीन ड्राइव।</p></div>
+      <div class="topic-item"><h3>50. लखीसराय के अशोक धाम में भगदड़ (August 2026)</h3><p><strong>मुख्य तथ्य:</strong> 17 Aug 2026 को कम-से-कम 7 मृत्यु; NDMA दिशानिर्देश।</p></div>
+      <div class="topic-item"><h3>51. Patna High Court ने राज्यभर में ध्वनि प्रदूषण पर नियंत्रण का आदेश दिया (August 2026)</h3><p><strong>मुख्य तथ्य:</strong> Surendra Prasad v. State of Bihar; ध्वनि प्रदूषण नियम, 2000।</p></div>
+    </section>
+
+    <!-- Q4 -->
+    <section class="sec-card" id="q4">
+      <div class="sec-header"><span class="sec-num">Q4</span><h2>तिमाही 4: अक्टूबर – दिसंबर 2026</h2></div>
+
+      <div class="topic-item"><h3>52. Rising Bihar Investor Summit, पटना (October 2026)</h3><p><strong>मुख्य तथ्य:</strong> 1 Oct को खरीद में 25% वरीयता; ₹3.88 लाख करोड़ राजमार्ग परियोजनाएँ।</p></div>
+      <div class="topic-item"><h3>53. ऊर्जा को बढ़ावा: पीरपैंती संयंत्र दोगुना, हरित हाइड्रोजन नीति, ₹1.88 लाख करोड़ की योजना (October–November 2026)</h3><p><strong>मुख्य तथ्य:</strong> पीरपैंती 4,800 MW; हरित हाइड्रोजन नीति 2026; 5 MoUs (₹1.72 लाख करोड़)।</p></div>
+      <div class="topic-item"><h3>54. नीतीश सेतु: कच्ची दरगाह-बिदुपुर पुल का उद्घाटन (November 2026)</h3><p><strong>मुख्य तथ्य:</strong> 21 Nov 2026 को समर्पित (~19.7 km कुल)।</p></div>
+      <div class="topic-item"><h3>55. पुलिस और शासन सुधार; पहली महिला कार्यवाहक DGP (July–November 2026)</h3><p><strong>मुख्य तथ्य:</strong> 4 जोन; प्रीता वर्मा कार्यवाहक DGP; विनय कुमार मुख्य सूचना आयुक्त।</p></div>
+      <div class="topic-item"><h3>56. बिहार मंत्रिमंडल: नए विश्वविद्यालय, आर्थिक सलाहकार परिषद, e-Cabinet (September–November 2026)</h3><p><strong>मुख्य तथ्य:</strong> Maa Sita Women's University, Ramdhari Singh Dinkar University, e-Cabinet, DA 63%।</p></div>
+      <div class="topic-item"><h3>57. रैयती भूमि क्रय नीति, 2026 और उपग्रह टाउनशिप (October–November 2026)</h3><p><strong>मुख्य तथ्य:</strong> आपसी सहमति से खरीद; पाटलिपुत्र Fin-Tech City।</p></div>
+      <div class="topic-item"><h3>58. विरासत: केसरिया का रानीवास टीला राष्ट्रीय महत्त्व का; बिहार संग्रहालय की रैंकिंग (November 2026)</h3><p><strong>मुख्य तथ्य:</strong> 71वाँ स्मारक; Bihar Museum विश्व में 9वाँ, एशिया में 1st।</p></div>
+      <div class="topic-item"><h3>59. वाल्मीकि टाइगर रिजर्व: गिद्ध केंद्र और गैंडा योजना (October 2026)</h3><p><strong>मुख्य तथ्य:</strong> गोनौली में गिद्ध संरक्षण; बाघिन T138 बक्सा टाइगर रिजर्व भेजी गई।</p></div>
+      <div class="topic-item"><h3>60. JEEVIKA के 20 वर्ष पूरे (October 2026)</h3><p><strong>मुख्य तथ्य:</strong> 13.06 लाख+ SHG, ~1.81 करोड़ परिवार।</p></div>
+      <div class="topic-item"><h3>61. चर्चा में बिहार के व्यक्ति (October–November 2026)</h3><p><strong>मुख्य तथ्य:</strong> भावना कंठ, प्रमोद भगत, मनीषा श्रीवास्तव, वैभव सूर्यवंशी।</p></div>
+      <div class="topic-item"><h3>62. WHO Global TB Report 2026: भारत की TB मृत्यु दर 38% घटी; NSS ऋण और कृषि सर्वेक्षण (November 2026)</h3><p><strong>मुख्य तथ्य:</strong> 2015–2025 में 38% कमी; उपचार सफलता 94%।</p></div>
+      <div class="topic-item"><h3>63. पटना ने बिहार का पहला नगरपालिका बॉन्ड NSE पर सूचीबद्ध किया (November 2026)</h3><p><strong>मुख्य तथ्य:</strong> ₹199.99 करोड़; 10 Nov 2026 को NSE सूचीकरण।</p></div>
+      <div class="topic-item"><h3>64. पावापुरी महोत्सव में महावीर का 2,552वाँ निर्वाण (November 2026)</h3><p><strong>मुख्य तथ्य:</strong> नालंदा के पावापुरी महोत्सव में 2,552वाँ निर्वाण दिवस।</p></div>
+      <div class="topic-item"><h3>65. दरभंगा हवाई अड्डे का नाम विद्यापति हवाई अड्डा करने का प्रस्ताव (November 2026)</h3><p><strong>मुख्य तथ्य:</strong> 22 Nov 2026 को प्रस्ताव; Union Cabinet की मंजूरी अपेक्षित।</p></div>
+      <div class="topic-item"><h3>66. बिहार में PMFME: 24,692 खाद्य इकाइयों को ₹1,595 करोड़ ऋण (December 2026)</h3><p><strong>मुख्य तथ्य:</strong> 24,692 इकाइयों को ₹1,595 करोड़ ऋण; अवधि 31 March 2027 तक।</p></div>
+    </section>
+
+    <!-- EXTRA -->
+    <section class="sec-card" id="extra">
+      <div class="sec-header"><span class="sec-num">📌</span><h2>BPSC परीक्षा के लिए अतिरिक्त महत्त्वपूर्ण बिंदु</h2></div>
+      <div class="extra-box">
+        <ul>
+          <li><strong>राज्य पुनर्गठन व शासन संक्रमण (2025–26):</strong> सात निश्चय-3, नेतृत्व परिवर्तन (नीतीश कुमार राज्यसभा, सम्राट चौधरी CM) Prelims व Mains दोनों के लिए अहम।</li>
+          <li><strong>संवैधानिक अनुच्छेद त्वरित रिवीजन:</strong> 80, 153–159, 163–164, 165/177, 169, 176, 198/207, 202/204–206, 214–231, 262–263, 280, 300A।</li>
+          <li><strong>पर्यावरण, जलवायु व आपदा प्रबंधन:</strong> कैमूर ESZ, सोन जल MoU, फरक्का संधि (1996), पीरपैंती 4,800 MW, हरित हाइड्रोजन नीति 2026।</li>
+          <li><strong>आर्थिक व सामाजिक संकेतक:</strong> GSDP वृद्धि (8.6% / 13.1%), प्रति व्यक्ति GSDP (₹76,490), AT&amp;C (15.54%), FHI 2026 (12वाँ), NFHS-6, पटना म्युनिसिपल बॉन्ड।</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <button class="top-float" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Top">↑</button>
+
+  <script>
+    const chips = document.querySelectorAll(".toc-chip");
+    const sections = document.querySelectorAll(".sec-card");
+    const topics = document.querySelectorAll(".topic-item");
+    const searchInput = document.getElementById("biharSearch");
+
+    function showTab(target) {
+      chips.forEach(c => c.classList.toggle("active", c.dataset.target === target));
+      sections.forEach(sec => sec.classList.toggle("active", target === "all" || sec.id === target));
+      topics.forEach(t => t.style.display = "");
+      if (searchInput.value.trim() !== "") searchInput.dispatchEvent(new Event("input"));
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    chips.forEach(chip => chip.addEventListener("click", () => showTab(chip.dataset.target)));
+
+    searchInput.addEventListener("input", function () {
+      const q = this.value.trim().toLowerCase();
+      if (!q) {
+        topics.forEach(t => t.style.display = "");
+        return;
+      }
+      sections.forEach(sec => sec.classList.add("active"));
+      topics.forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(q) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
