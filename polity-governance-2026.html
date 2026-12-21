@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>राजव्यवस्था और शासन (Polity &amp; Governance) 2026 | ExamThings</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --border: #e2e8f0;
+      --primary: #146c43;
+      --accent: #8b1a24;
+      --soft-green: #ecfdf5;
+      --soft-blue: #eff6ff;
+      --blue-border: #2563eb;
+      --soft-amber: #fffbeb;
+      --amber-border: #d97706;
+      --soft-red: #fef2f2;
+      --red-border: #dc2626;
+      --soft-purple: #f5f3ff;
+      --purple-border: #7c3aed;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.7;
+      padding-bottom: 65px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 10px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .bar-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .container {
+      max-width: 880px;
+      margin: 0 auto;
+      padding: 14px 12px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #4c1d95, #6d28d9 60%, #146c43);
+      color: #fff;
+      padding: 20px 16px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 6px 18px rgba(76, 29, 149, 0.18);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .hero h1 { font-size: 21px; line-height: 1.35; margin-bottom: 6px; }
+    .hero p { font-size: 13.8px; opacity: 0.95; }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--purple-border);
+      box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+    }
+
+    .toc-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 14px;
+      scrollbar-width: none;
+    }
+    .toc-wrap::-webkit-scrollbar { display: none; }
+
+    .toc-chip {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toc-chip.active {
+      background: #5b21b6;
+      color: #fff;
+      border-color: #5b21b6;
+    }
+
+    .sec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      scroll-margin-top: 115px;
+      display: none;
+    }
+
+    .sec-card.active { display: block; }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 12px;
+      border-bottom: 2px solid var(--soft-purple);
+    }
+
+    .sec-num {
+      background: #5b21b6;
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      min-width: 36px;
+      height: 28px;
+      padding: 0 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sec-header h2 { font-size: 17.5px; color: #0f172a; }
+
+    .topic-item {
+      padding: 12px 0;
+      border-bottom: 1px dashed var(--border);
+    }
+    .topic-item:last-child { border-bottom: none; padding-bottom: 0; }
+
+    h3 {
+      font-size: 15.5px;
+      color: var(--accent);
+      margin: 6px 0 7px;
+      padding-left: 9px;
+      border-left: 3.5px solid var(--accent);
+    }
+
+    p, li { font-size: 14.5px; color: #1e293b; }
+    ul { padding-left: 20px; margin-bottom: 8px; }
+    li { margin-bottom: 6px; }
+
+    .static-box, .trap-box, .trick-box, .extra-box {
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 13.8px;
+      margin-top: 7px;
+      border-left: 4px solid;
+    }
+
+    .static-box { background: var(--soft-blue); border-color: var(--blue-border); color: #1e3a8a; }
+    .trap-box { background: var(--soft-red); border-color: var(--red-border); color: #7f1d1d; }
+    .trick-box { background: var(--soft-green); border-color: var(--primary); color: #064e3b; }
+    .extra-box { background: var(--soft-amber); border-color: var(--amber-border); color: #78350f; }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin: 10px 0 16px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 480px; }
+    th { background: #f1f5f9; color: #0f172a; text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--border); }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    tr:nth-child(even) td { background: #fafafa; }
+
+    .top-float {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="current-affairs.html" class="nav-btn outline">← Current Affairs</a>
+    <div class="bar-title">🏛️ Polity &amp; Governance 2026</div>
+    <a href="index.html" class="nav-btn">Home</a>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <span class="hero-badge">🏛️ वार्षिक समसामयिकी संकलन (2026)</span>
+      <h1>राजव्यवस्था और शासन (Polity &amp; Governance) — मास्टर रिवीजन नोट्स</h1>
+      <p>BPSC / UPPCS / UPSC PYQ पैटर्न के अनुसार संकलित — तिमाही-वार (Q1–Q4) सभी 48 बिंदु, Static GK, एग्जाम ट्रैप और रिवीजन सारणी।</p>
+    </div>
+
+    <input type="text" id="politySearch" class="search-box" placeholder="🔍 कीवर्ड खोजें (जैसे: VB-G RAM G, 107वाँ, UCC, जनगणना, केरलम, FNTA, EPFO)...">
+
+    <div class="toc-wrap" role="tablist">
+      <button type="button" class="toc-chip active" data-target="q1">तिमाही 1 (जन–मार्च)</button>
+      <button type="button" class="toc-chip" data-target="q2">तिमाही 2 (अप्रै–जून)</button>
+      <button type="button" class="toc-chip" data-target="q3">तिमाही 3 (जुलाई–सितं)</button>
+      <button type="button" class="toc-chip" data-target="q4">तिमाही 4 (अक्टू–दिसं)</button>
+      <button type="button" class="toc-chip" data-target="tables">📊 सारणी व Static GK</button>
+      <button type="button" class="toc-chip" data-target="all">सभी देखें</button>
+    </div>
+
+    <!-- Q1 -->
+    <section class="sec-card active" id="q1">
+      <div class="sec-header"><span class="sec-num">Q1</span><h2>तिमाही 1: जनवरी – मार्च 2026</h2></div>
+
+      <div class="topic-item">
+        <h3>1. VB-G RAM G अधिनियम ने MGNREGA का स्थान लिया (जनवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> नया ग्रामीण रोजगार कानून प्रति परिवार गारंटी 100 से बढ़ाकर 125 दिन करता है, बेरोजगारी भत्ता बनाए रखता है और साप्ताहिक आधार पर या मस्टर रोल बंद होने के 15 दिनों के भीतर मजदूरी भुगतान का प्रावधान करता है। विलंबित भुगतान पर श्रमिकों को अवैतनिक मजदूरी के 0.05% प्रतिदिन की दर से क्षतिपूर्ति का अधिकार है। आर्थिक सर्वेक्षण (2025–26) के अनुसार MGNREGS (2005) "अपनी सीमाओं तक पहुँच गया था" और VB-G RAM G इसका वैधानिक पुनर्गठन है।</p>
+        <p><strong>तिथियाँ व अधिनियम:</strong> VB-G RAM G अधिनियम, 2025 (अधिनियम संख्या 36; राष्ट्रपति की स्वीकृति: 20 दिसंबर 2025); कार्यान्वयन अधिसूचना: 11 मई 2026; देशभर में लागू व MGNREGA निरस्त: 1 जुलाई 2026।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 41 (काम का अधिकार) व 43 (निर्वाह मजदूरी) — DPSP। MGNREGA: 2 फरवरी 2006 (बंडलापल्ली, AP), 2009 में "महात्मा गांधी" जुड़ा; पूर्व योजनाएँ: काम के बदले अनाज (2004), SGRY (2001)। वित्त: 60:40 (पूर्वोत्तर/हिमालयी 90:10, विधानमंडल रहित UT 100%; अनुमानित जरूरत ~₹1.51 लाख करोड़/वर्ष, केंद्रीय हिस्सा ~₹95,692 करोड़)। 4 कार्य क्षेत्र: जल सुरक्षा, मूल ग्रामीण अवसंरचना, आजीविका अवसंरचना, चरम मौसम शमन। अधिकार: 15 दिन में जॉब कार्ड/काम, 5 km से दूर +10% मजदूरी, ≥1/3 महिला, ≥5 बच्चों (&lt;6 वर्ष) पर शिशुगृह, बेरोजगारी भत्ता (30 दिन 1/4, बाद में 1/2), विलंब क्षतिपूर्ति 16वें दिन से 0.05%/दिन, 60:40 मजदूरी-सामग्री, ≥50% कार्य ग्राम पंचायत, सामाजिक अंकेक्षण (धारा 17), श्रेणी B प्राथमिकता।</div>
+        <div class="trap-box"><strong>⚠️ Exam Trap:</strong> MGNREGA में केंद्र अकुशल मजदूरी का 100% देता था; नए कानून में राज्यों का 40% हिस्सा (बेरोजगारी भत्ता आदि देनदारियाँ राज्य के जिम्मे) विवाद का मुख्य कारण है।</div>
+        <div class="trick-box"><strong>🧠 ट्रिक:</strong> 125-60-90-15 → 125 दिन काम, 60:40 सामान्य हिस्सा, 90:10 पहाड़ी/पूर्वोत्तर, 15 दिन में भुगतान/जॉब कार्ड।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>2. PRAGATI की 50 बैठकें और एक दशक (जनवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> Pro-Active Governance and Timely Implementation (अध्यक्ष: प्रधानमंत्री; शुरुआत: 2015)। ₹85 लाख करोड़+ की 382 प्रमुख परियोजनाओं की समीक्षा; 3,187 में से 2,958 मुद्दे सुलझे।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> त्रिस्तरीय मंच (PMO, केंद्रीय सचिव, मुख्य सचिव), PMO व NIC द्वारा संचालित; वीडियो कॉन्फ्रेंसिंग, डेटा प्रबंधन व GIS उपकरण।</div>
+        <div class="extra-box"><strong>💡 एक्स्ट्रा पॉइंट:</strong> सहकारी संघवाद और ई-गवर्नेंस का उदाहरण, जो केंद्र-राज्य अड़चनों को लाइव रिव्यू से कम करता है।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>3. CCPA: अनिवार्य सेवा शुल्क अनुचित व्यापार व्यवहार (जनवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> Delhi High Court (28 मार्च 2025) के दिशानिर्देश बरकरार रखने के बाद CCPA ने उपभोक्ता संरक्षण अधिनियम, 2019 की धारा 2(47) के तहत 27 रेस्तराँ पर स्वतः संज्ञान कार्रवाई की।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> CCPA (धारा 10)। अधिकारिता (2021 संशोधन): जिला (₹50 लाख तक), राज्य (₹50 लाख–₹2 करोड़), राष्ट्रीय (&gt;₹2 करोड़)। राष्ट्रीय उपभोक्ता दिवस: 24 दिसंबर; विश्व: 15 मार्च।</div>
+        <div class="trap-box"><strong>⚠️ Exam Trap:</strong> सेवा शुल्क स्वैच्छिक है; रेस्तराँ अपने-आप बिल में नहीं जोड़ सकते।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>4. निदेशक KYC हर 3 वर्ष में एक बार (जनवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> High Level Committee on Non-Financial Regulatory Reforms की सलाह पर वार्षिक निदेशक KYC (नियम 12A) के स्थान पर हर 3 वर्ष में सरल सूचना; प्रभावी 31 मार्च 2026 से।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> MCA के तहत कंपनी अधिनियम, 2013; DIN आवश्यक।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>5. नया Aadhaar App और शुभंकर "उदय" (जनवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> UIDAI के नए ऐप से सहमति नियंत्रण, चुनिंदा जानकारी साझाकरण और सत्यापन; MyGov से चुना शुभंकर "उदय"।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> आधार अधिनियम, 2016 (धन विधेयक); UIDAI — MeitY के अधीन वैधानिक निकाय। पहला आधार: 29 सितंबर 2010, टेंभली (नंदुरबार, महाराष्ट्र)। K. S. Puttaswamy (2017): अनुच्छेद 21 के तहत निजता। आधार निर्णय (2018): वैध, धारा 57 का निजी अनुबंध भाग रद्द (2019 संशोधन से हटा)।</div>
+        <div class="trap-box"><strong>⚠️ Exam Trap:</strong> पहचान/निवास का प्रमाण है, नागरिकता का नहीं; UIDAI MeitY के अधीन है, गृह मंत्रालय के नहीं।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>6. डिजिटल शासन: NeSDA, UMEED और PANKHUDI (जनवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> DARPG की NeSDA रिपोर्ट में राज्यों/UTs में 24,090 ई-सेवाएँ। UMEED पोर्टल में वक्फ संपत्तियों के सर्वेक्षण व पट्टा मॉड्यूल। PANKHUDI — महिला एवं बाल विकास मंत्रालय का CSR व साझेदारी पोर्टल।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> DARPG (CPGRAMS व Good Governance Index)। वक्फ अधिनियम, 1995 (2025 संशोधन के बाद UMEED Act)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>7. सड़क सुरक्षा: नकदरहित उपचार, V2V और FASTag (जनवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> मोटर वाहन अधिनियम की धारा 162 के तहत नकदरहित उपचार योजना, 2025 (7 दिन तक ₹1.5 लाख)। V2V संचार हेतु 5.9 GHz बैंड में 30 MHz स्पेक्ट्रम। NHAI ने नए कार FASTag हेतु 1 फरवरी 2026 से Know Your Vehicle चरण हटाया।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> मोटर वाहन (संशोधन) अधिनियम, 2019 — धारा 162, धारा 134A (Good Samaritan); हेल्पलाइन 112 (ERSS)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>8. Health Security se National Security (HSNS) उपकर (जनवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> पान मसाला निर्माण पर मशीन क्षमता आधारित उपकर (1 फरवरी 2026 से; ACES पोर्टल पंजीकरण), स्वास्थ्य व राष्ट्रीय सुरक्षा हेतु।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 270 के तहत उपकर/अधिभार राज्यों के विभाज्य पूल में साझा नहीं होते; संचित निधि में जाते हैं।</div>
+        <div class="trap-box"><strong>⚠️ Exam Trap:</strong> उपकर राज्यों से साझा नहीं होता।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>9. जनजातीय मामले: उपचारक व FRA डिजिटल मंच (जनवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> जनजातीय उपचारकों हेतु पहला राष्ट्रीय क्षमता निर्माण कार्यक्रम (हैदराबाद, 16–17 जनवरी) व FRA, 2006 दावों हेतु एकीकृत डिजिटल मंच।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> FRA 2006 — ग्राम सभा, 13 दिसंबर 2005 से पहले 3 पीढ़ियाँ (75 वर्ष), अधिकतम 4 हेक्टेयर। PESA 1996 (5वीं अनुसूची के 10 राज्य); 6वीं अनुसूची (असम, मेघालय, त्रिपुरा, मिजोरम)।</div>
+        <div class="trap-box"><strong>⚠️ Exam Trap:</strong> बिहार में 5वीं अनुसूची क्षेत्र नहीं है (झारखंड में है); 6वीं अनुसूची केवल 4 पूर्वोत्तर राज्यों में।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>10. 'केरल' का नाम 'केरलम' (फरवरी–अगस्त 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> केरल (नाम परिवर्तन) विधेयक, 2026 पारित (12 अगस्त 2026), स्वीकृति (14 अगस्त 2026, अधिनियम सं. 18), MHA अधिसूचना S.O. 4712(E) से 25 अगस्त 2026 को "केरलम" प्रभावी।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 3 व 4 (साधारण बहुमत, 368 नहीं)। पूर्व परिवर्तन: मद्रास → तमिलनाडु (1969), मैसूर → कर्नाटक (1973), उत्तरांचल → उत्तराखंड (2007), उड़ीसा → ओडिशा (2011), पांडिचेरी → पुडुचेरी (2006)। केरल: 1 नवंबर 1956।</div>
+        <div class="trick-box"><strong>🧠 ट्रिक:</strong> 3-4-नहीं-368।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>11. पूर्वी नगालैंड समझौता: FNTA (फरवरी–दिसंबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 6 पूर्वी जिलों (तुएनसांग, मोन, किफिरे, लोंगलेंग, नोकलाक, शामतोर) के लिए FNTA (46 विषय)। विधेयक (सितंबर 2026), स्वीकृति (23 अक्टूबर 2026), राजपत्र (13 नवंबर 2026, अधिनियम सं. 13), 12 दिसंबर 2026 को 13 सदस्यीय अंतरिम परिषद।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 371A (13वाँ संशोधन, 1962); नगालैंड राज्य (1 दिसंबर 1963); 6वीं अनुसूची लागू नहीं।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>12. PMO 'सेवा तीर्थ' में; पहला निर्णय PM RAHAT (फरवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> PMO साउथ ब्लॉक से "सेवा तीर्थ" में; पहला निर्णय PM RAHAT (7 दिन तक ₹1.5 लाख नकदरहित उपचार, 112 ERSS)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> कर्तव्य पथ (2022), नई संसद (28 मई 2023), धारा 162 व 134A।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>13. PRAHAAR: पहली राष्ट्रीय आतंकवाद-रोधी नीति (फरवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 23 फरवरी 2026 को गृह मंत्रालय द्वारा जारी; सीमा-पार आतंकवाद, ड्रोन, साइबर व वित्तपोषण पर दृष्टिकोण।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> UAPA 1967, NIA Act 2008; NCTC (2012) कभी बना नहीं।</div>
+        <div class="trap-box"><strong>⚠️ Exam Trap:</strong> नीति है, अधिनियम नहीं; नोडल गृह मंत्रालय।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>14. पंचायती राज हस्तांतरण सूचकांक (मार्च 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 6 आयामों पर रैंकिंग; सूची-II (प्रविष्टि 5), अनुच्छेद 243G (11वीं अनुसूची, 29 विषय)। बिहार पंचायतों में 50% महिला आरक्षण देने वाला पहला राज्य (2006)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 73वाँ संशोधन (24 अप्रैल 1993), भाग IX (243–243O), 243I, 243K, 243D। नागौर (2 अक्टूबर 1959)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>15. TV रेटिंग नीति 2026 (मार्च 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> निवल संपत्ति ₹20 करोड़ से घटाकर ₹5 करोड़ (BARC एकाधिकार कम करने हेतु)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> BARC (2010), TRAI (1997), I&amp;B Ministry।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>16. राष्ट्रीय युवा नीति 2025 का प्रारूप (मार्च 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> प्रारूप (अपनाई नहीं गई); विकसित भारत 2047 के 6 क्षेत्र; Cycling League of India।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> NYP 2014 (15–29 वर्ष); राष्ट्रीय युवा दिवस 12 जनवरी, अंतरराष्ट्रीय 12 अगस्त; MY Bharat (31 अक्टूबर 2023)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>17. Bharat Taxi: सहकारी सवारी-बुकिंग मंच (फरवरी 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 5 फरवरी 2026 को शुरू; शून्य-कमीशन मॉडल, Sahakar Taxi Cooperative Ltd. (6 जून 2025)। राष्ट्रीय सहकारिता नीति 2025 (24 जुलाई 2025)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 97वाँ संशोधन (2011) — 19(1)(c), 43B, भाग IXB; Ministry of Cooperation (जुलाई 2021)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>18. UCC: गुजरात (दूसरा), असम (तीसरा), मध्य प्रदेश (चौथा) (मार्च–दिसंबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> गुजरात (24 मार्च पारित, 17 सितंबर स्वीकृति), असम (27 मई पारित, 29 सितंबर स्वीकृति), MP (21 जुलाई पारित, 11 दिसंबर घोषणा; संभावित प्रभाव 1 जनवरी 2027)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 44; उत्तराखंड (27 जनवरी 2025 लागू); गोवा (1867); Shah Bano (1985), Sarla Mudgal (1995)।</div>
+        <div class="trick-box"><strong>🧠 ट्रिक:</strong> उत्तराखंड → गुजरात → असम → MP।</div>
+      </div>
+    </section>
+
+    <!-- Q2 -->
+    <section class="sec-card" id="q2">
+      <div class="sec-header"><span class="sec-num">Q2</span><h2>तिमाही 2: अप्रैल – जून 2026</h2></div>
+
+      <div class="topic-item">
+        <h3>19. जनगणना 2027 (चरण I शुरू — पहली डिजिटल जनगणना)</h3>
+        <p><strong>मुख्य तथ्य:</strong> चरण I (HLO) अप्रैल में शुरू; 1931 के बाद नियमित जनगणना में पहली व्यापक जाति गणना। चरण II अधिसूचना (30 अक्टूबर 2026): स्व-गणना 10–24 जन. 2027, मुख्य 25 जन.–28 फर. 2027, संदर्भ 1 मार्च 2027 (गोवा, पंजाब, UP, गैर-हिमाच्छादित उत्तराखंड: 1 दिस. 2026–4 जन. 2027, संदर्भ 5 जन. 2027)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 1872 (मेयो), 1881 (रिपन); 2011 (15वीं), 2027 (16वीं / स्वतंत्रता बाद 8वीं); संघ सूची (प्रविष्टि 69)। सीट स्थिरीकरण: 42वाँ → 84वाँ → 107वाँ संशोधन (2051 तक)।</div>
+        <div class="trap-box"><strong>⚠️ Exam Trap:</strong> SC/ST नियमित जनगणना में हमेशा गिने गए; SECC 2011 अलग प्रक्रिया थी।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>20. Supreme Court न्यायाधीश संख्या 38 (मई 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> अध्यादेश (मई) व अधिनियम (अगस्त 2026) से CJI के अतिरिक्त 37 न्यायाधीश (कुल 38); 2 जून को 5 शपथ (बार से वी. मोहना)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 124(1), 124(3), 124(4); क्रम: 7+1 → 10 → 13 → 17 → 25 → 30 → 33 → 37।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>21. नरेंद्र मोदी: सबसे लंबे समय तक लगातार निर्वाचित PM (जून 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 10 जून 2026 को 4,399 दिन पूरे कर नेहरू (4,398) का निरंतर रिकॉर्ड पार किया; कुल कार्यकाल रिकॉर्ड नेहरू के पास।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 75; जुलाई 2025 में इंदिरा गांधी का निरंतर रिकॉर्ड पार किया था।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>22. जन विश्वास (उपबंधों का संशोधन) अधिनियम, 2026 (अप्रैल 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 7 अप्रैल 2026 से प्रभावी; 23 मंत्रालयों के 79 केंद्रीय अधिनियमों के 784 उपबंध (717 अपराधमुक्ति, 67 जीवन सुगमता)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 2023 अधिनियम (42 अधिनियम, 183 उपबंध)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>23. पंचायत उन्नति सूचकांक (PAI) 2.0 व PAI 3.0 (अप्रैल–दिसंबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> PAI 2.0 (24 अप्रैल): 3,635 Front Runners। राष्ट्रीय पंचायत पुरस्कार 2025 — बिहार का <strong>तेलकाप (रोहतास)</strong> सर्वश्रेष्ठ ग्राम पंचायत में रैंक 2 (₹1.25 करोड़)। PAI 3.0 शुरू: 4 दिसंबर 2026।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 9 स्थानीयकृत SDG विषय; 24 अप्रैल राष्ट्रीय पंचायती राज दिवस।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>24. IAS 2024 बैच में ~41% महिलाएँ (मई 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> सर्वोच्च अनुपात; NDA के 17 महिला कैडेटों का पहला बैच (148वाँ कोर्स) जून में कमीशन।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अन्ना राजम मल्होत्रा (IAS, 1951), किरण बेदी (IPS, 1972); NDA महिला प्रवेश 2022।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>25. मिशन कर्मयोगी: साधना सप्ताह 2026 (अप्रैल 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> iGOT Karmayogi पर 3.18 करोड़+ पाठ्यक्रम पूर्ण।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> स्वीकृति 2 सितंबर 2020; Capacity Building Commission।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>26. अमरावती आंध्र प्रदेश की एकमात्र स्थायी राजधानी (अप्रैल 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> आंध्र प्रदेश पुनर्गठन (संशोधन) विधेयक, 2026 (2 अप्रैल 2026)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> AP पुनर्गठन अधिनियम, 2014; अनुच्छेद 3–4।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>27. लद्दाख में 5 नए जिले (अप्रैल 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 27 अप्रैल को जांस्कर, द्रास, शाम, नुब्रा, चांगथांग को मंजूरी (अक्टूबर में सांकू जुड़ने से 8)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 31 अक्टूबर 2019 UT; LAHDC (6वीं अनुसूची नहीं)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>28. NITI Aayog पुनर्गठन: अशोक लाहिड़ी उपाध्यक्ष (अप्रैल 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> अर्थशास्त्री अशोक लाहिड़ी उपाध्यक्ष; अध्यक्ष प्रधानमंत्री।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 1 जनवरी 2015 कार्यकारी निकाय।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>29. असम UCC (तीसरा राज्य, जनजातियों को छूट) (मई 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 27 मई को पारित (29 सितंबर स्वीकृति); बहुविवाह निषिद्ध, लिव-इन पंजीकरण अनिवार्य।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 44; 6वीं अनुसूची क्षेत्र संरक्षित।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>30. सिक्किम का 51वाँ राज्यत्व दिवस व स्वर्ण जयंती समापन (मई 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 16 मई 2026 (16 मई 1975 को 22वाँ राज्य; जैविक खेती मॉडल)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 35वाँ (1974), 36वाँ (1975, 371F)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>31. ग्राम सभा सहभागिता अध्ययन व राष्ट्रीय ई-शासन पुरस्कार 2026</h3>
+        <p><strong>मुख्य तथ्य:</strong> 30 जून को NIRD&amp;PR अध्ययन; 29वाँ सम्मेलन (जयपुर) में 17 परियोजनाएँ (PAI को स्वर्ण)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 243(b), 243A।</div>
+      </div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="sec-card" id="q3">
+      <div class="sec-header"><span class="sec-num">Q3</span><h2>तिमाही 3: जुलाई – सितंबर 2026</h2></div>
+
+      <div class="topic-item">
+        <h3>32. वंदे मातरम् को राष्ट्रगान जैसा संरक्षण (जुलाई 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> राष्ट्रीय गौरव अपमान निवारण (संशोधन) विधेयक, 2026 से 1971 अधिनियम की धारा 3 बदली; 150 वर्ष पूर्ण।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 24 जनवरी 1950; अनुच्छेद 51A(a) में केवल राष्ट्रगान।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>33. सार्वजनिक परीक्षा (अनुचित साधन निवारण) संशोधन अधिनियम, 2026 (जुलाई 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> स्वीकृति 31 जुलाई 2026। व्यक्ति (5–10 वर्ष + ₹50 लाख), सेवा प्रदाता (₹5 करोड़ + 8 वर्ष प्रतिबंध), संगठित अपराध (7–10 वर्ष + ≥₹10 करोड़)। जाँच 2 माह, Fast Track लक्ष्य 3 माह।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> 2024 अधिनियम (संज्ञेय, गैर-जमानती, गैर-शमनीय)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>34. MSMED (संशोधन) अधिनियम, 2026 (अगस्त 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> CPSE चालान TReDS से अनिवार्य, त्वरित विवाद समाधान।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> धारा 15 (15/45 दिन; RBI बैंक दर का 3 गुना चक्रवृद्धि ब्याज)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>35. NCSC वार्षिक रिपोर्ट (अगस्त 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> राष्ट्रपति को प्रस्तुत (संसद में रखी जाती है)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> NCSC (अनुच्छेद 338), NCST (338A), NCBC (338B)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>36. हाथ से मैला उठाने वाले नहीं मिले; NAMASTE (अगस्त 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> नए सर्वेक्षण में शून्य; 2013 अधिनियम व NAMASTE योजना।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 17; NCSK (1994)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>37. EPFO वेतन सीमा ₹15,000 से ₹25,000/माह (सितंबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> प्रभावी 17 सितंबर 2026 (S.O. 5109(E)); 51 लाख+ अतिरिक्त कर्मचारी; EPS (8.33%) ₹1,250 → ₹2,083/माह; कवरेज ~100 करोड़।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> सामाजिक सुरक्षा संहिता, 2020; नियोक्ता 12%।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>38. पहली महिलाएँ: GSI महानिदेशक व टू-स्टार अधिकारी (जुलाई–सितंबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> वर्षा अशोक आगलावे (GSI, 54वीं DG); AVM शक्ति शर्मा (पहली गैर-चिकित्सा टू-स्टार महिला अधिकारी)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> GSI (1851, कोलकाता, प्रथम प्रमुख थॉमस ओल्डहम)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>39. कर्नाटक से बंधुआ मजदूर मुक्त (सितंबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> चामराजनगर से 32 मजदूर (30 TN, 1 AP, 1 बिहार)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 23, 1976 अधिनियम, पुनर्वास योजना 2021, PUDR v. Union of India (1982)।</div>
+      </div>
+    </section>
+
+    <!-- Q4 -->
+    <section class="sec-card" id="q4">
+      <div class="sec-header"><span class="sec-num">Q4</span><h2>तिमाही 4: अक्टूबर – दिसंबर 2026</h2></div>
+
+      <div class="topic-item">
+        <h3>40. संविधान (107वाँ संशोधन) अधिनियम, 2026 (132वाँ विधेयक)</h3>
+        <p><strong>मुख्य तथ्य:</strong> लोकसभा 1 Dec (363–166), राज्यसभा 3 Dec (177–65), बिहार शुरुआती 5 राज्यों में (7 Dec), स्वीकृति व लागू 12 दिसंबर 2026। अधिकतम लोकसभा 850 (815 राज्य + 35 UT), विधानसभा 650, परिसीमन से 50% वृद्धि, 1/3 महिला आरक्षण (अनुच्छेद 334A), सीट स्थिरीकरण 2051 तक, J&amp;K राष्ट्रपति निर्वाचक मंडल में। 131वाँ विधेयक अप्रैल 2026 में असफल।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 81, 82, 368(2); 106वाँ संशोधन (2023)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>41. संविधान दिवस: 22 अनुसूचित भाषाओं में संविधान (नवंबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 26 नवंबर को जारी।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अंगीकरण 26 नवंबर 1949, प्रवर्तन 26 जनवरी 1950; प्रारूप समिति (29 अगस्त 1947)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>42. OBC क्रीमी लेयर पर Supreme Court (नवंबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> Union of India v. Rohith Nathan (11 मार्च 2026) — केवल आय नहीं, 1993 DoPT मानदंड; 6 नवंबर को भविष्यलक्षी याचिका अस्वीकार।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> Indra Sawhney (1992), 77वाँ, 103वाँ संशोधन।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>43. बच्चों के लिए इंटरनेट पहुँच मौलिक अधिकार (अक्टूबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> Just Rights for Children Alliance v. S. Harish (15 अक्टूबर 2026, 2026 INSC 1149) — अनुच्छेद 19(1)(a) व 21।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> Anuradha Bhasin (2020), Faheema Shirin (2019)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>44. RTI अधिनियम के 21 वर्ष (अक्टूबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 12 अक्टूबर (अधिनियम 2005)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> धारा 4, 6, 7, 8, 20 (₹250/दिन, अधिकतम ₹25,000); 2019 संशोधन।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>45. लद्दाख: सभी 8 जिलों के लिए पर्वतीय परिषदें (अक्टूबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> LAHDC (संशोधन) विनियम, 2026; 100 निर्वाचन क्षेत्र; सांकू 8वाँ जिला।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 240; 6वीं अनुसूची नहीं।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>46. छह राज्यों में राज्यपाल नियुक्ति/स्थानांतरण (अक्टूबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> 12 अक्टूबर — 4 नए (कर्नाटक में सुधा यादव, सिक्किम, ओडिशा, उत्तराखंड), 2 स्थानांतरण: राजेंद्र आर्लेकर (केरलम → तमिलनाडु), ओम प्रकाश माथुर (सिक्किम → केरलम)।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> अनुच्छेद 155, 156, 157, 361; Hargovind Pant, B.P. Singhal।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>47. नई केंद्रीय योजनाएँ व संशोधित अग्निपथ (अक्टूबर–नवंबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> PM सामाजिक सहायता योजना (₹53,428 करोड़ — दिव्यांगता सीमा 80% से 40%), PM-VGSY, VISTAR, खेलो इंडिया (जालंधर व मेरठ)। संशोधित अग्निपथ (4 नवंबर 2026): 4 वर्ष बाद 25% नियमित; शेष इच्छुक को 2 वर्ष अतिरिक्त।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> NSAP (1995), RPWD 2016, मूल अग्निपथ (जून 2022)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>48. UDAN के 10 वर्ष; आयुष्मान वय वंदना के 2 वर्ष (अक्टूबर 2026)</h3>
+        <p><strong>मुख्य तथ्य:</strong> UDAN (21 अक्टूबर) — तीसरा सबसे बड़ा घरेलू विमानन बाजार; आयुष्मान वय वंदना (29 अक्टूबर 2024) — 23.46 लाख अस्पताल भर्तियाँ।</p>
+        <div class="static-box"><strong>📘 Static Touch:</strong> पहली उड़ान शिमला–दिल्ली (अप्रैल 2017); AB-PMJAY (23 सितंबर 2018)।</div>
+      </div>
+    </section>
+
+    <!-- TABLES & EXTRA STATIC GK -->
+    <section class="sec-card" id="tables">
+      <div class="sec-header"><span class="sec-num">📊</span><h2>त्वरित रिवीजन सारणी व Extra Static GK</h2></div>
+
+      <h3>High-Yield Traps सारणी</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>विषय</th><th>सही तथ्य (PYQ / Exam Trap)</th></tr></thead>
+          <tbody>
+            <tr><td><strong>107वाँ संशोधन (2026)</strong></td><td>लोकसभा 850, सीट स्थिरीकरण 2051 तक, 12 Dec 2026 से लागू</td></tr>
+            <tr><td><strong>बिहार व 5वीं/6वीं अनुसूची</strong></td><td>बिहार में 5वीं/6वीं अनुसूची नहीं; पंचायतों में 50% महिला आरक्षण (2006)</td></tr>
+            <tr><td><strong>बिहार का ताज़ा सम्मान</strong></td><td>तेलकाप (रोहतास) — राष्ट्रीय पंचायत पुरस्कार 2025 (रैंक 2, ₹1.25 करोड़)</td></tr>
+            <tr><td><strong>उपकर / अधिभार</strong></td><td>अनुच्छेद 270 — राज्यों के विभाज्य पूल में साझा नहीं</td></tr>
+            <tr><td><strong>EPFO सीमा</strong></td><td>₹15,000 → ₹25,000/माह (17 सितंबर 2026)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Extra Static GK (अतिरिक्त संदर्भ)</h3>
+      <div class="extra-box">
+        <ul>
+          <li><strong>अनुच्छेद 41 व 43:</strong> DPSP (काम का अधिकार, निर्वाह मजदूरी)</li>
+          <li><strong>अनुच्छेद 243G:</strong> 11वीं अनुसूची, 29 विषय | <strong>243I, 243K, 243D:</strong> वित्त आयोग, निर्वाचन आयोग, महिला आरक्षण</li>
+          <li><strong>अनुच्छेद 371A:</strong> नगालैंड (13वाँ संशोधन, 1962) | <strong>371B, 371C, 371G, 371F:</strong> असम, मणिपुर, मिजोरम, सिक्किम</li>
+          <li><strong>PESA 1996:</strong> 5वीं अनुसूची (10 राज्य) | <strong>6वीं अनुसूची:</strong> 4 पूर्वोत्तर राज्य (असम, मेघालय, त्रिपुरा, मिजोरम)</li>
+          <li><strong>73वाँ संशोधन:</strong> 24 अप्रैल 1993 | <strong>74वाँ संशोधन:</strong> 1 जून 1993</li>
+          <li><strong>समितियाँ:</strong> बलवंत राय मेहता (1957), अशोक मेहता (1977), L.M. सिंघवी (1986)</li>
+          <li><strong>संस्थाएँ/योजनाएँ:</strong> DARPG (Good Governance Index), CPGRAMS, ERSS 112, NETC, BARC, NCTC (2012, गठित नहीं), UAPA 1967</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <button class="top-float" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Top">↑</button>
+
+  <script>
+    const chips = document.querySelectorAll(".toc-chip");
+    const sections = document.querySelectorAll(".sec-card");
+    const topics = document.querySelectorAll(".topic-item");
+    const searchInput = document.getElementById("politySearch");
+
+    function showTab(target) {
+      chips.forEach(c => c.classList.toggle("active", c.dataset.target === target));
+      sections.forEach(sec => {
+        sec.classList.toggle("active", target === "all" || sec.id === target);
+      });
+      topics.forEach(t => t.style.display = "");
+      if (searchInput.value.trim() !== "") {
+        searchInput.dispatchEvent(new Event("input"));
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    chips.forEach(chip => chip.addEventListener("click", () => showTab(chip.dataset.target)));
+
+    searchInput.addEventListener("input", function () {
+      const q = this.value.trim().toLowerCase();
+      if (!q) {
+        topics.forEach(t => t.style.display = "");
+        return;
+      }
+      sections.forEach(sec => sec.classList.add("active"));
+      topics.forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(q) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
