@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Latest Govt Jobs Portal (2026–2027) | ExamThings</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #6d28d9;
+      --primary-dark: #4c1d95;
+      --accent: #146c43;
+      --danger: #991b1b;
+      --soft-purple: #f5f3ff;
+      --soft-amber: #fffbeb;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 50px;
+    }
+
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .bar-title { font-size: 14.5px; font-weight: 800; color: var(--primary-dark); }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 16px 12px; }
+
+    .hero {
+      background: linear-gradient(135deg, #4c1d95, #6d28d9 60%, #146c43);
+      color: #fff;
+      padding: 20px 18px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 { font-size: 22px; margin-bottom: 6px; }
+    .hero p { font-size: 14px; opacity: 0.95; }
+
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      background: #fff;
+      outline: none;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .cat-section { margin-bottom: 22px; }
+    .cat-heading {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+    }
+
+    .job-list { display: grid; gap: 10px; }
+
+    .job-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .job-meta { flex: 1 1 420px; }
+    .job-title { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 4px; }
+    .job-sub { font-size: 13px; color: var(--muted); }
+    .job-sub a { color: var(--primary-dark); font-weight: 600; text-decoration: none; }
+    .job-sub a:hover { text-decoration: underline; }
+
+    .badge-urgent {
+      display: inline-block;
+      background: #fef2f2;
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .apply-btn {
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      padding: 9px 15px;
+      border-radius: 8px;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .apply-btn:hover { opacity: 0.92; }
+
+    .archive-note {
+      background: var(--soft-amber);
+      border: 1px solid #fde68a;
+      color: #78350f;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="index.html" class="nav-btn outline">← Home</a>
+    <div class="bar-title">🔥 Job Portal (2026–2027)</div>
+    <a href="current-affairs.html" class="nav-btn">Current Affairs</a>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <h1>Latest Govt Jobs &amp; Online Forms (2026–2027)</h1>
+      <p>श्रेणीवार सूची — प्रत्येक भर्ती के साथ आधिकारिक वेबसाइट और सीधा Apply बटन।</p>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="jobSearch" class="search-box" placeholder="🔍 भर्ती, विभाग या राज्य खोजें (जैसे: BPSC, RRB, UPSC, UP Police, RBI)...">
+      <div class="tabs" role="tablist">
+        <button type="button" class="tab-btn active" data-cat="all">सभी (4)</button>
+        <button type="button" class="tab-btn" data-cat="central">1. रेलवे, रक्षा व केंद्रीय</button>
+        <button type="button" class="tab-btn" data-cat="banking">2. बैंकिंग व PSU</button>
+        <button type="button" class="tab-btn" data-cat="state">3. राज्य आयोग व पुलिस</button>
+        <button type="button" class="tab-btn" data-cat="edu">4. शिक्षा व प्रवेश</button>
+      </div>
+    </div>
+
+    <div id="portalContainer"></div>
+
+    <div class="archive-note">
+      <strong>पुरानी आर्काइव एंट्रीज़:</strong> 2024–2025 की पुरानी भर्तियाँ (जैसे UP Police SI Syllabus 2025, MP Anganwadi 2025, Bihar SHS 2025 आदि) को अलग आर्काइव पेज पर रखें ताकि मुख्य 2026–2027 सूची साफ़ रहे।
+    </div>
+  </div>
+
+  <script>
+    const DATA = [
+      {
+        id: "central",
+        title: "1. रेलवे, रक्षा व केंद्रीय एजेंसियाँ",
+        items: [
+          { title: "Railway RRB Group D Online Form 2027 (35,600 Posts) — Available Soon", org: "Railway Recruitment Boards (RRB)", siteLabel: "indianrailways.gov.in", url: "https://indianrailways.gov.in/" },
+          { title: "RRC ER Apprentice Online Form 2026 (3304 Posts) — Last Date: 21 January 2027", org: "RRC Eastern Railway", siteLabel: "rrcer.org", url: "https://rrcer.org/" },
+          { title: "Indian Navy 10+2 B.Tech Cadet Entry July 2027 Online Form — Last Date: 11 January 2027", org: "Indian Navy", siteLabel: "joinindiannavy.gov.in", url: "https://www.joinindiannavy.gov.in/" },
+          { title: "Indian Coast Guard AC 01/2028 Batch Online Form — Last Date: 27 December 2026", org: "Indian Coast Guard", siteLabel: "joinindiancoastguard.cdac.in", url: "https://joinindiancoastguard.cdac.in/" },
+          { title: "UPSC NDA / NA-I Online Form 2027 — Last Date: 22 December 2026", org: "UPSC", siteLabel: "upsc.gov.in", url: "https://upsc.gov.in/", urgent: true },
+          { title: "UPSC CDS-I Online Form 2027 — Last Date: 22 December 2026", org: "UPSC", siteLabel: "upsc.gov.in", url: "https://upsc.gov.in/", urgent: true },
+          { title: "ASRB ICAR Technical Assistant Online Form 2026 — Last Date: 31 December 2026", org: "ASRB / ICAR", siteLabel: "asrb.org.in", url: "https://asrb.org.in/" },
+          { title: "Coconut Development Board Various Post Online Form 2026 — Last Date: 21 December 2026", org: "Coconut Development Board", siteLabel: "coconutboard.gov.in", url: "https://coconutboard.gov.in/" },
+          { title: "National Seeds NSCL Various Post Online Form 2026 — Last Date: 08 January 2027", org: "National Seeds Corporation", siteLabel: "indiaseeds.com", url: "https://www.indiaseeds.com/" },
+          { title: "CCL Central Coalfields Apprentice Online Form 2026 — Last Date: 22 December 2026", org: "Central Coalfields Ltd.", siteLabel: "centralcoalfields.in", url: "https://www.centralcoalfields.in/", urgent: true }
+        ]
+      },
+      {
+        id: "banking",
+        title: "2. बैंकिंग व PSU/राज्य यूटिलिटी",
+        items: [
+          { title: "RBI Bank Officer Grade-A Online Form 2026 — Last Date: 24 December 2026", org: "Reserve Bank of India", siteLabel: "opportunities.rbi.org.in", url: "https://opportunities.rbi.org.in/" },
+          { title: "Bank of Maharashtra Generalist Officer Online Form 2026 — Last Date: 31 December 2026", org: "Bank of Maharashtra", siteLabel: "bankofmaharashtra.in", url: "https://bankofmaharashtra.in/" },
+          { title: "PSPCL Lineman Apprentice Online Form 2026 — Last Date: 29 December 2026", org: "PSPCL", siteLabel: "pspcl.in", url: "https://pspcl.in/" }
+        ]
+      },
+      {
+        id: "state",
+        title: "3. राज्य आयोग, पुलिस व प्रशासन (Bihar / UP / UK / Haryana)",
+        items: [
+          { title: "BPSC Agriculture Various Post Online Form 2026 — Last Date: 12 January 2027", org: "BPSC (Bihar)", siteLabel: "bpsc.bihar.gov.in", url: "https://bpsc.bihar.gov.in/" },
+          { title: "BPSC AGEQD Online Form 2026 — Start", org: "BPSC (Bihar)", siteLabel: "bpsc.bihar.gov.in", url: "https://bpsc.bihar.gov.in/" },
+          { title: "BPSC District Arts & Culture Officer Online Form 2026 — Last Date: 22 January 2027", org: "BPSC (Bihar)", siteLabel: "bpsc.bihar.gov.in", url: "https://bpsc.bihar.gov.in/" },
+          { title: "BPSC Exploration & Excavation Officer/Assistant Director Online Form 2026 — Last Date: 22 January 2027", org: "BPSC (Bihar)", siteLabel: "bpsc.bihar.gov.in", url: "https://bpsc.bihar.gov.in/" },
+          { title: "BPSC AEDO Online Form 2026 — Last Date: 31 December 2026", org: "BPSC (Bihar)", siteLabel: "bpsc.bihar.gov.in", url: "https://bpsc.bihar.gov.in/" },
+          { title: "UP Police Constable Online Form 2026 (2954 Posts) — Last Date: 10 January 2027", org: "UPPRPB", siteLabel: "uppbpb.gov.in", url: "https://uppbpb.gov.in/" },
+          { title: "UP Police SI Confidential ASI Clerk, Accounts Online Form 2026 — Last Date: 17 January 2027", org: "UPPRPB", siteLabel: "uppbpb.gov.in", url: "https://uppbpb.gov.in/" },
+          { title: "UP Police SI Online Form 2026 (1668 Posts) — Last Date: 04 January 2027", org: "UPPRPB", siteLabel: "uppbpb.gov.in", url: "https://uppbpb.gov.in/" },
+          { title: "UPPSC Civil Judge PCS J Online Form 2026 — Last Date: 21 December 2026", org: "UPPSC", siteLabel: "uppsc.up.nic.in", url: "https://uppsc.up.nic.in/" },
+          { title: "UP Anganwadi Bharti Online Form 2026 (Updated) — Last Date: 27 December 2026", org: "UP ICDS / Portal", siteLabel: "up.gov.in", url: "https://up.gov.in/" },
+          { title: "UPSSSC OTR One Time Registration Online Form 2026", org: "UPSSSC", siteLabel: "upsssc.gov.in", url: "https://upsssc.gov.in/" },
+          { title: "UKSSSC Graduate Level Online Form 2026 — Last Date: 11 January 2027", org: "UKSSSC", siteLabel: "sssc.uk.gov.in", url: "https://sssc.uk.gov.in/" },
+          { title: "UKSSSC SI & Other Post Online Form 2026 — Last Date: 31 December 2026", org: "UKSSSC", siteLabel: "sssc.uk.gov.in", url: "https://sssc.uk.gov.in/" },
+          { title: "UKSSSC Constable Various Post Online Form 2026 — Last Date: 30 December 2026", org: "UKSSSC", siteLabel: "sssc.uk.gov.in", url: "https://sssc.uk.gov.in/" },
+          { title: "UKSSSC Draughtsman & Other Post Online Form 2026 — Last Date: 07 January 2027", org: "UKSSSC", siteLabel: "sssc.uk.gov.in", url: "https://sssc.uk.gov.in/" },
+          { title: "HTET Online Form 2027 — Last Date: 21 December 2026", org: "BSEH Haryana", siteLabel: "bseh.org.in", url: "https://bseh.org.in/" }
+        ]
+      },
+      {
+        id: "edu",
+        title: "4. शिक्षा, प्रवेश व अन्य पोर्टल",
+        items: [
+          { title: "UPTET Exam 2027 Online Form — Last Date: 23 December 2026", org: "UP Basic Education / Portal", siteLabel: "updeled.gov.in", url: "https://updeled.gov.in/" },
+          { title: "Bihar BSEB DElEd 2027 Online Form — Last Date: 23 December 2026", org: "BSEB Bihar", siteLabel: "secondary.biharboardonline.com", url: "https://secondary.biharboardonline.com/" },
+          { title: "UP Polytechnic JEECUP 2027 Online Form — Last Date: 20 April 2027", org: "JEECUP", siteLabel: "jeecup.admissions.nic.in", url: "https://jeecup.admissions.nic.in/" },
+          { title: "CM Kamal Yojana 2026", org: "State Welfare Portal", siteLabel: "india.gov.in", url: "https://www.india.gov.in/" },
+          { title: "UP Free TABLET / Laptop E KYC Portal 2026", org: "DG Shakti / UP Portal", siteLabel: "dgshakti.up.gov.in", url: "https://dgshakti.up.gov.in/" }
+        ]
+      }
+    ];
+
+    const container = document.getElementById("portalContainer");
+    const searchInput = document.getElementById("jobSearch");
+    const tabBtns = document.querySelectorAll(".tab-btn");
+    let activeCat = "all";
+
+    function render() {
+      const q = searchInput.value.trim().toLowerCase();
+      container.innerHTML = "";
+
+      DATA.forEach(sec => {
+        if (activeCat !== "all" && sec.id !== activeCat) return;
+        const filtered = sec.items.filter(item =>
+          !q ||
+          item.title.toLowerCase().includes(q) ||
+          item.org.toLowerCase().includes(q) ||
+          item.siteLabel.toLowerCase().includes(q)
+        );
+        if (!filtered.length) return;
+
+        const sectionEl = document.createElement("section");
+        sectionEl.className = "cat-section";
+        sectionEl.innerHTML = `<div class="cat-heading">${sec.title}</div><div class="job-list"></div>`;
+        const listEl = sectionEl.querySelector(".job-list");
+
+        filtered.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "job-card";
+          card.innerHTML = `
+            <div class="job-meta">
+              <div class="job-title">${item.title}${item.urgent ? '<span class="badge-urgent">जल्द अंतिम तिथि</span>' : ""}</div>
+              <div class="job-sub">संस्था: ${item.org} | आधिकारिक वेबसाइट: <a href="${item.url}" target="_blank" rel="noopener noreferrer">${item.siteLabel}</a></div>
+            </div>
+            <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="apply-btn">Apply Now →</a>
+          `;
+          listEl.appendChild(card);
+        });
+
+        container.appendChild(sectionEl);
+      });
+
+      if (!container.innerHTML.trim()) {
+        container.innerHTML = `<div class="job-card"><div class="job-title">कोई परिणाम नहीं मिला।</div></div>`;
+      }
+    }
+
+    tabBtns.forEach(btn => {
+      btn.addEventListener("click", () => {
+        activeCat = btn.dataset.cat;
+        tabBtns.forEach(b => b.classList.toggle("active", b === btn));
+        render();
+      });
+    });
+
+    searchInput.addEventListener("input", render);
+    render();
+  </script>
+</body>
+</html>
