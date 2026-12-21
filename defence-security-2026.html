@@ -9,10 +9,8 @@
       --bg: #f6f7fb;
       --card: #ffffff;
       --text: #1e293b;
-      --muted: #475569;
       --border: #e2e8f0;
       --primary: #146c43;
-      --primary-dark: #0f5132;
       --accent: #8b1a24;
       --soft-green: #ecfdf5;
       --soft-blue: #eff6ff;
@@ -34,7 +32,6 @@
       padding-bottom: 65px;
     }
 
-    /* Sticky Top Bar */
     .top-bar {
       position: sticky;
       top: 0;
@@ -42,7 +39,7 @@
       background: rgba(255, 255, 255, 0.96);
       backdrop-filter: blur(8px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
+      padding: 10px 12px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -54,7 +51,7 @@
       text-decoration: none;
       background: var(--primary);
       color: #fff;
-      padding: 6px 11px;
+      padding: 6px 10px;
       border-radius: 7px;
       font-size: 13px;
       font-weight: 700;
@@ -68,26 +65,25 @@
     }
 
     .bar-title {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 800;
       color: var(--accent);
       text-align: center;
+      white-space: nowrap;
     }
 
     .container {
       max-width: 860px;
       margin: 0 auto;
-      padding: 16px 12px;
+      padding: 14px 12px;
     }
 
-    /* Hero Banner */
     .hero {
       background: linear-gradient(135deg, #0f5132, #146c43 60%, #198754);
       color: #fff;
-      padding: 22px 18px;
+      padding: 20px 16px;
       border-radius: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 6px 18px rgba(20, 108, 67, 0.2);
+      margin-bottom: 14px;
     }
 
     .hero-badge {
@@ -98,21 +94,11 @@
       font-size: 12px;
       font-weight: 700;
       margin-bottom: 8px;
-      letter-spacing: 0.4px;
     }
 
-    .hero h1 {
-      font-size: 22px;
-      line-height: 1.35;
-      margin-bottom: 6px;
-    }
+    .hero h1 { font-size: 21px; line-height: 1.35; margin-bottom: 6px; }
+    .hero p { font-size: 13.8px; opacity: 0.94; }
 
-    .hero p {
-      font-size: 14px;
-      opacity: 0.92;
-    }
-
-    /* Search Box */
     .search-box {
       width: 100%;
       padding: 11px 14px;
@@ -121,62 +107,56 @@
       font-size: 14.5px;
       background: #fff;
       color: var(--text);
-      margin-bottom: 12px;
+      margin-bottom: 10px;
       outline: none;
     }
 
-    .search-box:focus {
-      border-color: var(--primary);
-      box-shadow: 0 0 0 3px rgba(20, 108, 67, 0.12);
-    }
-
-    /* Quick Jump Chips */
     .toc-wrap {
       display: flex;
       gap: 8px;
       overflow-x: auto;
       padding-bottom: 8px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
       scrollbar-width: none;
     }
     .toc-wrap::-webkit-scrollbar { display: none; }
 
     .toc-chip {
       flex-shrink: 0;
-      text-decoration: none;
+      border: 1px solid var(--border);
       background: #fff;
       color: var(--text);
-      border: 1px solid var(--border);
-      padding: 6px 12px;
+      padding: 7px 13px;
       border-radius: 20px;
       font-size: 13px;
-      font-weight: 600;
-      transition: 0.2s;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .toc-chip:hover {
+    .toc-chip.active {
       background: var(--primary);
       color: #fff;
       border-color: var(--primary);
     }
 
-    /* Quarter Section Cards */
     .sec-card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px 16px;
       margin-bottom: 18px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
-      scroll-margin-top: 68px;
+      scroll-margin-top: 115px;
+      display: none;
     }
+
+    .sec-card.active { display: block; }
 
     .sec-header {
       display: flex;
       align-items: center;
       gap: 10px;
       padding-bottom: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
       border-bottom: 2px solid var(--soft-green);
     }
 
@@ -194,113 +174,50 @@
       justify-content: center;
     }
 
-    .sec-header h2 {
-      font-size: 18px;
-      color: #0f172a;
-      line-height: 1.3;
-    }
+    .sec-header h2 { font-size: 17.5px; color: #0f172a; }
 
-    /* Individual Topic Block */
     .topic-item {
       padding: 12px 0;
       border-bottom: 1px dashed var(--border);
     }
-
-    .topic-item:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
+    .topic-item:last-child { border-bottom: none; padding-bottom: 0; }
 
     h3 {
       font-size: 15.5px;
       color: var(--accent);
-      margin-bottom: 8px;
+      margin: 10px 0 7px;
       padding-left: 9px;
       border-left: 3.5px solid var(--accent);
     }
 
-    p {
-      font-size: 14.5px;
-      margin-bottom: 7px;
-      color: var(--text);
-    }
+    p, li { font-size: 14.5px; color: #1e293b; }
+    ul { padding-left: 20px; margin-bottom: 8px; }
+    li { margin-bottom: 6px; }
 
-    ul {
-      padding-left: 20px;
-      margin-bottom: 8px;
-    }
-
-    li {
-      margin-bottom: 6px;
-      font-size: 14.5px;
-      color: #1e293b;
-    }
-
-    /* Callout Boxes */
-    .static-box {
-      background: var(--soft-blue);
-      border-left: 4px solid var(--blue-border);
-      color: #1e3a8a;
+    .static-box, .trap-box, .bihar-box {
       padding: 9px 12px;
       border-radius: 8px;
       font-size: 13.8px;
       margin-top: 7px;
+      border-left: 4px solid;
     }
 
-    .trap-box {
-      background: var(--soft-red);
-      border-left: 4px solid var(--red-border);
-      color: #7f1d1d;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 13.8px;
-      margin-top: 7px;
-    }
+    .static-box { background: var(--soft-blue); border-color: var(--blue-border); color: #1e3a8a; }
+    .trap-box { background: var(--soft-red); border-color: var(--red-border); color: #7f1d1d; }
+    .bihar-box { background: var(--soft-amber); border-color: var(--amber-border); color: #78350f; }
 
-    .bihar-box {
-      background: var(--soft-amber);
-      border-left: 4px solid var(--amber-border);
-      color: #78350f;
-      padding: 9px 12px;
-      border-radius: 8px;
-      font-size: 13.8px;
-      margin-top: 7px;
-    }
-
-    /* Responsive Tables */
     .table-wrap {
       overflow-x: auto;
-      margin: 12px 0 18px;
+      margin: 10px 0 16px;
       border: 1px solid var(--border);
       border-radius: 10px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
-      min-width: 540px;
-    }
-
-    th {
-      background: #f1f5f9;
-      color: #0f172a;
-      text-align: left;
-      padding: 10px 12px;
-      font-weight: 700;
-      border-bottom: 1.5px solid var(--border);
-    }
-
-    td {
-      padding: 9px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: top;
-    }
-
-    tr:last-child td { border-bottom: none; }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; min-width: 540px; }
+    th { background: #f1f5f9; color: #0f172a; text-align: left; padding: 10px 12px; border-bottom: 1.5px solid var(--border); }
+    td { padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
     tr:nth-child(even) td { background: #fafafa; }
 
-    /* Back to Top */
     .top-float {
       position: fixed;
       bottom: 18px;
@@ -314,12 +231,10 @@
       font-size: 18px;
       font-weight: bold;
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
     }
   </style>
 </head>
 <body>
-
   <div class="top-bar">
     <a href="current-affairs.html" class="nav-btn outline">← Current Affairs</a>
     <div class="bar-title">🛡️ Defence &amp; Security 2026</div>
@@ -330,130 +245,346 @@
     <div class="hero">
       <span class="hero-badge">🛡️ वार्षिक समसामयिकी संकलन (जनवरी – दिसंबर 2026)</span>
       <h1>रक्षा और सुरक्षा: समसामयिकी नोट्स 2026</h1>
-      <p>तिमाही-वार (Q1 से Q4) सभी मिसाइल परीक्षण, नौसैनिक पोत, सैन्य अभ्यास, DRDO उपलब्धियाँ, स्टैटिक तथ्य, एग्जाम ट्रैप्स और त्वरित पुनरीक्षण तालिकाएँ।</p>
+      <p>तिमाही-वार (Q1–Q4) टैब में बाँटे गए सभी 36 बिंदु, स्टैटिक तथ्य, एग्जाम ट्रैप और त्वरित पुनरीक्षण तालिकाएँ।</p>
     </div>
 
     <input type="text" id="defSearch" class="search-box" placeholder="🔍 टॉपिक या कीवर्ड खोजें (जैसे: अग्नि, INS, MILAN, DRDO, SIPRI, AFSPA, प्रलय)...">
 
-    <div class="toc-wrap">
-      <a href="#q1" class="toc-chip">तिमाही 1 (जन–मार्च)</a>
-      <a href="#q2" class="toc-chip">तिमाही 2 (अप्रै–जून)</a>
-      <a href="#q3" class="toc-chip">तिमाही 3 (जुलाई–सितं)</a>
-      <a href="#q4" class="toc-chip">तिमाही 4 (अक्टू–दिसं)</a>
-      <a href="#tables" class="toc-chip">📊 त्वरित पुनरीक्षण तालिकाएँ</a>
+    <div class="toc-wrap" role="tablist">
+      <button type="button" class="toc-chip active" data-target="q1">तिमाही 1 (जन–मार्च)</button>
+      <button type="button" class="toc-chip" data-target="q2">तिमाही 2 (अप्रै–जून)</button>
+      <button type="button" class="toc-chip" data-target="q3">तिमाही 3 (जुलाई–सितं)</button>
+      <button type="button" class="toc-chip" data-target="q4">तिमाही 4 (अक्टू–दिसं)</button>
+      <button type="button" class="toc-chip" data-target="tables">📊 तालिकाएँ</button>
+      <button type="button" class="toc-chip" data-target="all">सभी देखें</button>
     </div>
 
-    <!-- QUARTER 1 -->
-    <section class="sec-card" id="q1">
-      <div class="sec-header">
-        <span class="sec-num">Q1</span>
-        <h2>तिमाही 1: जनवरी – मार्च 2026</h2>
-      </div>
+    <!-- Q1 -->
+    <section class="sec-card active" id="q1">
+      <div class="sec-header"><span class="sec-num">Q1</span><h2>तिमाही 1: जनवरी – मार्च 2026</h2></div>
 
       <div class="topic-item">
         <h3>1. सैन्य क्वांटम मिशन का नीतिगत ढाँचा (जनवरी 2026)</h3>
         <p><strong>मुख्य बिंदु:</strong> सीडीएस (CDS) जनरल अनिल चौहान ने इसे जारी किया। यह तीनों सेनाओं में चार स्तंभों को एकीकृत करता है—क्वांटम संचार, क्वांटम कंप्यूटिंग, क्वांटम संवेदन और मापविज्ञान, तथा क्वांटम पदार्थ और उपकरण। यह राष्ट्रीय क्वांटम मिशन के अनुरूप है।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> राष्ट्रीय क्वांटम मिशन (2023–31) का कुल परिव्यय ₹6,003.65 करोड़ है। इसके अंतर्गत चार विषयगत केंद्र (T-Hubs) स्थापित किए गए हैं—कंप्यूटिंग, संचार, संवेदन और पदार्थ।</div>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> राष्ट्रीय क्वांटम मिशन (2023–31) का कुल परिव्यय ₹6,003.65 करोड़ है। चार विषयगत केंद्र (T-Hubs): कंप्यूटिंग, संचार, संवेदन और पदार्थ।</div>
       </div>
 
       <div class="topic-item">
         <h3>2. स्क्रैमजेट दहन कक्ष का 12 मिनट से अधिक परीक्षण (जनवरी 2026)</h3>
-        <p><strong>मुख्य बिंदु:</strong> DRDL हैदराबाद ने अपनी 'स्क्रैमजेट कनेक्ट पाइप टेस्ट' (Scramjet Connect Pipe Test) सुविधा में सक्रिय शीतलन वाले पूर्ण आकार के स्क्रैमजेट दहन कक्ष का 12 मिनट से अधिक समय तक भू-परीक्षण किया। यह हाइपरसोनिक क्रूज मिसाइलों के विकास की दिशा में अहम कदम है।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> स्क्रैमजेट (Supersonic Combustion Ramjet) सुपरसोनिक वायुप्रवाह में ईंधन जलाता है और वायुमंडल की ऑक्सीजन का उपयोग करता है (एयर-ब्रीदिंग इंजन)। ISRO ने 2016 में वायु-श्वासी स्क्रैमजेट का परीक्षण किया था। DRDL (Defence Research and Development Laboratory) हैदराबाद में स्थित मिसाइल प्रयोगशाला है।</div>
+        <p><strong>मुख्य बिंदु:</strong> DRDL हैदराबाद ने अपनी 'स्क्रैमजेट कनेक्ट पाइप टेस्ट' सुविधा में सक्रिय शीतलन वाले पूर्ण आकार के स्क्रैमजेट दहन कक्ष का 12 मिनट से अधिक भू-परीक्षण किया।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> स्क्रैमजेट एयर-ब्रीदिंग इंजन है; ISRO ने 2016 में इसका परीक्षण किया था। DRDL हैदराबाद में स्थित है।</div>
       </div>
 
       <div class="topic-item">
         <h3>3. MPATGM द्वारा गतिशील लक्ष्य का भेदन (जनवरी 2026)</h3>
-        <p><strong>मुख्य बिंदु:</strong> तीसरी पीढ़ी की 'दागो-और-भूल जाओ' (Fire-and-Forget) मानव-पोर्टेबल टैंक-रोधी निर्देशित मिसाइल (Man Portable Anti-Tank Guided Missile) ने गतिशील लक्ष्य को भेदा। इसमें ऊपर से आक्रमण (Top-Attack) की क्षमता, इमेजिंग इन्फ्रारेड (IIR) सीकर और टैंडम वारहेड है। परीक्षण KK Ranges, अहिल्या नगर (अहमदनगर), महाराष्ट्र में हुआ।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> भारत की प्रमुख टैंक-रोधी मिसाइलें—नाग (हेलीकॉप्टर संस्करण: HELINA / ध्रुवास्त्र), MPATGM और SANT (Stand-off Anti-Tank)। KK Ranges अहिल्या नगर (पूर्व नाम अहमदनगर) में स्थित है।</div>
+        <p><strong>मुख्य बिंदु:</strong> तीसरी पीढ़ी की 'दागो-और-भूल जाओ' मानव-पोर्टेबल टैंक-रोधी मिसाइल ने गतिशील लक्ष्य को भेदा (Top-Attack, IIR सीकर, टैंडम वारहेड)। परीक्षण KK Ranges, अहिल्या नगर, महाराष्ट्र में हुआ।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> नाग (HELINA/ध्रुवास्त्र), MPATGM और SANT प्रमुख ATGM हैं।</div>
       </div>
 
       <div class="topic-item">
         <h3>4. ICGS समुद्र प्रताप सेवा में शामिल (जनवरी 2026)</h3>
-        <p><strong>मुख्य बिंदु:</strong> रक्षा मंत्री ने 5 जनवरी 2026 को गोवा में ICGS समुद्र प्रताप को सेवा में शामिल किया। यह गोवा शिपयार्ड लिमिटेड (GSL) द्वारा निर्मित दो प्रदूषण नियंत्रण पोतों में पहला है और भारत का पहला स्वदेशी रूप से डिजाइन किया गया प्रदूषण नियंत्रण पोत (60% से अधिक स्वदेशी सामग्री) है। यह भारतीय तटरक्षक बल (Coast Guard) के बेड़े का सबसे बड़ा जहाज है।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> भारतीय तटरक्षक बल की स्थापना 1977 में हुई (तटरक्षक अधिनियम, 1978), जो रक्षा मंत्रालय के अधीन है। यह समुद्री तेल रिसाव की प्रतिक्रिया हेतु प्रमुख संस्था है (राष्ट्रीय तेल रिसाव आपदा आकस्मिकता योजना — NOS-DCP)।</div>
-        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> भारतीय तटरक्षक बल (ICG) रक्षा मंत्रालय के अधीन है, गृह मंत्रालय के नहीं (जबकि BSF और CRPF गृह मंत्रालय के अधीन हैं)।</div>
+        <p><strong>मुख्य बिंदु:</strong> 5 जनवरी 2026 को गोवा में सेवा में शामिल; GSL निर्मित पहला स्वदेशी प्रदूषण नियंत्रण पोत (60%+ स्वदेशी सामग्री)।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> ICG की स्थापना 1977 (अधिनियम 1978); NOS-DCP के लिए प्रमुख संस्था।</div>
+        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> ICG रक्षा मंत्रालय के अधीन है, गृह मंत्रालय के नहीं।</div>
       </div>
 
       <div class="topic-item">
         <h3>5. लोकायन 26 और ADMM-Plus आतंकवाद-रोधी समूह (जनवरी – नवंबर 2026)</h3>
         <ul>
-          <li>पाल प्रशिक्षण पोत <strong>INS सुदर्शिनी</strong> जनवरी में 'लोकायन 26' पर निकला। यह 13 देशों के 18 बंदरगाहों तक 10 महीने और 22,000 समुद्री मील की यात्रा थी, जिसमें Escale à Sète (फ्रांस) और SAIL 250 (न्यूयॉर्क) शामिल थे। अभियान पूरा कर पोत 2 नवंबर 2026 को कोच्चि लौटा।</li>
-          <li>भारत और मलेशिया ने नई दिल्ली में आतंकवाद-रोधी 16वें ADMM-Plus Experts' Working Group (2024–27 चक्र) की सह-अध्यक्षता की।</li>
+          <li><strong>INS सुदर्शिनी</strong> 'लोकायन 26' पर 13 देशों के 18 बंदरगाहों (22,000 NM) तक गई और 2 नवंबर 2026 को कोच्चि लौटी।</li>
+          <li>भारत-मलेशिया ने नई दिल्ली में 16वें ADMM-Plus Experts' Working Group (2024–27) की सह-अध्यक्षता की।</li>
         </ul>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> ADMM-Plus (2010) में 11 ASEAN सदस्य (10 पुराने + तिमोर-लेस्ते, जो अक्टूबर 2025 में 11वाँ सदस्य बना) और 8 संवाद भागीदार (भारत, चीन, जापान, दक्षिण कोरिया, ऑस्ट्रेलिया, न्यूज़ीलैंड, रूस, अमेरिका) शामिल हैं।</div>
-        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> अक्टूबर 2025 में तिमोर-लेस्ते के जुड़ने के बाद अब ASEAN के 11 सदस्य हैं, 10 नहीं।</div>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> ASEAN के 11 सदस्य (तिमोर-लेस्ते, अक्टू 2025) + 8 संवाद भागीदार।</div>
+        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> अब ASEAN के 11 सदस्य हैं, 10 नहीं।</div>
       </div>
 
       <div class="topic-item">
         <h3>6. गांधीनगर में BSL-4 प्रयोगशाला और NIDMS (जनवरी 2026)</h3>
-        <p><strong>मुख्य बिंदु:</strong> सबसे खतरनाक रोगजनकों पर शोध के लिए गुजरात बायोटेक्नोलॉजी रिसर्च सेंटर (गांधीनगर) में जैव-सुरक्षा स्तर-4 (BSL-4) नियंत्रित सुविधा का शिलान्यास किया गया। राष्ट्रीय सुरक्षा गार्ड (NSG) ने जाँचकर्ताओं के लिए IED घटनाओं का राष्ट्रीय डेटाबेस NIDMS (National IED Data Management System) शुरू किया।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> BSL-4 प्रयोगशालाएँ इबोला और निपाह जैसे अत्यंत घातक रोगजनकों पर कार्य करती हैं; भारत में NIV पुणे में पहले से एक BSL-4 लैब है। NSG ("ब्लैक कैट्स", स्थापना 1984) गृह मंत्रालय के अधीन है।</div>
+        <p><strong>मुख्य बिंदु:</strong> गुजरात बायोटेक्नोलॉजी रिसर्च सेंटर में BSL-4 सुविधा का शिलान्यास; NSG ने IED डेटाबेस NIDMS शुरू किया।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> NIV पुणे में पहले से BSL-4 लैब है; NSG (1984) गृह मंत्रालय के अधीन।</div>
       </div>
 
       <div class="topic-item">
         <h3>7. अग्नि-3 परीक्षण, SFDR प्रदर्शन और VSHORADS परीक्षण (फरवरी 2026)</h3>
         <ul>
-          <li>6 फरवरी को स्ट्रेटेजिक फोर्सेज कमांड (SFC) के अंतर्गत एकीकृत परीक्षण रेंज (ITR) चाँदीपुर, ओडिशा से परमाणु-सक्षम मध्यमवर्ती दूरी की बैलिस्टिक मिसाइल <strong>अग्नि-3</strong> (मारक दूरी 3,000 किमी से अधिक) का प्रशिक्षण प्रक्षेपण किया गया।</li>
-          <li>DRDO ने लंबी दूरी की हवा-से-हवा मिसाइलों में प्रयुक्त Solid Fuel Ducted Ramjet (SFDR) तकनीक का प्रदर्शन किया और मानव-पोर्टेबल VSHORADS (Very Short Range Air Defence System) का उड़ान परीक्षण किया।</li>
+          <li>6 फरवरी को चाँदीपुर से <strong>अग्नि-3</strong> (3,000+ किमी) का प्रशिक्षण प्रक्षेपण।</li>
+          <li>SFDR तकनीक का प्रदर्शन और VSHORADS का उड़ान परीक्षण।</li>
         </ul>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> अग्नि श्रृंखला की मारक दूरी: अग्नि-1 (~700 किमी), अग्नि-2 (~2,000 किमी), अग्नि-3 (~3,000 किमी), अग्नि-4 (~4,000 किमी), अग्नि-5 (5,000+ किमी; मार्च 2024 में 'मिशन दिव्यास्त्र' के तहत MIRV परीक्षण)। अग्नि-3 दो-चरणीय ठोस ईंधन वाली परमाणु-सक्षम मिसाइल है (2011 में शामिल)। ये मिसाइलें IGMDP (1983) से विकसित हुईं (ट्रिक — PATNA: पृथ्वी, अग्नि, त्रिशूल, नाग, आकाश)। स्ट्रेटेजिक फोर्सेज कमांड (2003), न्यूक्लियर कमांड अथॉरिटी (NCA) के अधीन कार्य करता है।</div>
-        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> अग्नि-3 एक IRBM (इंटरमीडिएट रेंज) है, ICBM नहीं। साथ ही, MIRV तकनीक अग्नि-5 में है, अग्नि-3 में नहीं।</div>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> अग्नि-1 (~700), अग्नि-2 (~2,000), अग्नि-3 (~3,000), अग्नि-4 (~4,000), अग्नि-5 (5,000+ किमी; MIRV)।</div>
+        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> अग्नि-3 IRBM है, ICBM नहीं; MIRV अग्नि-5 में है।</div>
       </div>
 
       <div class="topic-item">
         <h3>8. INS अंजदीप, MILAN 2026 और CTF 154 की कमान (फरवरी 2026)</h3>
         <ul>
-          <li>GRSE निर्मित स्वदेशी पनडुब्बी-रोधी उथले जल का युद्धपोत (ASW-SWC) <strong>INS अंजदीप</strong> 27 फरवरी 2026 को चेन्नई बंदरगाह पर नौसेना में शामिल हुआ।</li>
-          <li>बहुराष्ट्रीय नौसैनिक अभ्यास <strong>MILAN 2026</strong> (इंटरनेशनल फ्लीट रिव्यू के साथ) विशाखापत्तनम तट के पास INS विक्रांत पर संपन्न हुआ।</li>
-          <li>भारतीय नौसेना ने पहली बार मनामा, बहरीन में अमेरिकी नेतृत्व वाले कंबाइंड मैरीटाइम फोर्सेज (CMF) के कंबाइंड टास्क फोर्स 154 (CTF 154) (समुद्री प्रशिक्षण) की कमान संभाली।</li>
+          <li><strong>INS अंजदीप</strong> (ASW-SWC) 27 फरवरी को चेन्नई में शामिल।</li>
+          <li><strong>MILAN 2026</strong> विशाखापत्तनम (INS विक्रांत) में संपन्न; नौसेना ने पहली बार CTF 154 की कमान संभाली।</li>
         </ul>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> MILAN की शुरुआत 1995 में पोर्ट ब्लेयर में हुई थी। कंबाइंड मैरीटाइम फोर्सेज (US-नेतृत्व) का मुख्यालय बहरीन में है।</div>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> MILAN 1995 में पोर्ट ब्लेयर से शुरू; CMF मुख्यालय बहरीन में।</div>
       </div>
 
       <div class="topic-item">
         <h3>9. पोखरण में वायु शक्ति-2026 और अभ्यास खंजर (फरवरी 2026)</h3>
-        <p><strong>मुख्य बिंदु:</strong> राष्ट्रपति ने 27 फरवरी को पोखरण (राजस्थान) में भारतीय वायु सेना (IAF) का मारक क्षमता प्रदर्शन <strong>वायु शक्ति-2026</strong> देखा। भारत-किर्गिज़स्तान विशेष बल अभ्यास <strong>खंजर (KHANJAR)</strong> का 13वाँ संस्करण मिसामारी, असम में आयोजित हुआ।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> भारत के अन्य प्रमुख अभ्यास—दुस्तलिक (उज़्बेकिस्तान), काज़िंद/KAZIND (कज़ाख़स्तान), नोमैडिक एलिफेंट (मंगोलिया), शक्ति (फ्रांस), मैत्री (थाईलैंड), युद्ध अभ्यास (अमेरिका)।</div>
-        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> अभ्यास खंजर किर्गिज़स्तान के साथ होता है (कज़ाख़स्तान या उज़्बेकिस्तान के साथ नहीं)।</div>
+        <p><strong>मुख्य बिंदु:</strong> 27 फरवरी को पोखरण में वायु शक्ति-2026; खंजर (13वाँ) मिसामारी, असम में।</p>
+        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> खंजर किर्गिज़स्तान के साथ होता है।</div>
       </div>
 
       <div class="topic-item">
         <h3>10. डिब्रूगढ़ में पूर्वोत्तर की पहली आपातकालीन लैंडिंग सुविधा (फरवरी 2026)</h3>
-        <p><strong>मुख्य बिंदु:</strong> प्रधानमंत्री ने डिब्रूगढ़, असम में राष्ट्रीय राजमार्ग के एक हिस्से पर पूर्वोत्तर भारत की पहली आपातकालीन लैंडिंग सुविधा (ELF) का उद्घाटन किया, जहाँ आपात स्थिति में IAF के विमान उतर और उड़ान भर सकते हैं।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> भारत की पहली राजमार्ग आपातकालीन लैंडिंग सुविधा 2021 में बाड़मेर, राजस्थान के निकट NH-925A पर शुरू हुई थी।</div>
+        <p><strong>मुख्य बिंदु:</strong> डिब्रूगढ़, असम में पूर्वोत्तर की पहली ELF का उद्घाटन।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> पहली ELF 2021 में बाड़मेर (NH-925A) पर बनी थी।</div>
       </div>
 
       <div class="topic-item">
         <h3>11. नौसेना: दूनागिरी फ्रिगेट, संशोधक सर्वेक्षण पोत और NGOPV "शची" (मार्च 2026)</h3>
-        <p><strong>मुख्य बिंदु:</strong> GRSE, कोलकाता ने पाँचवाँ प्रोजेक्ट 17A (नीलगिरी-श्रेणी) स्टेल्थ फ्रिगेट <strong>दूनागिरी</strong> नौसेना को सौंपा। उसी दिन चौथा व अंतिम सर्वे वेसल (लार्ज) <strong>संशोधक</strong> तथा आठ ASW उथले जल युद्धपोतों में चौथा <strong>अग्रय</strong> भी सौंपा गया। पहला नेक्स्ट जनरेशन ऑफशोर पेट्रोल वेसल (NGOPV) <strong>"शची"</strong> 31 मार्च को गोवा शिपयार्ड में जलावतरित किया गया।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> प्रोजेक्ट 17A के तहत सात नीलगिरी-श्रेणी स्टेल्थ फ्रिगेट MDL मुंबई (4) और GRSE कोलकाता (3) द्वारा बनाए जा रहे हैं; इनके नाम भारतीय पर्वत श्रृंखलाओं पर रखे गए हैं।</div>
+        <p><strong>मुख्य बिंदु:</strong> GRSE ने दूनागिरी, संशोधक और अग्रय सौंपे; "शची" 31 मार्च को जलावतरित।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> प्रोजेक्ट 17A में 7 नीलगिरी-श्रेणी फ्रिगेट (MDL 4, GRSE 3)।</div>
       </div>
 
       <div class="topic-item">
         <h3>12. सेशेल्स के साथ LAMITIYE-2026 और IMEX (मार्च 2026)</h3>
-        <p><strong>मुख्य बिंदु:</strong> सेशेल्स के साथ 11वाँ LAMITIYE अभ्यास 9–20 मार्च को सेशेल्स डिफेंस एकेडमी में हुआ। क्रियोल भाषा में "Lamitiye" का अर्थ 'मित्रता' है। यह द्विवार्षिक अभ्यास (2001 से) है और पहली बार इसमें भारत की तीनों सेनाएँ शामिल हुईं। 27 मार्च को कोच्चि में IONS मैरीटाइम एक्सरसाइज (IMEX) का टेबल-टॉप अभ्यास हुआ।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> IONS (Indian Ocean Naval Symposium) भारत ने 2008 में शुरू किया था। IORA (1997) का सचिवालय मॉरीशस में स्थित है।</div>
+        <p><strong>मुख्य बिंदु:</strong> 11वाँ LAMITIYE (9–20 मार्च) सेशेल्स में; पहली बार तीनों सेनाएँ शामिल; 27 मार्च को कोच्चि में IMEX।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> IONS (2008); IORA सचिवालय मॉरीशस में।</div>
       </div>
 
       <div class="topic-item">
         <h3>13. रक्षा अनुबंध: तुंगुस्का, ALH Mk-III, VL-Shtil और ADC-150 (मार्च 2026)</h3>
         <ul>
-          <li>27 मार्च 2026 को रक्षा मंत्रालय ने कुल ₹858 करोड़ के दो अलग अनुबंध किए: थलसेना हेतु तुंगुस्का वायु रक्षा मिसाइल प्रणालियों के लिए ₹445 करोड़ (JSC Rosoboronexport, रूस) और नौसेना के P-8I विमानों के डिपो-स्तरीय निरीक्षण हेतु ₹413 करोड़ (Boeing India Defense Pvt Ltd)।</li>
-          <li>अलग से, तटरक्षक बल के 6 ALH Mk-III (समुद्री भूमिका) हेलीकॉप्टरों और नौसेना की VL-Shtil सतह-से-हवा मिसाइलों हेतु ₹5,083 करोड़ के अनुबंध हुए।</li>
-          <li>DRDO और नौसेना ने P-8I विमान से हवा से गिराए जाने वाले ADC-150 कंटेनर (150 किग्रा पेलोड) का सफल परीक्षण किया।</li>
+          <li>27 मार्च को ₹858 करोड़ के दो अनुबंध (तुंगुस्का ₹445 करोड़ + P-8I निरीक्षण ₹413 करोड़)।</li>
+          <li>6 ALH Mk-III और VL-Shtil हेतु ₹5,083 करोड़; ADC-150 का सफल परीक्षण।</li>
         </ul>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> ALH ध्रुव का निर्माण HAL करता है; तुंगुस्का रूसी तोप-मिसाइल वायु रक्षा प्रणाली है।</div>
-        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> ₹858 करोड़ दो अलग अनुबंधों का योग है (तुंगुस्का ₹445 करोड़ + P-8I निरीक्षण ₹413 करोड़), यह अकेला तुंगुस्का सौदा नहीं है।</div>
+        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> ₹858 करोड़ दो अनुबंधों का योग है, अकेला तुंगुस्का सौदा नहीं।</div>
       </div>
 
       <div class="topic-item">
         <h3>14. SIPRI रिपोर्ट: भारत विश्व का दूसरा सबसे बड़ा हथियार आयातक (मार्च 2026)</h3>
-        <p><strong>मुख्य बिंदु:</strong> मार्च 2026 के SIPRI हथियार-हस्तांतरण आँकड़ों के अनुसार, 2021–25 की अवधि में यूक्रेन के बाद भारत विश्व का दूसरा सबसे बड़ा हथियार आयातक रहा। भारत का कुल आयात 4% घटा है और इसमें रूस की हिस्सेदारी घटकर 40% रह गई (2016–20 में 51% थी)। वैश्विक हथियार निर्यात में अमेरिका का हिस्सा 42% रहा।</p>
-        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> SIPRI (Stockholm International Peace Research Institute) की स्थापना 1966 में स्टॉकहोम, स्वीडन में हुई थी।</div>
-        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> 2021–25 में सबसे बड़ा हथियार आयातक यूक्रेन है, जबकि भारत दूसरे स्थान पर है।</div>
+        <p><strong>मुख्य बिंदु:</strong> 2021–25 में यूक्रेन के बाद भारत दूसरा सबसे बड़ा आयातक (रूस का हिस्सा 40%, अमेरिका का निर्यात हिस्सा 42%)।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> SIPRI (1966) स्टॉकहोम, स्वीडन में स्थित है।</div>
       </div>
     </section>
 
-    <!-- QUARTER 2 -->
-    <section class="sec-card" id="
+    <!-- Q2 -->
+    <section class="sec-card" id="q2">
+      <div class="sec-header"><span class="sec-num">Q2</span><h2>तिमाही 2: अप्रैल – जून 2026</h2></div>
+
+      <div class="topic-item">
+        <h3>15. ऑपरेशन सिंदूर का एक वर्ष और रिकॉर्ड रक्षा निर्यात (मई 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> वित्त वर्ष 2025–26 में रक्षा निर्यात ₹38,424 करोड़ (+62.66%); SIPRI 2025 सैन्य व्यय में भारत 5वाँ (USD 92.1B)।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> पहलगाम हमला 22 अप्रैल 2025; ऑपरेशन सिंदूर 7 मई 2025।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>16. प्रमुख मिसाइल परीक्षण: उन्नत अग्नि (MIRV), स्क्रैमजेट, LRLACM, रुद्रम-II और TARA (मई – जून 2026)</h3>
+        <ul>
+          <li>MIRV तकनीक वाली उन्नत अग्नि व 22 मई को अग्नि-1 का परीक्षण।</li>
+          <li>स्क्रैमजेट 1,200+ सेकंड; जून में LRLACM, रुद्रम-II और TARA का परीक्षण।</li>
+        </ul>
+      </div>
+
+      <div class="topic-item">
+        <h3>17. नौसेना: INS तारागिरी शामिल, महेंद्रगिरी सौंपा गया और तीन पोतों की एक साथ कमीशनिंग (अप्रैल – जून 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> INS तारागिरी शामिल; 21 जून को कोलकाता में INS दूनागिरी, संशोधक व अग्रय की एक साथ कमीशनिंग।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>18. अभ्यास PRAGATI 2026 (पहला संस्करण) और अन्य अभ्यास (मई 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> उमरोई, मेघालय में PRAGATI (भारत + 12 देश); DUSTLIK, Cyclone-IV, IN-SLN DIVEX, CINBAX-II।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>19. NASM-SR: नौसैनिक हेलीकॉप्टर से पहला एकसाथ प्रक्षेपण (अप्रैल 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> ओडिशा तट के पास एक हेलीकॉप्टर से दो NASM-SR मिसाइलों का Salvo प्रक्षेपण।</p>
+        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> NASM-SR हेलीकॉप्टर से दागी जाती है, जहाज से नहीं।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>20. ULPGM-V3: ड्रोन से प्रक्षेपित सटीक मिसाइल (मई 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> 12.5 किग्रा UAV-लॉन्च्ड मिसाइल के अंतिम परीक्षण कुरनूल में पूरे।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>21. नेत्र AEW&amp;C को अंतिम परिचालन स्वीकृति (जून 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> स्वदेशी "नेत्र" (Embraer ERJ-145 आधारित) को FOC प्राप्त।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>22. वीरता पुरस्कार (चरण 1): 7 कीर्ति चक्र, 15 वीर चक्र, 29 शौर्य चक्र (जून 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> रक्षा अलंकरण समारोह 2026 (चरण 1) में कुल 51 वीरता पुरस्कार।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>23. रक्षा उत्पादन रिकॉर्ड ₹1.78 लाख करोड़ पहुँचा (जून 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> 2025–26 में उत्पादन ₹1.78 लाख करोड़ (+15.6%); DPSU ~76%, निजी क्षेत्र ~24%।</p>
+        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> रिकॉर्ड निर्यात ₹38,424 करोड़ है, ₹1 लाख करोड़ नहीं।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>24. लगभग पूरे पूर्वोत्तर से AFSPA हटाने की घोषणा (जून 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> 11 जून को घोषणा; 80%+ क्षेत्र पहले ही बाहर।</p>
+        <div class="static-box"><strong>📘 स्टैटिक तथ्य:</strong> AFSPA 1958; जीवन रेड्डी समिति (2005)।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>25. लैंड पोर्ट मैनेजमेंट सिस्टम (LPMS) का शुभारंभ (जून 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> 9 जून को LPMS शुरू; डॉकी व श्रीमंतपुर में नई सुविधाएँ।</p>
+        <div class="bihar-box"><strong>🎯 बिहार विशेष:</strong> रक्सौल (पूर्वी चंपारण) और जोगबनी (अररिया) नेपाल सीमा पर प्रमुख ICPs।</div>
+      </div>
+    </section>
+
+    <!-- Q3 -->
+    <section class="sec-card" id="q3">
+      <div class="sec-header"><span class="sec-num">Q3</span><h2>तिमाही 3: जुलाई – सितंबर 2026</h2></div>
+
+      <div class="topic-item">
+        <h3>26. "कुश" लंबी दूरी की सतह-से-हवा मिसाइल का पहला उड़ान परीक्षण (जुलाई – अगस्त 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> प्रोजेक्ट कुश (S-400 श्रेणी) का पहला परीक्षण; पिनाका व अग्नि-4 परीक्षण।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>27. "समुद्र प्रदक्षिणा": तीनों सेनाओं की पहली पूर्णतः महिला विश्व-परिक्रमा (जुलाई 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> IASV त्रिवेणी पर 9 महिला अधिकारियों ने 314 दिन (25,500 NM) में परिक्रमा पूरी की।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>28. नौसेना: INS महेंद्रगिरी, INS मालवन, INS निपुण, समर्थक और NGMV (जुलाई – अगस्त 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> महेंद्रगिरी, मालवन, निपुण शामिल; समर्थक सौंपा गया; NGMV की कील रखी गई।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>29. छठी सकारात्मक स्वदेशीकरण सूची (405 वस्तुएँ) और "RAKSHA" रोडमैप (अगस्त – सितंबर 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> 18 अगस्त को 405 वस्तुओं की सूची (389 DPSU + 16 ICG); 3 सितंबर को "RAKSHA" रोडमैप।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>30. प्रमुख सैन्य अभ्यास: तरंग शक्ति 2026, युद्ध अभ्यास, नोमैडिक एलिफेंट, SLINEX-26, AIME-2026 (अगस्त – अक्टूबर 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> जोधपुर में तरंग शक्ति (7 विदेशी वायु सेनाएँ), युद्ध अभ्यास (औली/महाजन), नोमैडिक एलिफेंट (पिथौरागढ़), SLINEX-26, AIME-2026।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>31. स्वतंत्रता दिवस वीरता पुरस्कार 2026 (अगस्त 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> कुल 78 पुरस्कार घोषित, जिनमें 9 कीर्ति चक्र।</p>
+      </div>
+    </section>
+
+    <!-- Q4 -->
+    <section class="sec-card" id="q4">
+      <div class="sec-header"><span class="sec-num">Q4</span><h2>तिमाही 4: अक्टूबर – दिसंबर 2026</h2></div>
+
+      <div class="topic-item">
+        <h3>32. नए DRDO अध्यक्ष, SRIJAN स्टार्टअप विलेज और SIPRI Top 100 (नवंबर – दिसंबर 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> डॉ. जगन्नाथ नायक DRDO अध्यक्ष; SRIJAN विलेज; SIPRI Top 100 में HAL (48), BEL (62), MDL (96)।</p>
+      </div>
+
+      <div class="topic-item">
+         <h3>33. नौसेना: INS मांगरोल, सूर्य (FSS-1), INS समर्थक, विंध्यगिरी और INDRA-2026 (अक्टूबर – नवंबर 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> मांगरोल व समर्थक शामिल; सूर्य जलावतरित; विंध्यगिरी सौंपा गया; INS सह्याद्रि INDRA-2026 के लिए रूस पहुँचा।</p>
+        <div class="trap-box"><strong>⚠️ एग्जाम ट्रैप:</strong> Launch, Delivery और Commissioning तीन अलग चरण हैं।</div>
+      </div>
+
+      <div class="topic-item">
+        <h3>34. प्रलय अर्ध-बैलिस्टिक मिसाइल का परीक्षण (नवंबर 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> 5 नवंबर को उपयोगकर्ता परीक्षण (150–500 किमी, पारंपरिक वारहेड)।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>35. IAF की परिचालन उड़ान इकाई की कमान संभालने वाली पहली महिला (दिसंबर 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> 7 दिसंबर को विंग कमांडर खुशबू गुप्ता पहली महिला बनीं।</p>
+      </div>
+
+      <div class="topic-item">
+        <h3>36. रक्षा अधिग्रहण परिषद (DAC) द्वारा ₹2.12 लाख करोड़ के प्रस्तावों को मंजूरी (अक्टूबर 2026)</h3>
+        <p><strong>मुख्य बिंदु:</strong> 26 अक्टूबर को AoN (~82% भारतीय उद्योग से)।</p>
+      </div>
+    </section>
+
+    <!-- TABLES -->
+    <section class="sec-card" id="tables">
+      <div class="sec-header"><span class="sec-num">📊</span><h2>त्वरित पुनरीक्षण तालिकाएँ</h2></div>
+
+      <h3>1. प्रमुख सैन्य अभ्यास (2026)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>अभ्यास</th><th>भागीदार</th><th>स्थान / संस्करण</th><th>विशेष तथ्य</th></tr></thead>
+          <tbody>
+            <tr><td><strong>MILAN 2026</strong></td><td>बहुराष्ट्रीय नौसैनिक</td><td>विशाखापत्तनम</td><td>1995 में शुरू</td></tr>
+            <tr><td><strong>वायु शक्ति-2026</strong></td><td>IAF</td><td>पोखरण (27 फर)</td><td>राष्ट्रपति ने देखा</td></tr>
+            <tr><td><strong>खंजर</strong></td><td>भारत–किर्गिज़स्तान</td><td>मिसामारी (13वाँ)</td><td>विशेष बल</td></tr>
+            <tr><td><strong>LAMITIYE-2026</strong></td><td>भारत–सेशेल्स</td><td>सेशेल्स (11वाँ)</td><td>तीनों सेनाएँ शामिल</td></tr>
+            <tr><td><strong>PRAGATI 2026</strong></td><td>भारत + 12 देश</td><td>उमरोई (पहला)</td><td>IOR साझेदारी</td></tr>
+            <tr><td><strong>तरंग शक्ति 2026</strong></td><td>भारत + 7 वायु सेनाएँ</td><td>जोधपुर (2रा)</td><td>Power in Partnership</td></tr>
+            <tr><td><strong>युद्ध अभ्यास</strong></td><td>भारत–अमेरिका</td><td>औली / महाजन (22वाँ)</td><td>थलसेना</td></tr>
+            <tr><td><strong>नोमैडिक एलिफेंट</strong></td><td>भारत–मंगोलिया</td><td>पिथौरागढ़ (18वाँ)</td><td>थलसेना</td></tr>
+            <tr><td><strong>AIME-2026</strong></td><td>भारत–ASEAN</td><td>सुबिक खाड़ी (2रा)</td><td>समुद्री</td></tr>
+            <tr><td><strong>INDRA-2026</strong></td><td>भारत–रूस</td><td>रूस</td><td>INS सह्याद्रि</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>2. नौसैनिक पोत (2026)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>पोत</th><th>श्रेणी</th><th>निर्माता</th><th>स्थिति</th></tr></thead>
+          <tbody>
+            <tr><td><strong>ICGS समुद्र प्रताप</strong></td><td>प्रदूषण नियंत्रण</td><td>GSL</td><td>शामिल (5 जन)</td></tr>
+            <tr><td><strong>INS अंजदीप</strong></td><td>ASW-SWC</td><td>GRSE</td><td>शामिल (27 फर)</td></tr>
+            <tr><td><strong>शची / संघमित्रा</strong></td><td>NGOPV</td><td>GSL / GRSE</td><td>जलावतरण</td></tr>
+            <tr><td><strong>INS तारागिरी</strong></td><td>प्रोजेक्ट 17A (4था)</td><td>MDL</td><td>शामिल</td></tr>
+            <tr><td><strong>दूनागिरी, संशोधक, अग्रय</strong></td><td>P-17A / सर्वे / ASW</td><td>GRSE</td><td>शामिल (21 जून)</td></tr>
+            <tr><td><strong>INS महेंद्रगिरी</strong></td><td>प्रोजेक्ट 17A (6ठा)</td><td>MDL</td><td>शामिल</td></tr>
+            <tr><td><strong>मालवन / मांगरोल</strong></td><td>माहे-श्रेणी</td><td>CSL</td><td>शामिल</td></tr>
+            <tr><td><strong>INS निपुण</strong></td><td>निस्तार-श्रेणी</td><td>HSL</td><td>शामिल (31 अग)</td></tr>
+            <tr><td><strong>सूर्य (FSS-1)</strong></td><td>फ्लीट सपोर्ट</td><td>HSL</td><td>जलावतरण (6 अक्टू)</td></tr>
+            <tr><td><strong>INS समर्थक</strong></td><td>बहुउद्देशीय</td><td>L&amp;T</td><td>शामिल (16 अक्टू)</td></tr>
+            <tr><td><strong>विंध्यगिरी</strong></td><td>प्रोजेक्ट 17A (7वाँ)</td><td>GRSE</td><td>सौंपा गया (27 नवं)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>3. प्रमुख आँकड़े</h3>
+      <div class="bihar-box">
+        <ul>
+          <li><strong>रक्षा उत्पादन (2025–26):</strong> ₹1.78 लाख करोड़ (लक्ष्य 2029: ₹3 लाख करोड़)</li>
+          <li><strong>रक्षा निर्यात (2025–26):</strong> ₹38,424 करोड़ (लक्ष्य 2029: ₹50,000 करोड़)</li>
+          <li><strong>सैन्य व्यय (SIPRI 2025):</strong> 5वाँ (USD 92.1B) | <strong>आयात (2021–25):</strong> 2रा (रूस 40%)</li>
+          <li><strong>DAC मंजूरी (अक्टू 2026):</strong> ₹2.12 लाख करोड़ (~82% भारतीय उद्योग)</li>
+        </ul>
+      </div>
+    </section>
+  </div>
+
+  <button class="top-float" onclick="window.scrollTo({top:0, behavior:'smooth'})" title="Top">↑</button>
+
+  <script>
+    const chips = document.querySelectorAll(".toc-chip");
+    const sections = document.querySelectorAll(".sec-card");
+    const topics = document.querySelectorAll(".topic-item");
+    const searchInput = document.getElementById("defSearch");
+
+    function showTab(target) {
+      chips.forEach(c => c.classList.toggle("active", c.dataset.target === target));
+      sections.forEach(sec => {
+        sec.classList.toggle("active", target === "all" || sec.id === target);
+      });
+      topics.forEach(t => t.style.display = "");
+      if (searchInput.value.trim() !== "") {
+        searchInput.dispatchEvent(new Event("input"));
+      }
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    chips.forEach(chip => chip.addEventListener("click", () => showTab(chip.dataset.target)));
+
+    searchInput.addEventListener("input", function () {
+      const q = this.value.trim().toLowerCase();
+      if (!q) {
+        topics.forEach(t => t.style.display = "");
+        return;
+      }
+      sections.forEach(sec => sec.classList.add("active"));
+      topics.forEach(item => {
+        item.style.display = item.innerText.toLowerCase().includes(q) ? "" : "none";
+      });
+    });
+  </script>
+</body>
+</html>
