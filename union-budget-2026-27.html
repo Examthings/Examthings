@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Union Budget 2026–27 — Master Notes & Exam Traps | ExamThings</title>
+  <style>
+    :root {
+      --bg: #f6f7fb;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #146c43;
+      --primary-dark: #0f5132;
+      --accent: #8b1a24;
+      --soft-green: #ecfdf5;
+      --soft-blue: #eff6ff;
+      --blue-border: #2563eb;
+      --soft-amber: #fffbeb;
+      --amber-border: #d97706;
+      --soft-red: #fef2f2;
+      --red-border: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 65px;
+    }
+
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 11px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+
+    .bar-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--accent);
+      text-align: center;
+    }
+
+    .container {
+      max-width: 840px;
+      margin: 0 auto;
+      padding: 16px 12px;
+    }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #0f5132, #146c43 60%, #198754);
+      color: #fff;
+      padding: 22px 18px;
+      border-radius: 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 6px 18px rgba(20, 108, 67, 0.2);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      letter-spacing: 0.4px;
+    }
+
+    .hero h1 {
+      font-size: 22px;
+      line-height: 1.3;
+      margin-bottom: 6px;
+    }
+
+    .hero p {
+      font-size: 14px;
+      opacity: 0.92;
+    }
+
+    /* Search Box */
+    .search-box {
+      width: 100%;
+      padding: 11px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      font-size: 14.5px;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(20, 108, 67, 0.12);
+    }
+
+    /* Quick Jump Chips */
+    .toc-wrap {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 8px;
+      margin-bottom: 16px;
+      scrollbar-width: none;
+    }
+    .toc-wrap::-webkit-scrollbar { display: none; }
+
+    .toc-chip {
+      flex-shrink: 0;
+      text-decoration: none;
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      transition: 0.2s;
+    }
+
+    .toc-chip:hover {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    /* Section Cards */
+    .sec-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 16px;
+      margin-bottom: 18px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+      scroll-margin-top: 68px;
+    }
+
+    .sec-header {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding-bottom: 10px;
+      margin-bottom: 14px;
+      border-bottom: 2px solid var(--soft-green);
+    }
+
+    .sec-num {
+      background: var(--primary);
+      color: #fff;
+      font-weight: 800;
+      font-size: 13px;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sec-header h2 {
+      font-size: 17.5px;
+      color: #0f172a;
+      line-height: 1.3;
+    }
+
+    h3 {
+      font-size: 15.5px;
+      color: var(--accent);
+      margin: 16px 0 8px;
+      padding-left: 9px;
+      border-left: 3.5px solid var(--accent);
+    }
+
+    p {
+      font-size: 14.5px;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+
+    ul, ol {
+      padding-left: 20px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 7px;
+      font-size: 14.5px;
+      color: #1e293b;
+    }
+
+    li ul {
+      margin-top: 5px;
+      margin-bottom: 4px;
+    }
+
+    /* Callout Boxes (Exam Value-Add, Tips, Traps) */
+    .callout {
+      margin: 14px 0 6px;
+      padding: 13px 15px;
+      border-radius: 10px;
+      font-size: 14px;
+      border-left: 4px solid;
+    }
+
+    .callout-title {
+      font-weight: 800;
+      font-size: 14px;
+      margin-bottom: 6px;
+      display: block;
+    }
+
+    .callout ul { margin-bottom: 0; }
+    .callout li { font-size: 13.8px; margin-bottom: 5px; }
+    .callout li:last-child { margin-bottom: 0; }
+
+    .callout-blue {
+      background: var(--soft-blue);
+      border-color: var(--blue-border);
+      color: #1e3a8a;
+    }
+
+    .callout-amber {
+      background: var(--soft-amber);
+      border-color: var(--amber-border);
+      color: #78350f;
+    }
+
+    .callout-red {
+      background: var(--soft-red);
+      border-color: var(--red-border);
+      color: #7f1d1d;
+    }
+
+    /* Responsive Tables */
+    .table-wrap {
+      overflow-x: auto;
+      margin: 12px 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+      min-width: 480px;
+    }
+
+    th {
+      background: #f1f5f9;
+      color: #0f172a;
+      text-align: left;
+      padding: 10px 12px;
+      font-weight: 700;
+      border-bottom: 1.5px solid var(--border);
+    }
+
+    td {
+      padding: 9px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:last-child td { border-bottom: none; }
+    tr:nth-child(even) td { background: #fafafa; }
+
+    /* Highlight Grid for 3 Kartavyas */
+    .kartavya-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 10px;
+      margin: 10px 0 14px;
+    }
+
+    .kartavya-box {
+      background: var(--soft-green);
+      border: 1px solid #bbf7d0;
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 13.8px;
+    }
+
+    .kartavya-box strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 3px;
+    }
+
+    /* Back to Top */
+    .top-float {
+      position: fixed;
+      bottom: 18px;
+      right: 16px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <a href="current-affairs.html" class="nav-btn outline">← Current Affairs</a>
+    <div class="bar-title">📊 Union Budget 2026–27</div>
+    <a href="index.html" class="nav-btn">Home</a>
+  </div>
+
+  <div class="container">
+    <div class="hero">
+      <span class="hero-badge">🔥 BPSC &amp; UPSC SPECIAL NOTES</span>
+      <h1>Union Budget 2026–27: Complete Compilation</h1>
+      <p>Static Basics, 3 Kartavyas, Deficit Indicators, Rupee Flow, Ministry Allocations, Purvodaya, 16th Finance Commission, Tax Reforms &amp; Rapid-Revision Cheat Sheet.</p>
+    </div>
+
+    <input type="text" id="budgetSearch" class="search-box" placeholder="🔍 Search topic (e.g. Fiscal Deficit, Purvodaya, Patna, Tax, SHAKTI, Rare Earth)...">
+
+    <div class="toc-wrap">
+      <a href="#sec1" class="toc-chip">1. Highlights &amp; Basics</a>
+      <a href="#sec2" class="toc-chip">2. 3 Kartavyas &amp; Deficits</a>
+      <a href="#sec3" class="toc-chip">3. Rupee Flow &amp; Ministries</a>
+      <a href="#sec4" class="toc-chip">4. Manufacturing &amp; MSME</a>
+      <a href="#sec5" class="toc-chip">5. Infra &amp; Purvodaya</a>
+      <a href="#sec6" class="toc-chip">6. Social, Agri &amp; Culture</a>
+      <a href="#sec7" class="toc-chip">7. 16th FC &amp; Tax Reforms</a>
+      <a href="#sec8" class="toc-chip">8. Cheat Sheet &amp; Traps</a>
+    </div>
+
+    <!-- SECTION 1 -->
+    <section class="sec-card" id="sec1">
+      <div class="sec-header">
+        <span class="sec-num">1</span>
+        <h2>Union Budget 2026–27: Key Highlights &amp; Static Basics</h2>
+      </div>
+
+      <h3>Historic Firsts &amp; Presentation Details</h3>
+      <ul>
+        <li><strong>Date &amp; Day:</strong> Presented on <strong>Sunday, February 1, 2026</strong> by Finance Minister Nirmala Sitharaman—the first time in India's history that a Union Budget was presented on a Sunday.</li>
+        <li><strong>Venue:</strong> First Budget prepared in <strong>Kartavya Bhavan (Kartavya Bhavan 1)</strong>.</li>
+        <li><strong>Occasion:</strong> Presented on <strong>Magha Purnima</strong> and the birth anniversary of <strong>Guru Ravidas</strong>.</li>
+        <li><strong>FM Record:</strong> Nirmala Sitharaman presented her <strong>9th consecutive Budget</strong>, second only to Morarji Desai (10 times total).</li>
+        <li><strong>Attire &amp; Format:</strong> Wore a traditional handwoven <strong>Kanjeevaram silk saree (Tamil Nadu)</strong>. Presented in paperless form (continuing the tradition started in 2019 when she replaced the colonial leather briefcase with a red-cloth <em>bahi-khata</em>).</li>
+      </ul>
+
+      <h3>Constitutional &amp; Historical Facts</h3>
+      <ul>
+        <li><strong>Constitutional Term:</strong> The word "Budget" is not mentioned in the Indian Constitution; <strong>Article 112</strong> refers to it as the <strong>Annual Financial Statement (AFS)</strong>.</li>
+        <li><strong>Nodal Department:</strong> Prepared by the <strong>Department of Economic Affairs (DEA)</strong> under the Ministry of Finance.</li>
+        <li><strong>First Budget of India:</strong> 7 April 1860, presented by <strong>James Wilson</strong>.</li>
+        <li><strong>First Budget of Independent India:</strong> 26 November 1947, presented by <strong>R.K. Shanmukham Chetty</strong>.</li>
+      </ul>
+
+      <div class="callout callout-blue">
+        <span class="callout-title">📘 Exam Value-Add (Static Polity / Economy)</span>
+        <ul>
+          <li><strong>Related Articles:</strong> Art. 110 (Money Bill), Art. 113 (Procedure in Parliament regarding estimates), Art. 114 (Appropriation Bill), Art. 116 (Vote on Account), Art. 117 (Financial Bills), Art. 266 (Consolidated Fund of India).</li>
+          <li><strong>2017 Reforms:</strong> Railway Budget was merged with the Union Budget (on <strong>Bibek Debroy Committee</strong> recommendation), presentation date was shifted from the last working day of February to <strong>1 February</strong>, and Plan vs Non-Plan distinction was abolished.</li>
+          <li><strong>First Budget of Republic India (1950):</strong> Presented by <strong>John Mathai</strong>.</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 2 -->
+    <section class="sec-card" id="sec2">
+      <div class="sec-header">
+        <span class="sec-num">2</span>
+        <h2>Vision, 3 Kartavyas &amp; Macro-Fiscal Snapshot (BE 2026–27)</h2>
+      </div>
+
+      <h3>Government's Sankalp &amp; 3 Kartavyas (Yuva Shakti)</h3>
+      <p>The Budget reflects the government's <em>Sankalp</em> to prioritise the poor, underprivileged, and disadvantaged sections through <strong>Three Kartavyas</strong>:</p>
+
+      <div class="kartavya-grid">
+        <div class="kartavya-box">
+          <strong>1️⃣ First Kartavya</strong>
+          Accelerate and sustain economic growth.
+        </div>
+        <div class="kartavya-box">
+          <strong>2️⃣ Second Kartavya</strong>
+          Fulfil aspirations of people and build their capacity.
+        </div>
+        <div class="kartavya-box">
+          <strong>3️⃣ Third Kartavya</strong>
+          Aligned with the vision of <em>Sabka Saath, Sabka Vikas</em>.
+        </div>
+      </div>
+
+      <p><strong>6 Pillars under the First Kartavya:</strong></p>
+      <ol>
+        <li>Scaling up manufacturing in 7 strategic and frontier sectors.</li>
+        <li>Rejuvenating legacy industrial sectors.</li>
+        <li>Creating "Champion MSMEs".</li>
+        <li>Delivering a powerful push to Infrastructure.</li>
+        <li>Ensuring long-term energy security and stability.</li>
+        <li>Developing City Economic Regions (CER).</li>
+      </ol>
+
+      <h3>Budget Numbers &amp; Deficit Indicators (BE 2026–27)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Indicator</th>
+              <th>Figure (BE 2026–27)</th>
+              <th>Comparison / Formula &amp; Exam Note</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Total Expenditure</strong></td>
+              <td>₹53,47,315 crore (~₹53.47 lakh cr)</td>
+              <td>↑ 7.3% over RE 2025–26</td>
+            </tr>
+            <tr>
+              <td><strong>Revenue Expenditure</strong></td>
+              <td>₹41.25 lakh crore</td>
+              <td>↑ 6.6%; does NOT create assets (salaries, interest, subsidies)</td>
+            </tr>
+            <tr>
+              <td><strong>Capital Expenditure (Capex)</strong></td>
+              <td>₹12.2 lakh crore</td>
+              <td>↑ 11.5% (up from ₹2 lakh cr in 2014–15); creates assets</td>
+            </tr>
+            <tr>
+              <td><strong>Revenue Receipts</strong></td>
+              <td>₹35.3 lakh crore</td>
+              <td>Tax + Non-Tax revenue</td>
+            </tr>
+            <tr>
+              <td><strong>Capital Receipts</strong></td>
+              <td>₹18.1 lakh crore</td>
+              <td>Debt + Non-Debt receipts</td>
+            </tr>
+            <tr>
+              <td><strong>Total Receipts (excl. borrowings)</strong></td>
+              <td>₹36,51,547 crore</td>
+              <td>↑ 7.2%</td>
+            </tr>
+            <tr>
+              <td><strong>Fiscal Deficit</strong></td>
+              <td>₹16,95,768 cr (<strong>4.3% of GDP</strong>)</td>
+              <td>Total Exp. − Total Receipts (excl. borrowings); down from 4.4% (RE 2025–26)</td>
+            </tr>
+            <tr>
+              <td><strong>Revenue Deficit</strong></td>
+              <td><strong>1.5% of GDP</strong></td>
+              <td>Total Revenue Exp. − Total Revenue Receipts</td>
+            </tr>
+            <tr>
+              <td><strong>Primary Deficit</strong></td>
+              <td><strong>0.7% of GDP</strong></td>
+              <td>Fiscal Deficit − Interest Payments</td>
+            </tr>
+            <tr>
+              <td><strong>Effective Revenue Deficit</strong></td>
+              <td><strong>0.3% of GDP</strong></td>
+              <td>Revenue Deficit − Grants for creation of capital assets</td>
+            </tr>
+            <tr>
+              <td><strong>Debt-to-GDP Ratio</strong></td>
+              <td><strong>55.6%</strong> (BE 2026–27)</td>
+              <td>Down from 56.1% (RE 2025–26); Target: <strong>50 ± 1% by 2030–31</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-amber">
+        <span class="callout-title">💡 Concept Clarity (Hinglish Tip)</span>
+        <ul>
+          <li><strong>Fiscal Deficit</strong> batata hai ki sarkar ko total kitna udhaar (borrowing) lena padega.</li>
+          <li><strong>Primary Deficit</strong> batata hai ki purane karz ka interest chukane ke baad current year ke kharchon ke liye kitna naya udhaar chahiye. Agar Primary Deficit = 0 ho, matlab sarkar sirf purana interest dene ke liye borrow kar rahi hai.</li>
+          <li><strong>Note on Debt-to-GDP:</strong> 56.1% <strong>RE 2025–26</strong> ka hai aur 55.6% <strong>BE 2026–27</strong> ka. Exam mein BE vs RE dhyan se padhna!</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- SECTION 3 -->
+    <section class="sec-card" id="sec3">
+      <div class="sec-header">
+        <span class="sec-num">3</span>
+        <h2>Rupee Comes From, Rupee Goes To &amp; Ministry Allocations</h2>
+      </div>
+
+      <h3>Money Flow (Per Rupee / %)</h3>
+      <ul>
+        <li><strong>Rupee Comes From (Top Sources):</strong>
+          <ul>
+            <li><strong>Borrowings &amp; Other Liabilities:</strong> 24p (Largest overall source)</li>
+            <li><strong>Income Tax:</strong> 21p (Largest tax source)</li>
+            <li><strong>Corporation Tax:</strong> 18p</li>
+            <li><strong>GST &amp; Other Taxes:</strong> 15p</li>
+            <li><strong>Non-Tax Revenue:</strong> 10p</li>
+            <li><em>Remaining share:</em> Union Excise Duties, Customs, and Non-Debt Capital Receipts.</li>
+          </ul>
+        </li>
+        <li><strong>Rupee Goes To (Top Outflows):</strong>
+          <ul>
+            <li><strong>States' Share of Taxes &amp; Duties:</strong> 22p (Largest overall outflow)</li>
+            <li><strong>Interest Payments:</strong> 20p (Largest single central expenditure item)</li>
+            <li><strong>Central Sector Schemes:</strong> 17p</li>
+            <li><strong>Defence:</strong> 11p</li>
+            <li><em>Remaining share:</em> Centrally Sponsored Schemes, Finance Commission &amp; Other Transfers, Major Subsidies, Civil Pensions, and Other Expenditures.</li>
+          </ul>
+        </li>
+        <li><strong>Total Transfer to States:</strong> Increased from ₹23.4 lakh crore (2025–26) to <strong>₹26.2 lakh crore (2026–27)</strong>.</li>
+      </ul>
+
+      <h3>Expenditure on Major Items (in ₹ Crore)</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Rank</th>
+              <th>Sector / Ministry</th>
+              <th>Allocation (₹ Cr)</th>
+              <th>Rank</th>
+              <th>Sector / Ministry</th>
+              <th>Allocation (₹ Cr)</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>1</strong></td><td>Transport</td><td>5,98,520</td><td><strong>10</strong></td><td>IT &amp; Telecom</td><td>74,560</td></tr>
+            <tr><td><strong>2</strong></td><td>Defence</td><td>5,94,585</td><td><strong>11</strong></td><td>Commerce &amp; Industry</td><td>70,296</td></tr>
+            <tr><td><strong>3</strong></td><td>Rural Development</td><td>2,73,108</td><td><strong>12</strong></td><td>Social Welfare</td><td>62,362</td></tr>
+            <tr><td><strong>4</strong></td><td>Home Affairs</td><td>2,55,234</td><td><strong>13</strong></td><td>Scientific Departments</td><td>55,756</td></tr>
+            <tr><td><strong>5</strong></td><td>Agriculture &amp; Allied</td><td>1,62,671</td><td><strong>14</strong></td><td>Tax Administration</td><td>45,500</td></tr>
+            <tr><td><strong>6</strong></td><td>Education</td><td>1,39,289</td><td><strong>15</strong></td><td>External Affairs</td><td>22,119</td></tr>
+            <tr><td><strong>7</strong></td><td>Energy</td><td>1,09,029</td><td><strong>16</strong></td><td>Finance</td><td>20,649</td></tr>
+            <tr><td><strong>8</strong></td><td>Health</td><td>1,04,599</td><td><strong>17</strong></td><td>Development of North East</td><td>6,812</td></tr>
+            <tr><td><strong>9</strong></td><td>Urban Development</td><td>85,522</td><td>—</td><td>—</td><td>—</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout callout-amber">
+        <span 
