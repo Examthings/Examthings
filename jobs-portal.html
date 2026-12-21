@@ -3,53 +3,393 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Job Portal — ExamThings</title>
+  <title>Latest Govt Jobs Portal (2026–2027) | ExamThings</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f5f7fb; color: #111827; }
-    .wrap { max-width: 900px; margin: 0 auto; padding: 16px; }
-    .cats { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
-    .cat-btn { border: 1px solid #cbd5e1; background: #fff; padding: 8px 14px; border-radius: 999px; cursor: pointer; font-weight: 600; }
-    .cat-btn.active { background: #1d4ed8; color: #fff; border-color: #1d4ed8; }
-    .job-card { background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px; margin-bottom: 10px; cursor: pointer; }
-    .job-card:hover { border-color: #1d4ed8; }
-    .detail { display: none; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; padding: 18px; }
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #4f46e5;
+      --primary-dark: #312e81;
+      --teal: #0f766e;
+      --green: #15803d;
+      --amber: #b45309;
+      --red: #b91c1c;
+      --soft-indigo: #eef2ff;
+      --soft-green: #f0fdf4;
+      --soft-amber: #fffbeb;
+      --soft-red: #fef2f2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.72;
+      padding-bottom: 64px;
+    }
+
+    /* Sticky Top Bar */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.05);
+    }
+
+    .nav-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 7px 12px;
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .nav-btn.outline {
+      background: #fff;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+    }
+
+    .bar-title {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .wrap { max-width: 960px; margin: 0 auto; padding: 16px 12px; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #1e1b4b 0%, #4338ca 52%, #0f766e 100%);
+      color: #fff;
+      padding: 24px 20px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 28px rgba(30, 27, 75, 0.18);
+    }
+
+    .hero-pill {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.18);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 { font-size: 23px; line-height: 1.3; margin-bottom: 8px; }
+    .hero p { font-size: 14.2px; opacity: 0.95; max-width: 720px; }
+
+    /* Search & Category Controls */
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
+
+    .search-box {
+      width: 100%;
+      padding: 12px 15px;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      font-size: 14.5px;
+      background: #fff;
+      color: var(--text);
+      outline: none;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.03);
+    }
+    .search-box:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+
+    .tab-btn {
+      flex-shrink: 0;
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(79, 70, 229, 0.25);
+    }
+
+    /* Job Cards */
+    .cat-section { margin-bottom: 22px; }
+    .cat-heading {
+      font-size: 16.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 10px;
+      padding: 6px 12px;
+      background: var(--soft-indigo);
+      border-left: 4px solid var(--primary);
+      border-radius: 0 8px 8px 0;
+    }
+
+    .job-grid { display: grid; gap: 11px; }
+
+    .job-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+    }
+    .job-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--primary);
+      box-shadow: 0 10px 22px rgba(15, 23, 42, 0.06);
+    }
+
+    .job-title { font-size: 15.5px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .job-meta { font-size: 13px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .pill {
+      display: inline-block;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .pill-cat { background: var(--soft-indigo); color: var(--primary-dark); }
+    .pill-date { background: var(--soft-amber); color: var(--amber); }
+    .pill-urgent { background: var(--soft-red); color: var(--red); border: 1px solid #fecaca; }
+
+    .read-chip {
+      flex-shrink: 0;
+      background: #f8fafc;
+      color: var(--primary-dark);
+      border: 1px solid #cbd5e1;
+      padding: 8px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    /* Full Article Detail View */
+    .detail {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.07);
+    }
     .detail.show { display: block; }
-    .back-btn { background: #e2e8f0; border: 0; padding: 8px 12px; border-radius: 8px; cursor: pointer; font-weight: 600; margin-bottom: 12px; }
-    table { width: 100%; border-collapse: collapse; margin-top: 14px; }
-    td, th { border: 1px solid #cbd5e1; padding: 10px; text-align: left; }
-    th { background: #fde047; color: #111827; }
-    .btn { display: inline-block; padding: 8px 14px; border-radius: 8px; text-decoration: none; font-weight: 700; color: #fff; }
-    .btn-apply { background: #15803d; }
-    .btn-official { background: #1d4ed8; }
-    .muted { color: #475569; font-size: 14px; }
+
+    .back-btn {
+      background: #e2e8f0;
+      color: var(--text);
+      border: 0;
+      padding: 8px 14px;
+      border-radius: 9px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+
+    .detail-head {
+      background: linear-gradient(135deg, var(--soft-indigo), #f8fafc);
+      border: 1px solid #c7d2fe;
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .detail-head h2 { font-size: 21px; line-height: 1.35; color: var(--primary-dark); margin: 8px 0 6px; }
+
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .summary-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .summary-box .lbl { font-size: 12px; color: var(--muted); font-weight: 700; text-transform: uppercase; }
+    .summary-box .val { font-size: 14.5px; font-weight: 800; color: var(--text); margin-top: 2px; }
+
+    .article-sec { margin-bottom: 18px; }
+    .article-sec h3 {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text);
+      padding-left: 10px;
+      border-left: 4px solid var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .article-sec p { font-size: 14.8px; color: #1e293b; margin-bottom: 8px; }
+    .article-sec ul, .article-sec ol { padding-left: 22px; }
+    .article-sec li { margin-bottom: 7px; font-size: 14.5px; color: #1e293b; }
+
+    .doc-box {
+      background: var(--soft-green);
+      border: 1px solid #bbf7d0;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .doc-box h3 { border-left-color: var(--green); color: #14532d; }
+
+    .elig-box {
+      background: var(--soft-amber);
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 14px 16px;
+    }
+    .elig-box h3 { border-left-color: var(--amber); color: #78350f; }
+
+    .links-table-wrap { overflow-x: auto; margin-top: 18px; border: 1px solid var(--border); border-radius: 14px; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; min-width: 420px; }
+    th { background: #fef08a; color: #0f172a; padding: 11px 14px; text-align: left; font-weight: 800; }
+    td { padding: 12px 14px; border-top: 1px solid var(--border); vertical-align: middle; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-weight: 800;
+      font-size: 13.5px;
+      white-space: nowrap;
+    }
+    .btn-apply { background: var(--green); box-shadow: 0 4px 12px rgba(21, 128, 61, 0.25); }
+    .btn-official { background: var(--primary); }
+
+    .disclaimer {
+      margin-top: 16px;
+      background: #f8fafc;
+      border: 1px dashed #cbd5e1;
+      color: var(--muted);
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 12.8px;
+    }
   </style>
 </head>
 <body>
+  <div class="top-bar">
+    <a href="index.html" class="nav-btn outline">← Home</a>
+    <div class="bar-title">🔥 Latest Govt Jobs (2026–2027)</div>
+    <a href="govt-schemes.html" class="nav-btn">योजनाएं</a>
+  </div>
+
   <div class="wrap">
-    <h2>Latest Govt Jobs (2026–2027)</h2>
-    <div class="cats" id="cats"></div>
+    <div class="hero">
+      <div class="hero-pill">✨ ExamThings Recruitment Hub • 2026–2027</div>
+      <h1>Latest Govt Jobs &amp; Detailed Notifications</h1>
+      <p>श्रेणी चुनें, किसी भी भर्ती पर टैप करके पूरा विवरण, योग्यता, ज़रूरी दस्तावेज़ और चयन प्रक्रिया पढ़ें—फिर नीचे से सीधे Apply करें।</p>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="jobSearch" class="search-box" placeholder="🔍 भर्ती, विभाग, पद या राज्य खोजें (जैसे: BPSC, Railway, UPSC, UP Police, RBI)..." />
+      <div class="tabs" id="tabs" role="tablist"></div>
+    </div>
+
     <div id="jobsList"></div>
 
     <div class="detail" id="detailView">
-      <button class="back-btn" id="backBtn">← Jobs par wapas jayein</button>
-      <h3 id="dTitle"></h3>
-      <p class="muted" id="dMeta"></p>
-      <div id="dSteps"></div>
-      <table>
-        <thead>
-          <tr><th>Link Type</th><th>Action</th></tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Apply Online (Direct Form)</td>
-            <td><a class="btn btn-apply" id="dApply" target="_blank" rel="noopener noreferrer">Click Here</a></td>
-          </tr>
-          <tr>
-            <td>Official Website</td>
-            <td><a class="btn btn-official" id="dOfficial" target="_blank" rel="noopener noreferrer">Open Official Site</a></td>
-          </tr>
-        </tbody>
-      </table>
+      <button type="button" class="back-btn" id="backBtn">← सभी भर्तियों पर वापस जाएं</button>
+
+      <div class="detail-head">
+        <span class="pill pill-cat" id="dCat"></span>
+        <span class="pill pill-date" id="dDate"></span>
+        <h2 id="dTitle"></h2>
+        <p id="dOverview"></p>
+      </div>
+
+      <div class="summary-grid">
+        <div class="summary-box"><div class="lbl">संस्था / विभाग</div><div class="val" id="dOrg"></div></div>
+        <div class="summary-box"><div class="lbl">रिक्तियाँ / बैच</div><div class="val" id="dPosts"></div></div>
+        <div class="summary-box"><div class="lbl">आयु सीमा (संकेतिक)</div><div class="val" id="dAge"></div></div>
+        <div class="summary-box"><div class="lbl">आवेदन शुल्क</div><div class="val" id="dFee"></div></div>
+      </div>
+
+      <div class="article-sec elig-box">
+        <h3>🎓 शैक्षणिक योग्यता व पात्रता (Eligibility Criteria)</h3>
+        <ul id="dEligibility"></ul>
+      </div>
+
+      <div class="article-sec doc-box" style="margin-top: 14px;">
+        <h3>📄 आवश्यक दस्तावेज़ (Documents Required)</h3>
+        <ul id="dDocs"></ul>
+      </div>
+
+      <div class="article-sec" style="margin-top: 16px;">
+        <h3>⚙️ चयन प्रक्रिया (Selection Process)</h3>
+        <ul id="dSelection"></ul>
+      </div>
+
+      <div class="article-sec">
+        <h3>📝 आवेदन कैसे करें (Step-by-Step)</h3>
+        <ol id="dSteps"></ol>
+      </div>
+
+      <div class="links-table-wrap">
+        <table>
+          <thead>
+            <tr><th>महत्त्वपूर्ण लिंक</th><th>कार्रवाई</th></tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Apply Online (Direct Application / Registration Form)</strong></td>
+              <td><a id="dApply" class="btn btn-apply" target="_blank" rel="noopener noreferrer">Apply Now →</a></td>
+            </tr>
+            <tr>
+              <td><strong>Official Website (Notification &amp; Updates)</strong></td>
+              <td><a id="dOfficial" class="btn btn-official" target="_blank" rel="noopener noreferrer">Official Website</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="disclaimer">
+        नोट: अंतिम तिथि, शुल्क छूट, आयु सीमा और पदवार अर्हता आधिकारिक विज्ञापन के अनुसार मान्य होगी। आवेदन से पहले PDF नोटिफिकेशन अवश्य जाँच लें।
+      </div>
     </div>
   </div>
 
@@ -58,12 +398,34 @@
       {
         id: "bpsc-agri",
         cat: "BPSC",
+        org: "Bihar Public Service Commission (BPSC)",
         title: "BPSC Agriculture Various Post Online Form 2026",
-        meta: "Last Date: 12 January 2027",
+        lastDate: "12 January 2027",
+        posts: "विज्ञापन अनुसार विभिन्न पद",
+        age: "न्यूनतम 21 वर्ष (नियम अनुसार छूट)",
+        fee: "सामान्य/OBC/EWS व अन्य राज्य हेतु नियमानुसार; SC/ST/महिला/दिव्यांग छूट संभव",
+        urgent: false,
+        overview: "बिहार लोक सेवा आयोग (BPSC) के अंतर्गत कृषि विभाग से जुड़े विभिन्न पदों के लिए यह भर्ती अभ्यर्थियों को राज्य प्रशासन में तकनीकी व संवर्गीय सेवा का अवसर देती है।",
+        eligibility: [
+          "भारत का नागरिक होना अनिवार्य है।",
+          "मान्यता प्राप्त विश्वविद्यालय से कृषि या संबंधित संबद्ध विषय में स्नातक/निर्धारित डिग्री (पदवार विवरण अधिसूचना में देखें)।",
+          "आरक्षण/आयु छूट का लाभ केवल बिहार के मूल निवासियों को नियमानुसार मिलेगा।"
+        ],
+        docs: [
+          "10वीं व 12वीं की अंकतालिका एवं प्रमाण पत्र",
+          "स्नातक / संबंधित डिग्री की मार्कशीट व प्रोविज़नल/मूल प्रमाण पत्र",
+          "स्थायी निवास, जाति (EBC/BC/SC/ST) व EWS प्रमाण पत्र (यदि लागू)",
+          "पासपोर्ट साइज़ फ़ोटो, हस्ताक्षर, सक्रिय मोबाइल नंबर व ईमेल"
+        ],
+        selection: [
+          "लिखित परीक्षा (प्रारंभिक / मुख्य — जैसा विज्ञापन में निर्धारित हो)",
+          "दस्तावेज़ सत्यापन (Document Verification)",
+          "साक्षात्कार / मेरिट सूची (पद के अनुसार)"
+        ],
         steps: [
-          "Notification aur eligibility criteria dhyan se padhein.",
-          "OTR/Registration details aur documents (photo, signature, certificates) ready rakhein.",
-          "Neeche Apply Online se form bharein aur fee receipt save karein."
+          "Apply Now से BPSC ऑनलाइन आवेदन पोर्टल पर जाएं और वन-टाइम/पंजीकरण पूरा करें।",
+          "व्यक्तिगत, शैक्षणिक व श्रेणी विवरण दर्ज करें तथा स्कैन दस्तावेज़ अपलोड करें।",
+          "शुल्क भुगतान के बाद फाइनल सबमिट करें और प्रिंट/PDF सुरक्षित रखें।"
         ],
         applyUrl: "https://bpsc.bihar.gov.in/",
         officialUrl: "https://bpsc.bihar.gov.in/"
@@ -71,11 +433,32 @@
       {
         id: "bpsc-aedo",
         cat: "BPSC",
+        org: "Bihar Public Service Commission (BPSC)",
         title: "BPSC AEDO Online Form 2026",
-        meta: "Last Date: 31 December 2026",
+        lastDate: "31 December 2026",
+        posts: "विज्ञापन अनुसार पद",
+        age: "न्यूनतम 21 वर्ष (श्रेणीवार छूट लागू)",
+        fee: "आयोग के नवीनतम नोटिस के अनुसार",
+        urgent: true,
+        overview: "BPSC AEDO भर्ती उन उम्मीदवारों के लिए महत्त्वपूर्ण है जो बिहार में प्रशासनिक/विभागीय पदों पर कार्य करना चाहते हैं। अंतिम तिथि से पहले पंजीकरण पूरा करना सुरक्षित रहता है।",
+        eligibility: [
+          "मान्यता प्राप्त विश्वविद्यालय से स्नातक उपाधि।",
+          "आवेदन की अंतिम तिथि तक आवश्यक अर्हता पूर्ण होनी चाहिए।"
+        ],
+        docs: [
+          "मैट्रिक व स्नातक प्रमाण पत्र/अंकतालिका",
+          "पहचान पत्र (आधार/वोटर/पासपोर्ट आदि)",
+          "जाति, निवास व दिव्यांग प्रमाण पत्र (यदि लागू)",
+          "फ़ोटो व हस्ताक्षर की स्पष्ट स्कैन कॉपी"
+        ],
+        selection: [
+          "वस्तुनिष्ठ परीक्षा / चरणबद्ध चयन",
+          "अभिलेख सत्यापन एवं अंतिम मेरिट"
+        ],
         steps: [
-          "Post-wise qualification aur age limit verify karein.",
-          "Neeche Apply Online button se direct application portal kholein."
+          "नीचे Apply Now बटन दबाकर आवेदन पोर्टल खोलें।",
+          "फॉर्म भरने से पहले प्रीव्यू में वर्तनी व श्रेणी जाँचें।",
+          "भुगतान की स्थिति कन्फ़र्म कर रसीद डाउनलोड करें।"
         ],
         applyUrl: "https://bpsc.bihar.gov.in/",
         officialUrl: "https://bpsc.bihar.gov.in/"
@@ -83,11 +466,33 @@
       {
         id: "rrb-groupd",
         cat: "Railway",
+        org: "Railway Recruitment Boards (RRB)",
         title: "Railway RRB Group D Online Form 2027 (35,600 Posts)",
-        meta: "Status: Available Soon",
+        lastDate: "Available Soon",
+        posts: "35,600 Posts (अनुमानित/घोषित)",
+        age: "18–33/36 वर्ष (नोटिफिकेशन अनुसार)",
+        fee: "RRB मानक शुल्क (CBT के बाद नियम अनुसार रिफंड संभव)",
+        urgent: false,
+        overview: "भारतीय रेलवे में लेवल-1 (Group D) के 35,600 पदों पर संभावित/घोषित भर्ती देशभर के लाखों अभ्यर्थियों के लिए बड़ा अवसर है। जोन चुनने से पहले रिक्ति व भाषा विकल्प जांचें।",
+        eligibility: [
+          "मान्यता प्राप्त बोर्ड से 10वीं उत्तीर्ण या NCVT/SCVT से ITI (अधिसूचना के अनुसार)।",
+          "निर्धारित मेडिकल मानक (RRB श्रेणी) पूरा करना अनिवार्य।"
+        ],
+        docs: [
+          "10वीं मार्कशीट व सर्टिफिकेट",
+          "ITI प्रमाण पत्र (यदि पद के लिए आवश्यक)",
+          "EWS / SC / ST / OBC-NCL प्रमाण पत्र (निर्धारित प्रारूप में)",
+          "फ़ोटो, हस्ताक्षर व सक्रिय मोबाइल/ईमेल"
+        ],
+        selection: [
+          "कंप्यूटर आधारित टेस्ट (CBT)",
+          "शारीरिक दक्षता परीक्षा (PET)",
+          "दस्तावेज़ सत्यापन व मेडिकल परीक्षा"
+        ],
         steps: [
-          "Official notification aane par zone aur trade/post check karein.",
-          "Apply Online se portal par jaakar registration verify karein."
+          "लिंक सक्रिय होते ही Apply Now से संबंधित RRB पोर्टल पर जाएं।",
+          "पंजीकरण, जोन चयन व शुल्क भुगतान पूरा करें।",
+          "आवेदन का प्रिंटआउट संभाल कर रखें।"
         ],
         applyUrl: "https://indianrailways.gov.in/",
         officialUrl: "https://indianrailways.gov.in/"
@@ -95,71 +500,85 @@
       {
         id: "upsc-nda",
         cat: "UPSC",
+        org: "Union Public Service Commission (UPSC)",
         title: "UPSC NDA / NA-I Online Form 2027",
-        meta: "Last Date: 22 December 2026",
+        lastDate: "22 December 2026",
+        posts: "थलसेना, नौसेना व वायुसेना (NA)",
+        age: "अविवाहित पुरुष/महिला (जन्मतिथि विंडो नोटिफिकेशन में देखें)",
+        fee: "₹100 (SC/ST/महिला/JCO/NCO/OR वार्ड को छूट)",
+        urgent: true,
+        overview: "राष्ट्रीय रक्षा अकादमी (NDA) व नौसेना अकादमी (NA) परीक्षा 12वीं के बाद सशस्त्र बलों में अधिकारी बनने का प्रमुख मार्ग है।",
+        eligibility: [
+          "आर्मी विंग: 10+2 उत्तीर्ण या अपीयरिंग।",
+          "एयर फ़ोर्स व नेवल विंग (10+2 कैडेट): 10+2 में Physics व Mathematics अनिवार्य।"
+        ],
+        docs: [
+          "10वीं व 12वीं (या अपीयरिंग) विवरण",
+          "UPSC OTR प्रोफ़ाइल व मान्य फ़ोटो ID",
+          "फ़ोटो व हस्ताक्षर"
+        ],
+        selection: [
+          "लिखित परीक्षा (Mathematics + GAT)",
+          "SSB साक्षात्कार व मेडिकल परीक्षण"
+        ],
         steps: [
-          "UPSC OTR profile update karein aur Part-I/Part-II form complete karein.",
-          "Submission ke baad confirmation page download karein."
+          "Apply Now से upsconline पोर्टल पर OTR लॉगिन करें।",
+          "NDA/NA-I भाग-I व भाग-II भरें और केंद्र चुनें।",
+          "कन्फ़र्मेशन पेज सेव करें।"
         ],
         applyUrl: "https://upsconline.nic.in/",
         officialUrl: "https://upsc.gov.in/"
       }
     ];
 
-    const cats = ["All", ...new Set(JOBS.map(j => j.cat))];
-    let activeCat = "BPSC"; // Default BPSC taaki open karte hi BPSC jobs dikhein
+    const categories = ["All", ...new Set(JOBS.map(j => j.cat))];
+    let activeCat = "BPSC";
 
-    const catsEl = document.getElementById("cats");
+    const tabsEl = document.getElementById("tabs");
     const listEl = document.getElementById("jobsList");
     const detailEl = document.getElementById("detailView");
+    const searchEl = document.getElementById("jobSearch");
 
-    function renderCats() {
-      catsEl.innerHTML = "";
-      cats.forEach(c => {
-        const b = document.createElement("button");
-        b.className = "cat-btn" + (c === activeCat ? " active" : "");
-        b.textContent = c;
-        b.onclick = () => {
-          activeCat = c;
+    function renderTabs() {
+      tabsEl.innerHTML = "";
+      categories.forEach(cat => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat === "All" ? "सभी भर्तियां" : cat;
+        btn.onclick = () => {
+          activeCat = cat;
           detailEl.classList.remove("show");
           listEl.style.display = "block";
-          renderCats();
-          renderJobs();
+          renderTabs();
+          renderList();
         };
-        catsEl.appendChild(b);
+        tabsEl.appendChild(btn);
       });
     }
 
-    function renderJobs() {
+    function renderList() {
+      const q = searchEl.value.trim().toLowerCase();
       listEl.innerHTML = "";
-      const items = activeCat === "All" ? JOBS : JOBS.filter(j => j.cat === activeCat);
-      items.forEach(job => {
-        const card = document.createElement("div");
-        card.className = "job-card";
-        card.innerHTML = `<strong>${job.title}</strong><div class="muted">${job.meta}</div>`;
-        card.onclick = () => openDetail(job);
-        listEl.appendChild(card);
+
+      const filtered = JOBS.filter(j => {
+        const catOk = activeCat === "All" || j.cat === activeCat;
+        const qOk = !q || (j.title + " " + j.org + " " + j.cat + " " + j.lastDate).toLowerCase().includes(q);
+        return catOk && qOk;
       });
-    }
 
-    function openDetail(job) {
-      listEl.style.display = "none";
-      detailEl.classList.add("show");
-      document.getElementById("dTitle").textContent = job.title;
-      document.getElementById("dMeta").textContent = `${job.cat} • ${job.meta}`;
-      document.getElementById("dSteps").innerHTML = "<ol>" + job.steps.map(s => `<li>${s}</li>`).join("") + "</ol>";
-      document.getElementById("dApply").href = job.applyUrl;
-      document.getElementById("dOfficial").href = job.officialUrl;
-      detailEl.scrollIntoView({ behavior: "smooth" });
-    }
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="job-card"><div class="job-title">कोई भर्ती नहीं मिली।</div></div>`;
+        return;
+      }
 
-    document.getElementById("backBtn").onclick = () => {
-      detailEl.classList.remove("show");
-      listEl.style.display = "block";
-    };
+      const groups = activeCat === "All" ? [...new Set(filtered.map(j => j.cat))] : [activeCat];
+      groups.forEach(grp => {
+        const sec = document.createElement("section");
+        sec.className = "cat-section";
+        sec.innerHTML = `<div class="cat-heading">${grp}</div><div class="job-grid"></div>`;
+        const grid = sec.querySelector(".job-grid");
 
-    renderCats();
-    renderJobs();
-  </script>
-</body>
-</html>
+        filtered.filter(j => j.cat === grp).forEach(job => {
+          const card = document.createElement("div");
+        
