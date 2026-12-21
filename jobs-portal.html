@@ -581,4 +581,63 @@
 
         filtered.filter(j => j.cat === grp).forEach(job => {
           const card = document.createElement("div");
-        
+          card.className = "job-card";
+          card.innerHTML = `
+            <div>
+              <div class="job-title">${job.title}</div>
+              <div class="job-meta">
+                <span class="pill pill-cat">${job.org}</span>
+                <span class="pill pill-date">अंतिम तिथि: ${job.lastDate}</span>
+                ${job.urgent ? '<span class="pill pill-urgent">जल्द बंद होगा</span>' : ""}
+              </div>
+            </div>
+            <div class="read-chip">विवरण पढ़ें →</div>
+          `;
+          card.onclick = () => openDetail(job);
+          grid.appendChild(card);
+        });
+
+        listEl.appendChild(sec);
+      });
+    }
+
+    function openDetail(job) {
+      listEl.style.display = "none";
+      detailEl.classList.add("show");
+
+      document.getElementById("dCat").textContent = job.cat;
+      document.getElementById("dDate").textContent = "अंतिम तिथि: " + job.lastDate;
+      document.getElementById("dTitle").textContent = job.title;
+      document.getElementById("dOverview").textContent = job.overview;
+      document.getElementById("dOrg").textContent = job.org;
+      document.getElementById("dPosts").textContent = job.posts;
+      document.getElementById("dAge").textContent = job.age;
+      document.getElementById("dFee").textContent = job.fee;
+
+      document.getElementById("dEligibility").innerHTML = job.eligibility.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("dDocs").innerHTML = job.docs.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("dSelection").innerHTML = job.selection.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("dSteps").innerHTML = job.steps.map(x => `<li>${x}</li>`).join("");
+
+      document.getElementById("dApply").href = job.applyUrl;
+      document.getElementById("dOfficial").href = job.officialUrl;
+
+      detailEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("backBtn").onclick = () => {
+      detailEl.classList.remove("show");
+      listEl.style.display = "block";
+    };
+
+    searchEl.addEventListener("input", () => {
+      detailEl.classList.remove("show");
+      listEl.style.display = "block";
+      renderList();
+    });
+
+    renderTabs();
+    renderList();
+  </script>
+</body>
+</html>
