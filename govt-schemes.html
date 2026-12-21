@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>सरकारी योजनाएं (Govt Schemes) — किसान, गरीब व स्टूडेंट | ExamThings</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #146c43;
+      --accent: #1d4ed8;
+      --soft: #ecfdf5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif; background: var(--bg); color: var(--text); line-height: 1.68; padding-bottom: 48px; }
+    .top-bar { position: sticky; top: 0; z-index: 100; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); padding: 10px 14px; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .nav-btn { text-decoration: none; background: var(--primary); color: #fff; padding: 6px 12px; border-radius: 7px; font-size: 13px; font-weight: 700; white-space: nowrap; }
+    .nav-btn.outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .bar-title { font-size: 14.5px; font-weight: 800; color: var(--primary); }
+    .wrap { max-width: 900px; margin: 0 auto; padding: 16px 12px; }
+    .hero { background: linear-gradient(135deg, #0f5132, #146c43 60%, #1d4ed8); color: #fff; padding: 20px 18px; border-radius: 16px; margin-bottom: 14px; }
+    .hero h1 { font-size: 21px; margin-bottom: 6px; }
+    .hero p { font-size: 14px; opacity: 0.95; }
+    .controls { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .search-box { width: 100%; padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 10px; font-size: 14.5px; background: #fff; outline: none; }
+    .cats { display: flex; flex-wrap: wrap; gap: 8px; }
+    .cat-btn { border: 1px solid var(--border); background: #fff; color: var(--text); padding: 7px 14px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer; }
+    .cat-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .scheme-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 15px; margin-bottom: 10px; cursor: pointer; transition: 0.15s; }
+    .scheme-card:hover { border-color: var(--primary); }
+    .badge { display: inline-block; background: var(--soft); color: var(--primary); font-size: 12px; font-weight: 700; padding: 2px 9px; border-radius: 999px; margin-bottom: 6px; }
+    .detail { display: none; background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .detail.show { display: block; }
+    .back-btn { background: #e2e8f0; color: var(--text); border: 0; padding: 8px 13px; border-radius: 8px; font-weight: 700; cursor: pointer; margin-bottom: 14px; }
+    .detail h2 { font-size: 20px; color: var(--primary); margin-bottom: 6px; }
+    .detail h3 { font-size: 16px; margin: 14px 0 6px; padding-left: 10px; border-left: 4px solid var(--accent); color: var(--text); }
+    .detail ul { padding-left: 20px; margin-bottom: 10px; }
+    .detail li { margin-bottom: 6px; font-size: 14.5px; }
+    .apply-box { margin-top: 18px; padding: 16px; background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 12px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; }
+    .apply-btn { text-decoration: none; background: var(--primary); color: #fff; padding: 10px 18px; border-radius: 9px; font-size: 14.5px; font-weight: 800; }
+    .muted { color: var(--muted); font-size: 13.8px; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="index.html" class="nav-btn outline">← Home</a>
+    <div class="bar-title">🏛️ सरकारी योजनाएं</div>
+    <a href="jobs-portal.html" class="nav-btn">Jobs Portal</a>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>सरकारी योजनाएं (किसान, गरीब व स्टूडेंट)</h1>
+      <p>किसी भी योजना पर टैप करें—विस्तृत जानकारी, पात्रता, दस्तावेज़ और नीचे सीधा Apply लिंक देखें।</p>
+    </div>
+
+    <div class="controls">
+      <input type="text" id="schemeSearch" class="search-box" placeholder="🔍 योजना खोजें (जैसे: किसान, राशन, छात्रवृत्ति, आवास, आयुष्मान)...">
+      <div class="cats" id="cats"></div>
+    </div>
+
+    <div id="schemesList"></div>
+
+    <div class="detail" id="detailView">
+      <button type="button" class="back-btn" id="backBtn">← सभी योजनाओं पर वापस जाएं</button>
+      <div class="badge" id="dCat"></div>
+      <h2 id="dTitle"></h2>
+      <p class="muted" id="dIntro"></p>
+
+      <h3>मुख्य लाभ</h3>
+      <ul id="dBenefits"></ul>
+
+      <h3>पात्रता (Eligibility Criteria)</h3>
+      <ul id="dEligibility"></ul>
+
+      <h3>ज़रूरी दस्तावेज़ (Documents Required)</h3>
+      <ul id="dDocs"></ul>
+
+      <div class="apply-box">
+        <div>
+          <strong>आधिकारिक आवेदन पोर्टल</strong>
+          <div class="muted" id="dPortalLabel"></div>
+        </div>
+        <a id="dApply" class="apply-btn" target="_blank" rel="noopener noreferrer">Apply Now →</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SCHEMES = [
+      {
+        id: "pm-kisan",
+        cat: "किसान",
+        title: "PM-KISAN (प्रधानमंत्री किसान सम्मान निधि)",
+        short: "पात्र किसान परिवारों को वार्षिक वित्तीय सहायता (DBT के माध्यम से)।",
+        intro: "प्रधानमंत्री किसान सम्मान निधि का उद्देश्य छोटे और सीमांत किसानों को खेती व आजीविका से जुड़ी ज़रूरतों के लिए नियमित आर्थिक सहायता प्रदान करना है। आवेदन व ई-केवाईसी की स्थिति आधिकारिक पोर्टल पर देखी जा सकती है।",
+        benefits: [
+          "पात्र परिवारों को निर्धारित किस्तों में सीधे बैंक खाते (DBT) में सहायता।",
+          "पोर्टल पर लाभार्थी स्थिति, ई-केवाईसी और किस्त विवरण की पारदर्शी जांच।"
+        ],
+        eligibility: [
+          "भारत का नागरिक तथा कृषि योग्य भूमि धारक किसान परिवार (राज्य/केंद्र के बहिष्करण नियमों के अधीन)।",
+          "सक्रिय बैंक खाता जो आधार/NPCI से लिंक हो तथा e-KYC पूर्ण हो।"
+        ],
+        docs: [
+          "पहचान व पते का प्रमाण (पोर्टल के अनुसार मान्य ID)",
+          "भूमि स्वामित्व / खतौनी विवरण",
+          "बैंक पासबुक / IFSC विवरण",
+          "मोबाइल नंबर (OTP सत्यापन हेतु)"
+        ],
+        portalLabel: "pmkisan.gov.in — Farmer Corner / Registration",
+        applyUrl: "https://pmkisan.gov.in/"
+      },
+      {
+        id: "pm-fasal-bima",
+        cat: "किसान",
+        title: "PMFBY (प्रधानमंत्री फसल बीमा योजना)",
+        short: "प्राकृतिक आपदा, कीट या रोग से फसल नुकसान पर बीमा सुरक्षा।",
+        intro: "यह योजना खरीफ, रबी और बागवानी/वाणिज्यिक फसलों के लिए कम प्रीमियम पर व्यापक जोखिम सुरक्षा देती है ताकि विपरीत मौसम में किसानों की आय स्थिर रहे।",
+        benefits: [
+          "बुवाई से कटाई तक व कटाई उपरांत जोखिमों का कवरेज।",
+          "राज्य/केंद्र के अनुसार अधिसूचित फसलों के लिए मानकीकृत दावा प्रक्रिया।"
+        ],
+        eligibility: [
+          "अधिसूचित क्षेत्र में अधिसूचित फसल उगाने वाले किसान (ऋणी व गैर-ऋणी दोनों, नियम के अनुसार)।",
+          "निर्धारित कट-ऑफ तिथि से पहले नामांकन आवश्यक।"
+        ],
+        docs: [
+          "भूमि रिकॉर्ड / बुवाई प्रमाण पत्र",
+          "बैंक खाता विवरण",
+          "पहचान प्रमाण व मोबाइल नंबर"
+        ],
+        portalLabel: "pmfby.gov.in — Farmer Application",
+        applyUrl: "https://pmfby.gov.in/"
+      },
+      {
+        id: "pm-awas",
+        cat: "गरीब",
+        title: "PMAY (प्रधानमंत्री आवास योजना — ग्रामीण / शहरी)",
+        short: "आर्थिक रूप से कमज़ोर व बेघर परिवारों को पक्का आवास सहायता।",
+        intro: "आवास विहीन या कच्चे मकान में रहने वाले परिवारों को बुनियादी सुविधाओं (शौचालय, विद्युत/जल संयोजन आदि के समन्वय) के साथ पक्का घर उपलब्ध कराने की प्रमुख योजना।",
+        benefits: [
+          "पात्रता सूची/श्रेणी के अनुसार चरणबद्ध निर्माण सहायता।",
+          "राज्य के आवास व स्वच्छता मिशनों के साथ अभिसरण।"
+        ],
+        eligibility: [
+          "परिवार के पास देश में कहीं भी पक्का मकान न हो।",
+          "SECC / सर्वेक्षण व आय/श्रेणी मानदंडों के अनुरूप पात्रता।"
+        ],
+        docs: [
+          "आवेदक व परिवार के सदस्यों के पहचान/निवास प्रमाण",
+          "आय / श्रेणी प्रमाण पत्र (जहाँ लागू हो)",
+          "सक्रिय बैंक खाता विवरण व जॉब कार्ड (यदि ग्रामीण श्रेणी में लागू)"
+        ],
+        portalLabel: "pmaymis.gov.in / rhreporting.nic.in",
+        applyUrl: "https://pmaymis.gov.in/"
+      },
+      {
+        id: "ration-nfsa",
+        cat: "गरीब",
+        title: "NFSA / One Nation One Ration Card (मुफ़्त/रियायती राशन)",
+        short: "प्राथमिकता गृहस्थी व अंत्योदय परिवारों को खाद्य सुरक्षा।",
+        intro: "राष्ट्रीय खाद्य सुरक्षा अधिनियम (NFSA) के अंतर्गत पात्र परिवारों को निर्धारित मात्रा में खाद्यान्न मिलता है और पोर्टेबिलिटी से देश के अन्य हिस्सों में भी राशन लिया जा सकता है।",
+        benefits: [
+          "मासिक खाद्यान्न पात्रता व परिवार सदस्य प्रबंधन।",
+          "पोर्टेबल राशन कार्ड से प्रवास के दौरान भी लाभ।"
+        ],
+        eligibility: [
+          "राज्य/केंद्रशासित प्रदेश द्वारा निर्धारित पात्रता मानदंडों के अंतर्गत आने वाले परिवार (AAY / PHH)।",
+          "राशन कार्ड में सदस्यों का e-KYC अद्यतन।"
+        ],
+        docs: [
+          "निवास / आय / श्रेणी प्रमाण पत्र (नए कार्ड हेतु)",
+          "परिवार के सदस्यों के पहचान विवरण व फ़ोटो",
+          "सक्रिय मोबाइल नंबर"
+        ],
+        portalLabel: "nfsa.gov.in — Transparency & Citizen Portal",
+        applyUrl: "https://nfsa.gov.in/"
+      },
+      {
+        id: "nsp-scholarship",
+        cat: "स्टूडेंट",
+        title: "National Scholarship Portal (NSP — छात्रवृत्ति योजनाएं)",
+        short: "प्री-मैट्रिक, पोस्ट-मैट्रिक व मेरिट-कम-मीन्स छात्रवृत्तियां।",
+        intro: "राष्ट्रीय छात्रवृत्ति पोर्टल (NSP) के माध्यम से विभिन्न केंद्रीय व राज्य छात्रवृत्ति योजनाओं के लिए एकीकृत ऑनलाइन आवेदन, सत्यापन और DBT भुगतान किया जाता है।",
+        benefits: [
+          "शिक्षण शुल्क, रखरखाव या मेरिट आधारित छात्रवृत्ति सहायता।",
+          "OTR (One Time Registration) के बाद त्वरित आवेदन व ट्रैकिंग।"
+        ],
+        eligibility: [
+          "मान्यता प्राप्त स्कूल/कॉलेज/संस्थान में नामांकित छात्र।",
+          "योजना के अनुसार पारिवारिक आय सीमा व न्यूनतम अंक/उपस्थिति।"
+        ],
+        docs: [
+          "पिछली कक्षा की मार्कशीट व वर्तमान नामांकन प्रमाण",
+          "आय प्रमाण पत्र व जाति/श्रेणी प्रमाण पत्र (यदि लागू)",
+          "बैंक खाता विवरण व OTR विवरण"
+        ],
+        portalLabel: "scholarships.gov.in — Student Login / OTR",
+        applyUrl: "https://scholarships.gov.in/"
+      },
+      {
+        id: "pm-vidyalaxmi",
+        cat: "स्टूडेंट",
+        title: "PM Vidyalaxmi (उच्च शिक्षा ऋण व सहायता पोर्टल)",
+        short: "गुणवत्तापूर्ण उच्च शिक्षण संस्थानों में प्रवेश हेतु शिक्षा ऋण सहायता।",
+        intro: "मेधावी छात्रों को ट्यूशन फीस व अन्य शैक्षणिक खर्चों के लिए बैंकों से पारदर्शी तरीके से शिक्षा ऋण व पात्रतानुसार ब्याज/क्रेडिट सहायता से जोड़ने का मंच।",
+        benefits: [
+          "एक ही पोर्टल से कई बैंकों के ऋण विकल्पों की तुलना व आवेदन।",
+          "योजना के मानदंडों के अनुसार गारंटी/सहायता सुविधा।"
+        ],
+        eligibility: [
+          "भारत का नागरिक तथा सूचीबद्ध/मान्यता प्राप्त उच्च शिक्षण संस्थान में प्रवेशित।",
+          "बैंक व योजना के क्रेडिट/आय मानदंड।"
+        ],
+        docs: [
+          "प्रवेश पत्र / फ़ीस संरचना प्रमाण",
+          "10वीं, 12वीं व स्नातक अंकतालिकाएँ",
+          "पहचान, पता व अभिभावक आय प्रमाण"
+        ],
+        portalLabel: "pmvidyalaxmi.co.in — Student Portal",
+        applyUrl: "https://pmvidyalaxmi.co.in/"
+      }
+    ];
+
+    const cats = ["सभी", "किसान", "गरीब", "स्टूडेंट"];
+    let activeCat = "सभी";
+
+    const catsEl = document.getElementById("cats");
+    const listEl = document.getElementById("schemesList");
+    const detailEl = document.getElementById("detailView");
+    const searchEl = document.getElementById("schemeSearch");
+
+    function renderCats() {
+      catsEl.innerHTML = "";
+      cats.forEach(c => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "cat-btn" + (c === activeCat ? " active" : "");
+        btn.textContent = c;
+        btn.onclick = () => {
+          activeCat = c;
+          detailEl.classList.remove("show");
+          listEl.style.display = "block";
+          renderCats();
+          renderList();
+        };
+        catsEl.appendChild(btn);
+      });
+    }
+
+    function renderList() {
+      const q = searchEl.value.trim().toLowerCase();
+      listEl.innerHTML = "";
+      const filtered = SCHEMES.filter(s => {
+        const catOk = activeCat === "सभी" || s.cat === activeCat;
+        const qOk = !q || (s.title + " " + s.short + " " + s.cat).toLowerCase().includes(q);
+        return catOk && qOk;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="scheme-card">कोई योजना नहीं मिली।</div>`;
+        return;
+      }
+
+      filtered.forEach(s => {
+        const card = document.createElement("div");
+        card.className = "scheme-card";
+        card.innerHTML = `<div class="badge">${s.cat}</div><div><strong>${s.title}</strong></div><div class="muted">${s.short}</div>`;
+        card.onclick = () => openDetail(s);
+        listEl.appendChild(card);
+      });
+    }
+
+    function openDetail(s) {
+      listEl.style.display = "none";
+      detailEl.classList.add("show");
+      document.getElementById("dCat").textContent = s.cat;
+      document.getElementById("dTitle").textContent = s.title;
+      document.getElementById("dIntro").textContent = s.intro;
+      document.getElementById("dBenefits").innerHTML = s.benefits.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("dEligibility").innerHTML = s.eligibility.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("dDocs").innerHTML = s.docs.map(x => `<li>${x}</li>`).join("");
+      document.getElementById("dPortalLabel").textContent = s.portalLabel;
+      document.getElementById("dApply").href = s.applyUrl;
+      detailEl.scrollIntoView({ behavior: "smooth" });
+    }
+
+    document.getElementById("backBtn").onclick = () => {
+      detailEl.classList.remove("show");
+      listEl.style.display = "block";
+    };
+
+    searchEl.addEventListener("input", () => {
+      detailEl.classList.remove("show");
+      listEl.style.display = "block";
+      renderList();
+    });
+
+    renderCats();
+    renderList();
+  </script>
+</body>
+</html>
