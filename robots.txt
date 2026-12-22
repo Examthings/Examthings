@@ -1,3 +1,13 @@
 User-agent: *
 Allow: /
-Sitemap: https://examthings.github.io/Examthings/sitemap.xml
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Mediapartners-Google
+Allow: /
+
+User-agent: AdsBot-Google
+Allow: /
+
+Sitemap: https://examthings.github.io/sitemap.xml
