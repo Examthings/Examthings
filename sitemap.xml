@@ -1,21 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>https://examthings.github.io/Examthings/</loc>
-  </url>
-  <url>
-    <loc>https://examthings.github.io/Examthings/upsc-syllabus.html</loc>
-  </url>
-  <url>
-    <loc>https://examthings.github.io/Examthings/bpsc-syllabus.html</loc>
-  </url>
-  <url>
-    <loc>https://examthings.github.io/Examthings/notes.html</loc>
-  </url>
-  <url>
-    <loc>https://examthings.github.io/Examthings/articles.html</loc>
-  </url>
-  <url>
-    <loc>https://examthings.github.io/Examthings/daily-quiz.html</loc>
-  </url>
+  <url><loc>https://examthings.github.io/</loc></url>
+  <url><loc>https://examthings.github.io/current-affairs.html</loc></url>
+  <url><loc>https://examthings.github.io/bihar-special-2026.html</loc></url>
+  <url><loc>https://examthings.github.io/union-budget-2026-27.html</loc></url>
+  <url><loc>https://examthings.github.io/72nd-bpsc-capsule.html</loc></url>
+  <url><loc>https://examthings.github.io/defence-security-2026.html</loc></url>
+  <url><loc>https://examthings.github.io/polity-governance-2026.html</loc></url>
+  <url><loc>https://examthings.github.io/jobs-portal.html</loc></url>
+  <url><loc>https://examthings.github.io/govt-schemes.html</loc></url>
+  <url><loc>https://examthings.github.io/upsc-syllabus.html</loc></url>
+  <url><loc>https://examthings.github.io/bpsc-syllabus.html</loc></url>
+  <url><loc>https://examthings.github.io/daily-quiz.html</loc></url>
+  <url><loc>https://examthings.github.io/about.html</loc></url>
+  <url><loc>https://examthings.github.io/privacy-policy.html</loc></url>
 </urlset>
