@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Important PIB Current Affairs Practice Set (2025–26) | ExamThings</title>
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --primary: #146c43;
+      --primary-dark: #0f5132;
+      --ok: #15803d;
+      --ok-bg: #f0fdf4;
+      --ok-bd: #86efac;
+      --bad: #b91c1c;
+      --bad-bg: #fef2f2;
+      --bad-bd: #fca5a5;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding-bottom: 80px;
+    }
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+    }
+    .nav-btn {
+      text-decoration: none;
+      background: var(--primary);
+      color: #fff;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .nav-btn.outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); }
+    .score-pill {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; padding: 16px 12px; }
+    .hero {
+      background: linear-gradient(135deg, #0f5132, #146c43 60%, #0f766e);
+      color: #fff;
+      padding: 20px 18px;
+      border-radius: 16px;
+      margin-bottom: 14px;
+    }
+    .hero h1 { font-size: 20px; margin-bottom: 4px; }
+    .hero p { font-size: 13.5px; opacity: 0.94; }
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+    .filter-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .filter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .q-card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 8px rgba(15,23,42,0.03);
+    }
+    .q-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .q-text { font-size: 15px; font-weight: 700; color: #0f172a; white-space: pre-line; }
+    .status-badge {
+      flex-shrink: 0;
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      display: none;
+    }
+    .status-badge.ok { display: inline-block; background: var(--ok-bg); color: var(--ok); border: 1px solid var(--ok-bd); }
+    .status-badge.bad { display: inline-block; background: var(--bad-bg); color: var(--bad); border: 1px solid var(--bad-bd); }
+    .opts { display: grid; gap: 8px; }
+    .opt-btn {
+      text-align: left;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid var(--border);
+      background: #f8fafc;
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+      transition: 0.12s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: #ecfdf5; }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.correct { background: var(--ok-bg); border-color: var(--ok); color: #14532d; font-weight: 700; }
+    .opt-btn.wrong { background: var(--bad-bg); border-color: var(--bad); color: #7f1d1d; font-weight: 700; }
+    .exp-box {
+      display: none;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: #eff6ff;
+      border-left: 4px solid #2563eb;
+      font-size: 13.8px;
+      color: #1e3a8a;
+      white-space: pre-line;
+    }
+    .exp-box.show { display: block; }
+    .summary-card {
+      background: #fff;
+      border: 2px solid var(--primary);
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 20px;
+      text-align: center;
+      box-shadow: 0 8px 24px rgba(15,23,42,0.08);
+    }
+    .summary-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin: 14px 0;
+    }
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+    }
+    .stat-num { font-size: 22px; font-weight: 800; }
+    .stat-lbl { font-size: 12px; color: var(--muted); font-weight: 700; }
+    .action-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 12px; }
+    .btn-primary {
+      border: 0;
+      background: var(--primary);
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    .btn-secondary {
+      border: 1.5px solid var(--primary);
+      background: #fff;
+      color: var(--primary);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <a href="current-affairs.html" class="nav-btn outline">← Current Affairs</a>
+    <div class="score-pill" id="liveScore">✅ 0 | ❌ 0 | 0/113</div>
+    <a href="index.html" class="nav-btn">Home</a>
+  </div>
+
+  <div class="wrap">
+    <div class="hero">
+      <h1>📰 Important PIB Current Affairs Practice Set (2025–26)</h1>
+      <p>किसी भी ऑप्शन पर टैप करें → तुरंत सही/गलत और उसी प्रश्न के नीचे पूरी व्याख्या देखें। अंत में स्कोर व रिव्यू मिलेगा।</p>
+    </div>
+
+    <div class="controls" id="filterBar">
+      <button type="button" class="filter-btn active" data-filter="all">सभी (113)</button>
+      <button type="button" class="filter-btn" data-filter="correct">✅ सही (0)</button>
+      <button type="button" class="filter-btn" data-filter="wrong">❌ गलत (0)</button>
+      <button type="button" class="filter-btn" data-filter="unanswered">⏳ बाकी (113)</button>
+    </div>
+
+    <div id="quizContainer"></div>
+
+    <div class="summary-card" id="summaryCard">
+      <h2>📊 फाइनल रिज़ल्ट &amp; रिव्यू</h2>
+      <div class="summary-stats">
+        <div class="stat-box"><div class="stat-num" style="color:#15803d" id="sCorrect">0</div><div class="stat-lbl">सही (Correct)</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#b91c1c" id="sWrong">0</div><div class="stat-lbl">गलत (Wrong)</div></div>
+        <div class="stat-box"><div class="stat-num" style="color:#0f172a" id="sLeft">113</div><div class="stat-lbl">बाकी (Left)</div></div>
+      </div>
+      <div class="action-row">
+        <button type="button" class="btn-primary" onclick="applyFilter('wrong')">❌ गलत प्रश्न रिव्यू करें</button>
+        <button type="button" class="btn-secondary" onclick="applyFilter('correct')">✅ सही प्रश्न देखें</button>
+        <button type="button" class="btn-secondary" onclick="resetQuiz()">🔄 फिर से शुरू करें</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Format: [Question Number Label, Question Text, [Opt A, Opt B, Opt C, Opt D], Correct Index (0-3), Explanation]
+    const PIB_DATA = [
+      ["1", "Which Ministry launched Dharti Aaba Janbhagidari Abhiyan?\nधरती आबा जनभागीदारी अभियान किस मंत्रालय ने शुरू किया?", ["Rural Development / ग्रामीण विकास","Tribal Affairs / जनजातीय कार्य","Panchayati Raj / पंचायती राज","Social Justice / सामाजिक न्याय"], 1, "जनजातीय कार्य मंत्रालय (MoTA — मंत्री: श्री जुएल ओराम) ने 16 जून 2025 को सबसे बड़ा जनजातीय सशक्तिकरण अभियान धरती आबा जनभागीदारी अभियान (DAJA) शुरू किया (PIB: 2136847)। यह 550 जनजातीय जिलों, 2900+ ब्लॉकों और 207 PVTG-बहुल जिलों के लगभग 1 लाख गाँवों व बसावटों में व्यापक लाभ संतृप्ति अभियान है। भगवान बिरसा मुंडा की 150वीं जयंती के सम्मान में 2021 में 15 नवंबर को जनजातीय गौरव दिवस घोषित किया गया था।"],
+      ["2", "The City Accelerator Programme is linked to which scheme?\nसिटी एक्सेलरेटर कार्यक्रम किस योजना से जुड़ा है?", ["PM-KUSUM / पीएम-कुसुम","PM Surya Ghar Muft Bijli Yojana / पीएम सूर्य घर मुफ्त बिजली योजना","UJALA / उजाला","Green Energy Corridor / ग्रीन एनर्जी कॉरिडोर"], 1, "भारतीय शहरों में रूफटॉप सोलर अपनाने को बढ़ावा देने के लिए सिटी एक्सेलरेटर कार्यक्रम पीएम सूर्य घर मुफ्त बिजली योजना से जुड़ा है (20 जून 2025, PIB: 2138222)। यह योजना फरवरी 2024 में शुरू हुई थी, बजट ₹75,021 करोड़ है, कार्यान्वयन FY 2026-27 तक प्रस्तावित है, और इसमें प्रति माह 300 यूनिट मुफ्त बिजली व स्थापना लागत पर 40% सब्सिडी का प्रावधान है।"],
+      ["3", "What was the initial target age group of NAVYA?\nनव्या की प्रारंभिक लक्षित आयु क्या थी?", ["16-18 years / वर्ष","10-14 years / वर्ष","18-25 years / वर्ष","21-30 years / वर्ष"], 0, "विकसित भारत@2047 के तहत NAVYA (Nurturing Aspirations through Vocational Training for Young Adolescent Girls) को महिला एवं बाल विकास मंत्रालय तथा कौशल विकास एवं उद्यमिता मंत्रालय ने सोनभद्र, उत्तर प्रदेश में शुरू किया (24 जून 2025, PIB: 2139341)। इसका उद्देश्य 16–18 वर्ष की किशोरियों को PMKVY के अंतर्गत अल्पकालिक व्यावसायिक प्रशिक्षण देना है।"],
+      ["4", "Adi Karmyogi Beta primarily aims to build a cadre for which purpose?\nआदि कर्मयोगी बीटा का मुख्य उद्देश्य किस हेतु संवर्ग बनाना है?", ["Industrial finance / औद्योगिक वित्त","Digital payments / डिजिटल भुगतान","Grassroots tribal governance / जमीनी जनजातीय सुशासन","Urban transport / शहरी परिवहन"], 2, "‘आदि अन्वेषण’ राष्ट्रीय सम्मेलन में आदि कर्मयोगी बीटा संस्करण की शुरुआत जमीनी जनजातीय सुशासन (Grassroots tribal governance) के लिए संवर्ग तैयार करने हेतु की गई (27 जून 2025, PIB: 2140309)।"],
+      ["5", "What is the outlay of the Employment Linked Incentive Scheme?\nरोजगार संबद्ध प्रोत्साहन योजना का परिव्यय कितना है?", ["₹60,000 crore / करोड़","₹25,060 crore / करोड़","₹33,660 crore / करोड़","₹99,446 crore / करोड़"], 3, "कैबिनेट ने Employment Linked Incentive (ELI) योजना को मंजूरी दी (1 जुलाई 2025, PIB: 2141127)। इसके लाभ 1 अगस्त 2025 से 31 जुलाई 2027 के बीच सृजित नौकरियों पर लागू होंगे।"],
+      ["6", "The ELI scheme aims to incentivise creation of over how many jobs in two years?\nईएलआई योजना दो वर्षों में कितने से अधिक रोजगार सृजन को प्रोत्साहित करती है?", ["3.5 crore / करोड़","1 crore / करोड़","2 crore / करोड़","5 crore / करोड़"], 0, "ELI योजना दो वर्षों में 3.5 करोड़ से अधिक रोजगार सृजन को प्रोत्साहित करती है, जिसमें विनिर्माण क्षेत्र और पहली बार नौकरी पाने वालों पर विशेष ध्यान है।"],
+      ["7", "Which pair regarding ELI is correctly matched?\nईएलआई के संबंध में कौन-सा युग्म सही है?", ["First-time employee - up to ₹15,000 / प्रथम बार कर्मचारी ₹15,000 तक","Outlay - ₹10,000 crore / परिव्यय - ₹10,000 करोड़","Target - 5 crore jobs / लक्ष्य 5 करोड़ रोजगार","First-time employee - up to ₹50,000 / प्रथम बार कर्मचारी ₹50,000 तक"], 0, "ELI के तहत पहली बार रोजगार पाने वाले कर्मचारियों को दो किस्तों में ₹15,000 तक (एक माह का वेतन) प्रोत्साहन मिलता है (PIB: 2141127)।"],
+      ["8", "What corpus was approved for the Research Development and Innovation Scheme?\nअनुसंधान विकास और नवाचार योजना के लिए कितनी निधि मंजूर हुई?", ["₹50,000 crore / करोड़","₹2 lakh crore / लाख करोड़","₹10,000 crore / करोड़","₹1 lakh crore / लाख करोड़"], 3, "कैबिनेट ने रणनीतिक और उभरते क्षेत्रों में अनुसंधान, विकास और नवाचार (RDI) को बढ़ाने तथा निजी निवेश को प्रोत्साहित करने के लिए ₹1 लाख करोड़ का कोष मंजूर किया (1 जुलाई 2025, PIB: 2141130)।"],
+      ["9", "How many districts are targeted under PM Dhan-Dhaanya Krishi Yojana?\nपीएम धन-धान्य कृषि योजना में कितने जिले लक्षित हैं?", ["100","200","150","75"], 0, "बजट 2025-26 में घोषित पीएम धन-धान्य कृषि योजना (PMDDKY) के अंतर्गत 100 जिलों में कृषि व संबद्ध क्षेत्रों का त्वरित विकास किया जाएगा (16 जुलाई 2025, PIB: 2145146)। लगभग 1.7 करोड़ किसानों को लाभ तथा छह वर्षों तक प्रति वर्ष ₹24,000 करोड़ आवंटन प्रस्तावित है।"],
+      ["10", "How many existing schemes are to converge under PM Dhan-Dhaanya Krishi Yojana?\nपीएम धन-धान्य कृषि योजना के तहत कितनी मौजूदा योजनाओं का अभिसरण होगा?", ["24","36","50","20"], 1, "PMDDKY के तहत 36 मौजूदा योजनाओं का अभिसरण किया जाएगा, तथा राज्य और निजी क्षेत्र केंद्र के साथ साझेदारी करेंगे (PIB: 2145146)।"],
+      ["11", "Consider the statements: 1. PM Dhan-Dhaanya Krishi Yojana was inspired by the Aspirational District Programme. 2. It targets 100 districts. Which is correct?\nकथन: 1. पीएम धन-धान्य कृषि योजना आकांक्षी जिला कार्यक्रम से प्रेरित है। 2. इसमें 100 जिले लक्षित हैं। कौन-सा सही है?", ["2 only / केवल 2","1 only / केवल 1","Neither / कोई नहीं","Both 1 and 2 / 1 और 2 दोनों"], 3, "दोनों कथन सही हैं—PMDDKY आकांक्षी जिला कार्यक्रम से प्रेरित है और 100 जिलों को लक्षित करती है (PIB: 2145146)।"],
+      ["12", "Which institution partnered with the Rural Development Ministry for Bima Sakhi Yojana?\nबीमा सखी योजना हेतु ग्रामीण विकास मंत्रालय ने किस संस्था से साझेदारी की?", ["NABARD / नाबार्ड","RBI / भारतीय रिजर्व बैंक","LIC / भारतीय जीवन बीमा निगम","SIDBI / सिडबी"], 2, "‘2047 तक सभी के लिए बीमा’ मिशन के तहत ग्रामीण विकास मंत्रालय ने LIC के साथ साझेदारी की (26 जुलाई 2025, PIB: 2148859)। प्रशिक्षित SHG सदस्यों को ग्राम पंचायत स्तर पर बीमा सखी नियुक्त किया जाएगा।"],
+      ["13", "What is the approved allocation for grant-in-aid to NCDC?\nएनसीडीसी को अनुदान के लिए स्वीकृत राशि कितनी है?", ["₹6,520 crore / करोड़","₹4,200 crore / करोड़","₹2,000 crore / करोड़","₹1,500 crore / करोड़"], 2, "NCDC को अनुदान के लिए ₹2,000 करोड़ का परिव्यय चार वर्षों (2025-26 से 2028-29, प्रति वर्ष ₹500 करोड़) के लिए स्वीकृत हुआ (31 जुलाई 2025, PIB: 2150641)।"],
+      ["14", "What total outlay was approved for PM Kisan Sampada Yojana during the 15th Finance Commission cycle?\n15वें वित्त आयोग की अवधि में पीएम किसान संपदा योजना हेतु कुल परिव्यय कितना है?", ["₹6,520 crore / करोड़","₹11,440 crore / करोड़","₹4,250 crore / करोड़","₹7,332 crore / करोड़"], 0, "15वें वित्त आयोग चक्र (2021-22 से 2025-26) में PMKSY के लिए ₹1,920 करोड़ के अतिरिक्त परिव्यय सहित कुल ₹6,520 करोड़ स्वीकृत हुए (31 जुलाई 2025, PIB: 2150644)।"],
+      ["15", "Which pair under PM Kisan Sampada Yojana is correctly matched?\nपीएम किसान संपदा योजना में कौन-सा युग्म सही है?", ["Additional outlay - ₹4,200 crore / अतिरिक्त परिव्यय ₹4,200 करोड़","Multi-product food irradiation units - 50 / बहु-उत्पाद खाद्य विकिरण इकाइयाँ - 50","Total outlay - ₹2,000 crore / कुल परिव्यय ₹2,000 करोड़","Food irradiation units - 200 / खाद्य विकिरण इकाइयाँ - 200"], 1, "अतिरिक्त निधि का उपयोग 50 बहु-उत्पाद खाद्य विकिरण इकाइयों और 100 खाद्य परीक्षण प्रयोगशालाओं के लिए किया जाएगा (PIB: 2150644)।"],
+      ["16", "The 20th PM-KISAN instalment was released from which place?\nपीएम-किसान की 20वीं किस्त कहाँ से जारी हुई?", ["Varanasi / वाराणसी","Bhopal / भोपाल","Patna / पटना","Ranchi / राँची"], 0, "पीएम-किसान की 20वीं किस्त वाराणसी से जारी हुई (2 अगस्त 2025, PIB: 2151774)। अन्य: 21वीं—कोयंबटूर; 22वीं—गुवाहाटी; 23वीं—ताराकेश्वर, हुगली; 24वीं—बनासकांठा, गुजरात।"],
+      ["17", "How many technical institutions are covered by MERITE?\nमेरिट (MERITE) योजना में कितने तकनीकी संस्थान शामिल हैं?", ["275","350","100","175"], 0, "MERITE केंद्रीय क्षेत्र योजना (2025-26 से 2029-30, कुल परिव्यय ₹4,200 करोड़; विश्व बैंक ऋण ₹2,100 करोड़) में 275 तकनीकी संस्थान शामिल हैं (8 अगस्त 2025, PIB: 2154119)।"],
+      ["18", "MERITE covers 275 technical institutions. Which combination is correct?\nमेरिट में 275 तकनीकी संस्थान हैं। कौन-सा संयोजन सही है?", ["200 engineering institutions and 75 polytechnics","250 engineering institutions and 25 polytechnics","175 engineering institutions and 100 polytechnics","100 engineering institutions and 175 polytechnics"], 2, "275 संस्थानों में 175 इंजीनियरिंग संस्थान और 100 पॉलिटेक्निक शामिल हैं (PIB: 2154119)।"],
+      ["19", "Special Development Packages with four new components were approved for which two states?\nचार नए घटकों वाले विशेष विकास पैकेज किन दो राज्यों के लिए मंजूर हुए?", ["Assam and Tripura / असम और त्रिपुरा","Bihar and Jharkhand / बिहार और झारखंड","Assam and Meghalaya / असम और मेघालय","Mizoram and Manipur / मिजोरम और मणिपुर"], 0, "असम और त्रिपुरा के लिए विशेष विकास पैकेज (SDP) के 4 नए घटकों हेतु कुल ₹4,250 करोड़ स्वीकृत हुए (8 अगस्त 2025)।"],
+      ["20", "What targeted subsidy per 14.2 kg cylinder was approved for PMUY beneficiaries in FY 2025-26?\nवित्त वर्ष 2025-26 में पीएम उज्ज्वला लाभार्थियों हेतु प्रति 14.2 किग्रा सिलेंडर कितनी लक्षित सब्सिडी मंजूर हुई?", ["₹400","₹200","₹500","₹300"], 3, "पीएम उज्ज्वला योजना के लाभार्थियों के लिए FY 2025-26 में ₹12,000 करोड़ के परिव्यय पर प्रति वर्ष अधिकतम 9 रिफिल तक ₹300 प्रति 14.2 किग्रा सिलेंडर लक्षित सब्सिडी स्वीकृत हुई (8 अगस्त 2025, PIB: 2154132)।"],
+      ["21", "Until when was the PM SVANidhi lending period extended?\nपीएम स्वनिधि की ऋण अवधि कब तक बढ़ाई गई?", ["31 March 2029 / 31 मार्च 2029","31 March 2030 / 31 मार्च 2030","31 March 2031 / 31 मार्च 2031","31 March 2028 / 31 मार्च 2028"], 1, "पीएम स्वनिधि (1 जून 2020 को शुरू) की ऋण अवधि 31 मार्च 2030 तक बढ़ाई गई (27 अगस्त 2025, PIB: 2161157)।"],
+      ["22", "Which card is provided under the restructured PM SVANidhi after repayment of the second loan?\nपुनर्गठित पीएम स्वनिधि में दूसरे ऋण की अदायगी पर कौन-सा कार्ड दिया जाता है?", ["Kisan Credit Card / किसान क्रेडिट कार्ड","Ayushman Card / आयुष्मान कार्ड","UPI-linked RuPay credit card / यूपीआई-लिंक्ड रुपे क्रेडिट कार्ड","e-Shram Card / ई-श्रम कार्ड"], 2, "पुनर्गठित पीएम स्वनिधि के अंतर्गत UPI-लिंक्ड RuPay क्रेडिट कार्ड की व्यवस्था की गई है (PIB: 2161157)।"],
+      ["23", "Which statement about restructured PM SVANidhi is incorrect?\nपुनर्गठित पीएम स्वनिधि के बारे में कौन-सा कथन गलत है?", ["The outlay is ₹7,332 crore / परिव्यय ₹7,332 करोड़ है","It targets 1.15 crore beneficiaries / इसमें 1.15 करोड़ लाभार्थी लक्षित हैं","Its lending period ends on 31 March 2026 / इसकी ऋण अवधि 31 मार्च 2026 को समाप्त होती है","It offers digital payment incentives / इसमें डिजिटल भुगतान प्रोत्साहन हैं"], 2, "कथन (C) गलत है क्योंकि ऋण अवधि 31 मार्च 2030 तक बढ़ाई गई है। परिव्यय ₹7,332 करोड़, लक्ष्य 1.15 करोड़ लाभार्थी (पहली किस्त ₹15,000, दूसरी ₹25,000, तीसरी ₹50,000) (PIB: 2161157)।"],
+      ["24", "The ₹1,500 crore incentive scheme for recycling critical minerals is part of which mission?\nमहत्वपूर्ण खनिजों के पुनर्चक्रण की ₹1,500 करोड़ प्रोत्साहन योजना किस मिशन का भाग है?", ["National Green Hydrogen Mission / राष्ट्रीय हरित हाइड्रोजन मिशन","National Critical Mineral Mission / राष्ट्रीय महत्वपूर्ण खनिज मिशन","National Mission on Natural Farming / राष्ट्रीय प्राकृतिक कृषि मिशन","National Solar Mission / राष्ट्रीय सौर मिशन"], 1, "यह राष्ट्रीय महत्वपूर्ण खनिज मिशन (NCMM) का हिस्सा है (3 सितंबर 2025, PIB: 2163454)। NCMM सात वर्षीय योजना (FY 2024-25 से FY 2030-31) है।"],
+      ["25", "Where was Swasth Nari, Sashakt Parivar Abhiyaan launched in September 2025?\nसितंबर 2025 में स्वस्थ नारी, सशक्त परिवार अभियान कहाँ शुरू किया गया?", ["Varanasi, Uttar Pradesh / वाराणसी, उत्तर प्रदेश","Gaya, Bihar / गया, बिहार","Dhar, Madhya Pradesh / धार, मध्य प्रदेश","Ajmer, Rajasthan / अजमेर, राजस्थान"], 2, "स्वस्थ नारी, सशक्त परिवार अभियान (17 सितंबर–2 अक्टूबर 2025) और 8वाँ राष्ट्रीय पोषण माह धार, मध्य प्रदेश से शुरू किया गया (PIB: 2167767)।"],
+      ["26", "Adi Karmayogi Abhiyan is associated with which community?\nआदि कर्मयोगी अभियान किस समुदाय से संबंधित है?", ["Industrial workers / औद्योगिक श्रमिक","Street vendors / रेहड़ी-पटरी विक्रेता","Tribal communities / जनजातीय समुदाय","Urban migrants / शहरी प्रवासी"], 2, "धार, मध्य प्रदेश से शुरू आदि कर्मयोगी अभियान जनजातीय समुदायों से संबंधित है; यह 30 राज्यों/केंद्रशासित प्रदेशों के 1 लाख गाँवों में 11 करोड़ नागरिकों को कवर करने का लक्ष्य रखता है (PIB: 2167790)।"],
+      ["27", "What was the total approved package for shipbuilding and the maritime ecosystem?\nजहाज निर्माण और समुद्री क्षेत्र के लिए कुल स्वीकृत पैकेज कितना था?", ["₹69,725 crore / करोड़","₹8,872 crore / करोड़","₹37,500 crore / करोड़","₹28,840 crore / करोड़"], 0, "जहाज निर्माण व समुद्री क्षेत्र के लिए 4-स्तंभीय पैकेज ₹69,725 करोड़ का है (24 सितंबर 2025, PIB: 2170573)।"],
+      ["28", "The DSIR capacity-building scheme is most closely linked to which area?\nडीएसआईआर क्षमता निर्माण योजना मुख्यतः किस क्षेत्र से जुड़ी है?", ["Scientific and industrial research / वैज्ञानिक एवं औद्योगिक अनुसंधान","Food distribution / खाद्य वितरण","Sports coaching / खेल प्रशिक्षण","Rural housing / ग्रामीण आवास"], 0, "DSIR/CSIR योजना 'Capacity Building and Human Resource Development' वैज्ञानिक एवं औद्योगिक अनुसंधान से जुड़ी है (PIB: 2170586; परिव्यय ₹2,277.397 करोड़)।"],
+      ["29", "What initial assistance was transferred to each beneficiary of Bihar's Mukhyamantri Mahila Rojgar Yojana?\nबिहार की मुख्यमंत्री महिला रोजगार योजना की प्रत्येक लाभार्थी को कितनी प्रारंभिक सहायता हस्तांतरित की गई?", ["₹10,000","₹25,000","₹15,000","₹20,000"], 0, "बिहार की मुख्यमंत्री महिला रोजगार योजना में प्रत्येक लाभार्थी को ₹10,000 की प्रारंभिक सहायता दी गई (26 सितंबर 2025, PIB: 2171606)।"],
+      ["30", "How many women received the initial transfer at the launch of Bihar's scheme?\nबिहार की योजना के शुभारंभ पर कितनी महिलाओं को प्रारंभिक सहायता मिली?", ["25 lakh / लाख","75 lakh / लाख","1 crore / करोड़","50 lakh / लाख"], 1, "शुभारंभ के अवसर पर 75 लाख महिलाओं को प्रारंभिक सहायता हस्तांतरित की गई (PIB: 2171606)।"],
+      ["47", "Swadesh Darshan 2.0 aims to promote which kind of tourism?\nस्वदेश दर्शन 2.0 किस प्रकार के पर्यटन को बढ़ावा देता है?", ["Sustainable and responsible destination development / सतत और जिम्मेदार पर्यटन गंतव्य विकास","Only outbound tourism / केवल विदेश पर्यटन","Only pilgrimage by rail / केवल रेल से तीर्थाटन","Only medical tourism / केवल चिकित्सा पर्यटन"], 0, "Swadesh Darshan 2.0 के तहत Challenge Based Destination Development (CBDD) लॉन्च किया गया है। Vibrant Villages को इसमें शामिल किया गया है। PM-JUGA के तहत 1,000 Tribal Homestays विकसित होंगे (PIB: 2212575)।"],
+      ["48", "The National Campaign on Entrepreneurship for rural women is associated with which mission?\nग्रामीण महिलाओं के लिए राष्ट्रीय उद्यमिता अभियान किस मिशन से जुड़ा है?", ["DAY-NRLM / दीनदयाल अंत्योदय योजना-राष्ट्रीय ग्रामीण आजीविका मिशन","DAY-NULM / राष्ट्रीय शहरी आजीविका मिशन","Jal Jeevan Mission / जल जीवन मिशन","PMGSY / पीएमजीएसवाई"], 0, "12 जनवरी 2026 को लॉन्च इस अभियान की टैगलाइन 'Har Ghar Udyam, Har Gaon Samriddh' है। लक्ष्य 50,000 CRPs और 50 लाख SHG सदस्यों को EDP ट्रेनिंग देना है (PIB: 2214504)।"],
+      ["49", "Atal Pension Yojana was approved for continuation up to which financial year?\nअटल पेंशन योजना किस वित्त वर्ष तक जारी रखने की मंजूरी मिली?", ["2035-36","2028-29","2030-31","2027-28"], 2, "कैबिनेट ने APY (लॉन्च: 9 मई 2015, एजेंसी: PFRDA, आयु: 18–40 वर्ष) को 2030-31 तक जारी रखने की मंजूरी दी है। इसमें 60 वर्ष की आयु से ₹1,000–₹5,000 मासिक गारंटीड पेंशन मिलती है (PIB: 2216718)।"],
+      ["50", "Saksham Anganwadi and Poshan 2.0 is classified as which type of scheme?\nसक्षम आंगनवाड़ी एवं पोषण 2.0 किस प्रकार की योजना है?", ["State-only scheme / केवल राज्य योजना","Centrally Sponsored Mission / केंद्र प्रायोजित मिशन","Central Sector Scheme / केंद्रीय क्षेत्र योजना","Private sector programme / निजी क्षेत्र कार्यक्रम"], 1, "यह एक Centrally Sponsored Mission है जिसे FY 2021-22 में रोलआउट किया गया था। इसमें आंगनवाड़ी सेवाएँ, पोषण अभियान और किशोरियों के लिए योजना शामिल हैं (PIB: 2226343)।"],
+      ["51", "Under PM RAHAT, accident victims can receive cashless treatment up to what amount?\nपीएम राहत के तहत दुर्घटना पीड़ितों को कितनी नकदरहित चिकित्सा सहायता मिल सकती है?", ["₹1.5 lakh / लाख","₹50,000","₹5 lakh / लाख","₹2.5 lakh / लाख"], 0, "PM RAHAT (Road Accident Victim Hospitalisation and Assured Treatment) योजना के तहत सड़क दुर्घटना पीड़ितों को ₹1.5 lakh तक का कैशलेस इलाज मिलता है (PIB: 2227542)।"],
+      ["52", "The revised target of Lakhpati Didis is 6 crore by which date?\nलखपति दीदियों का संशोधित 6 करोड़ का लक्ष्य कब तक है?", ["March 2029 / मार्च 2029","March 2031 / मार्च 2031","March 2028 / मार्च 2028","March 2027 / मार्च 2027"], 0, "सरकार ने 3 करोड़ लखपति दीदी का लक्ष्य हासिल कर लिया है और अब मार्च 2029 तक 6 करोड़ का नया लक्ष्य रखा है (PIB: 2227542)।"],
+      ["53", "The loan target of Agriculture Infrastructure Fund was doubled to what amount?\nकृषि अवसंरचना कोष का ऋण लक्ष्य बढ़ाकर कितना किया गया?", ["₹3 lakh crore / लाख करोड़","₹1 lakh crore / लाख करोड़","₹2 lakh crore / लाख करोड़","₹50,000 crore / करोड़"], 2, "Agriculture Infrastructure Fund (AIF) का ऋण लक्ष्य ₹1 लाख करोड़ से दोगुना करके ₹2 लाख करोड़ कर दिया गया है (PIB: 2227542)।"],
+      ["54", "What is the central assistance approved for Urban Challenge Fund?\nशहरी चुनौती कोष हेतु कितनी केंद्रीय सहायता मंजूर हुई?", ["₹1 lakh crore / लाख करोड़","₹10,000 crore / करोड़","₹60,000 crore / करोड़","₹25,060 crore / करोड़"], 0, "बाज़ार-आधारित शहरी परिवर्तन के लिए Urban Challenge Fund (UCF) का कुल Central Assistance ₹1 लाख करोड़ है (PIB: 2227986)।"],
+      ["55", "Consider Urban Challenge Fund: 1. Central assistance is ₹1 lakh crore. 2. It covers 25% of project cost subject to financing conditions. Which is correct?\nशहरी चुनौती कोषः 1. केंद्रीय सहायता ₹1 लाख करोड़ है। 2. वित्तीय शर्तों के अधीन यह परियोजना लागत का 25% वहन करता है। कौन-सा सही है?", ["2 only / केवल 2","Both 1 and 2 / दोनों","Neither / कोई नहीं","1 only / केवल 1"], 1, "दोनों कथन सही हैं—केंद्रीय सहायता परियोजना लागत का 25% कवर करेगी, बशर्ते कम से कम 50% राशि बाज़ार से जुटाई जाए (PIB: 2227986)।"],
+      ["56", "What is the corpus of Startup India Fund of Funds 2.0?\nस्टार्टअप इंडिया फंड ऑफ फंड्स 2.0 की निधि कितनी है?", ["₹10,000 crore / करोड़","₹20,000 crore / करोड़","₹5,000 crore / करोड़","₹1 lakh crore / लाख करोड़"], 0, "डीप टेक और इनोवेटिव स्टार्टअप्स के लिए FoF 2.0 को ₹10,000 करोड़ के कॉर्पस के साथ मंजूरी दी गई (14 फरवरी 2026, अधिसूचित: 13 अप्रैल 2026, PIB: 2227988)।"],
+      ["57", "Which state launched the first State Innovation Mission under AIM?\nअटल नवाचार मिशन के तहत पहला राज्य नवाचार मिशन किस राज्य में शुरू हुआ?", ["Sikkim / सिक्किम","Tripura / त्रिपुरा","Bihar / बिहार","Assam / असम"], 1, "NITI Aayog के अंतर्गत Atal Innovation Mission (AIM) ने त्रिपुरा में पहला State Innovation Mission (SIM) लॉन्च किया (PIB: 2233156)।"],
+      ["58", "Where was the CBDC-based digital food currency pilot under PMGKAY launched in February 2026?\nफरवरी 2026 में पीएमजीकेएवाई के तहत सीबीडीसी आधारित डिजिटल खाद्य मुद्रा पायलट कहाँ शुरू हुआ?", ["Lakshadweep / लक्षद्वीप","Delhi / दिल्ली","Chandigarh / चंडीगढ़","Puducherry / पुडुचेरी"], 3, "पुडुचेरी में PMGKAY के तहत DBT के लिए CBDC-आधारित डिजिटल फ़ूड करेंसी पायलट लॉन्च किया गया (PIB: 2233186)।"],
+      ["59", "The free nationwide HPV vaccination programme launched in February 2026 primarily targets girls of which age?\nफरवरी 2026 में शुरू राष्ट्रीय निःशुल्क एचपीवी टीकाकरण कार्यक्रम मुख्यतः किस आयु की बालिकाओं के लिए है?", ["14 years / वर्ष","16 years / वर्ष","18 years / वर्ष","10 years / वर्ष"], 0, "भारत ने 14 वर्ष की 1.15 करोड़ बालिकाओं के लिए देशव्यापी मुफ़्त HPV टीकाकरण (Gardasil-4 सिंगल डोज़) शुरू किया है (PIB: 2234009)।"],
+      ["60", "Under PMMVY 2.0, how much benefit is provided for the first living child in two instalments?\nपीएमएमवीवाई 2.0 के तहत प्रथम जीवित संतान हेतु दो किस्तों में कितनी राशि दी जाती है?", ["₹10,000","₹5,000","₹3,000","₹6,000"], 1, "PMMVY 2.0 के तहत पहली जीवित संतान के लिए 2 किस्तों में ₹5,000 और दूसरी संतान (यदि बालिका हो) के लिए एक किस्त में ₹6,000 दिए जाते हैं (PIB: 2235796)।"],
+      ["61", "PM-JANMAN is primarily aimed at which groups?\nपीएम-जनमन मुख्यतः किन समूहों के लिए है?", ["Urban homeless / शहरी बेघर","Landless industrial labourers / भूमिहीन औद्योगिक श्रमिक","Small exporters / छोटे निर्यातक","Particularly Vulnerable Tribal Groups / विशेष रूप से कमजोर जनजातीय समूह"], 3, "PM-JANMAN मुख्यतः Particularly Vulnerable Tribal Groups (PVTGs) के समग्र विकास के लिए शुरू किया गया है (PIB: 2236972)।"],
+      ["62", "Until when was Jal Jeevan Mission extended under JJM 2.0?\nजेजेएम 2.0 के तहत जल जीवन मिशन कब तक बढ़ाया गया?", ["December 2030 / दिसंबर 2030","December 2028 / दिसंबर 2028","March 2027 / मार्च 2027","March 2031 / मार्च 2031"], 1, "कैबिनेट ने JJM 2.0 के तहत जल जीवन मिशन की अवधि दिसंबर 2028 तक बढ़ा दी है (PIB: 2237548)।"],
+      ["63", "What is the national digital framework named under JJM 2.0?\nजेजेएम 2.0 के तहत राष्ट्रीय डिजिटल ढाँचे का नाम क्या है?", ["Jal Shakti Abhiyan / जल शक्ति अभियान","AMRUT / अमृत","Sujalam Bharat / सुजलम भारत","Jal Jeevan Dashboard / जल जीवन डैशबोर्ड"], 2, "JJM 2.0 के अंतर्गत राष्ट्रीय डिजिटल ढाँचे का नाम 'Sujalam Bharat' है (PIB: 2237548)।"],
+      ["64", "How many plug-and-play industrial parks are planned under BHAVYA?\nभव्य (BHAVYA) के तहत कितने प्लग-एंड-प्ले औद्योगिक पार्क प्रस्तावित हैं?", ["100","50","200","150"], 0, "BHAVYA (Bharat Audyogik Vikas Yojna) के तहत ₹33,660 करोड़ के व्यय से 100 प्लग-एंड-प्ले औद्योगिक पार्क विकसित होंगे (PIB: 2241785)।"],
+      ["65", "What approximate capacity is targeted under the Small Hydro Power Development Scheme?\nलघु जलविद्युत विकास योजना के अंतर्गत लगभग कितनी क्षमता लक्षित है?", ["5,000 MW","500 MW","1,500 MW","2,500 MW"], 2, "FY 2026-27 से 2030-31 तक ₹2,584.60 करोड़ के परिव्यय से लगभग 1,500 MW क्षमता लक्षित है (PIB: 2241799)।"],
+      ["66", "Which project capacity range is supported under Small Hydro Power Development Scheme?\nलघु जलविद्युत विकास योजना में किस क्षमता श्रेणी की परियोजनाओं को सहायता मिलेगी?", ["1-25 MW","50-100 MW","26-50 MW","100-200 MW"], 0, "इस योजना में 1–25 MW क्षमता श्रेणी की लघु जलविद्युत परियोजनाओं को सहायता मिलेगी (PIB: 2241799)।"],
+      ["67", "Which two sub-schemes form part of Mission Shakti?\nमिशन शक्ति की दो उप-योजनाएँ कौन-सी हैं?", ["Sankalp and Swayam / संकल्प और स्वयं","Poshan and Vatsalya / पोषण और वात्सल्य","Sambal and Samarthya / संबल और सामर्थ्य","Udan and Setu / उड़ान और सेतु"], 2, "Mission Shakti की दो उप-योजनाएँ 'Sambal' (सुरक्षा) और 'Samarthya' (सशक्तिकरण) हैं (PIB: 2243843)।"],
+      ["68", "Mission Vatsalya is intended for which group?\nमिशन वात्सल्य किस समूह के लिए है?", ["Elderly persons / वरिष्ठ नागरिक","Industrial workers / औद्योगिक श्रमिक","Street vendors / रेहड़ी-पटरी विक्रेता","Children in difficult circumstances / कठिन परिस्थितियों में बच्चे"], 3, "Mission Vatsalya देखभाल व सुरक्षा की ज़रूरत वाले बच्चों और कठिन परिस्थितियों में बच्चों के लिए लागू किया गया है (PIB: 2243843)।"],
+      ["69", "SHE-Marts are designed to improve market access for which group?\nएसएचई-मार्ट किस समूह की बाजार पहुंच बढ़ाने के लिए बनाए गए हैं?", ["Urban transport operators / शहरी परिवहन संचालक","Rural women-led enterprises / ग्रामीण महिला उद्यम","Foreign investors / विदेशी निवेशक","Large exporters / बड़े निर्यातक"], 1, "SHE-Marts ग्रामीण महिला-नेतृत्व वाले उद्यमों (SHG सदस्यों) के उत्पादों की सीधी बिक्री हेतु बनाए गए हैं (PIB: 2244646)।"],
+      ["70", "IVFRT scheme deals with which subject?\nआईवीएफआरटी योजना किस विषय से संबंधित है?", ["Immigration and visa management / आव्रजन और वीजा प्रबंधन","Food processing / खाद्य प्रसंस्करण","Rural credit / ग्रामीण ऋण","Renewable energy / नवीकरणीय ऊर्जा"], 0, "गृह मंत्रालय की IVFRT योजना (2026–31, परिव्यय ₹1,800 करोड़) आव्रजन, वीज़ा व विदेशियों के पंजीकरण/ट्रैकिंग से संबंधित है (PIB: 2245088)।"],
+      ["71", "What is the outlay of Modified UDAN?\nसंशोधित उड़ान योजना का परिव्यय कितना है?", ["₹37,500 crore / करोड़","₹28,840 crore / करोड़","₹8,872 crore / करोड़","₹25,060 crore / करोड़"], 1, "Modified UDAN को FY 2026-27 से 2035-36 तक 10 वर्षों के लिए ₹28,840 करोड़ के परिव्यय के साथ मंजूरी दी गई है (PIB: 2245096)।"],
+      ["72", "What sovereign guarantee was approved for Bharat Maritime Insurance Pool?\nभारत समुद्री बीमा पूल हेतु कितनी संप्रभु गारंटी मंजूर हुई?", ["₹10,000 crore / करोड़","₹7,280 crore / करोड़","₹14,500 crore / करोड़","₹12,980 crore / करोड़"], 3, "₹12,980 करोड़ की संप्रभु गारंटी के साथ Bharat Maritime Insurance Pool को मंजूरी दी गई है (18 अप्रैल 2026, PIB: 2253242)।"],
+      ["73", "PMGSY-III was extended up to which date?\nपीएमजीएसवाई-III को कब तक बढ़ाया गया?", ["March 2031 / मार्च 2031","March 2028 / मार्च 2028","March 2030 / मार्च 2030","March 2027 / मार्च 2027"], 1, "कैबिनेट ने PMGSY-III को मार्च 2025 से बढ़ाकर मार्च 2028 तक जारी रखने की मंजूरी दी है (PIB: 2253247)।"],
+      ["74", "Mission for Cotton Productivity has what approved outlay?\nकपास उत्पादकता मिशन का स्वीकृत परिव्यय कितना है?", ["₹11,440 crore / करोड़","₹2,584.60 crore / करोड़","₹5,659.22 crore / करोड़","₹7,395.55 crore / करोड़"], 2, "2030-31 तक कपास में आत्मनिर्भरता हेतु ₹5,659.22 करोड़ के परिव्यय के साथ Mission for Cotton Productivity को मंजूरी दी गई है (PIB: 2258111)।"],
+      ["75", "Under ECLGS 5.0, what credit guarantee coverage applies to MSMEs?\nईसीएलजीएस 5.0 के तहत एमएसएमई के लिए ऋण गारंटी कवरेज कितना है?", ["100%","90%","85%","75%"], 0, "ECLGS 5.0 के तहत MSMEs के लिए 100% और non-MSMEs/एयरलाइंस के लिए 90% ऋण गारंटी कवरेज है (PIB: 2258140)।"],
+      ["76", "PMGSY-IV was launched from Bhairunda in which state?\nपीएमजीएसवाई-IV का शुभारंभ भैरुंदा से किस राज्य में किया गया?", ["Uttar Pradesh / उत्तर प्रदेश","Rajasthan / राजस्थान","Madhya Pradesh / मध्य प्रदेश","Bihar / बिहार"], 2, "केंद्रीय मंत्री शिवराज सिंह चौहान ने मध्य प्रदेश के सीहोर जिले के भैरुंदा से PMGSY-IV का शुभारंभ किया (PIB: 2259554)।"],
+      ["77", "The surface coal/lignite gasification scheme was approved with what financial outlay?\nसतही कोयला/लिग्नाइट गैसीकरण योजना कितने परिव्यय के साथ मंजूर हुई?", ["₹28,840 crore / करोड़","₹84,084 crore / करोड़","₹37,500 crore / करोड़","₹23,731 crore / करोड़"], 2, "₹37,500 करोड़ के परिव्यय के साथ मंजूरी दी गई; लक्ष्य 2030 तक 100 MT कोयला गैसीफाई करना है (PIB: 2260621)।"],
+      ["78", "PM-AJAY primarily relates to the development of which group?\nपीएम-अजय मुख्यतः किस वर्ग के विकास से संबंधित है?", ["Minority communities / अल्पसंख्यक समुदाय","Scheduled Castes / अनुसूचित जातियाँ","Street vendors / रेहड़ी-पटरी विक्रेता","Scheduled Tribes / अनुसूचित जनजातियाँ"], 1, "Pradhan Mantri Anusuchit Jaati Abhyuday Yojana (PM-AJAY) अनुसूचित जातियों के विकास से संबंधित है (PIB: 2265106)।"],
+      ["79", "SARTHAK-PDS integrates schemes in which area?\nसार्थक-पीडीएस किन योजनाओं को एकीकृत करती है?", ["Rural roads / ग्रामीण सड़कें","Public health / सार्वजनिक स्वास्थ्य","Postal services / डाक सेवाएँ","Public Distribution System / सार्वजनिक वितरण प्रणाली"], 3, "CCEA ने 2026–31 के लिए ₹25,530 करोड़ के केंद्रीय हिस्से के साथ SARTHAK-PDS को मंजूरी दी है (PIB: 2265795)।"],
+      ["80", "MAHA Water Mission to support start-ups has what announced outlay?\nस्टार्टअप सहायता हेतु महा जल मिशन का घोषित परिव्यय कितना है?", ["₹200 crore / करोड़","₹500 crore / करोड़","₹2,000 crore / करोड़","₹1,000 crore / करोड़"], 0, "ANRF ने स्टार्टअप्स के लिए ₹200 करोड़ का MAHA Water Mission लॉन्च किया है (PIB: 2267551)।"],
+      ["81", "The Aviation Price Stabilization Fund provides support linked to which fuel?\nविमानन मूल्य स्थिरीकरण कोष किस ईंधन से संबंधित सहायता देता है?", ["Coal / कोयला","LPG / एलपीजी","Compressed biogas / संपीड़ित बायोगैस","Aviation turbine fuel (ATF) / विमानन टरबाइन ईंधन"], 3, "ATF मूल्य स्थिरीकरण सहायता हेतु OMCs को ₹10,000 करोड़ तक के एकमुश्त बजटीय समर्थन की मंजूरी दी गई (PIB: 2268337)।"],
+      ["82", "The old truck and bus replacement scheme targets which region?\nपुराने ट्रक और बसों की प्रतिस्थापन योजना किस क्षेत्र के लिए है?", ["Patna urban area / पटना शहरी क्षेत्र","Delhi-NCR / दिल्ली-एनसीआर","North Eastern Region / पूर्वोत्तर क्षेत्र","Mumbai Metropolitan Region / मुंबई महानगर क्षेत्र"], 1, "दिल्ली-NCR में पुराने ट्रक और बसों को बदलने के लिए ₹9,585 करोड़ की PARIVARTAN योजना को मंजूरी दी गई (PIB: 2268342)।"],
+      ["84", "The nationwide launch of VB-G RAM G Yojana took place in which state?\nवीबी-जी राम जी योजना का राष्ट्रीय शुभारंभ किस राज्य में हुआ?", ["Madhya Pradesh / मध्य प्रदेश","Bihar / बिहार","Andhra Pradesh / आंध्र प्रदेश","Odisha / ओडिशा"], 2, "आंध्र प्रदेश के तिरुपति जिले के मुक्कवरिपल्ली गाँव से इस योजना का राष्ट्रीय शुभारंभ हुआ (PIB: 2280485)।"],
+      ["85", "What outlay was approved for Mobile Phone Manufacturing Scheme?\nमोबाइल फोन विनिर्माण योजना के लिए कितना परिव्यय स्वीकृत हुआ?", ["₹33,660 crore / करोड़","₹62,500 crore / करोड़","₹60,000 crore / करोड़","₹37,500 crore / करोड़"], 1, "MPMS को 5 वर्षों (FY 2026-27 से 2030-31) के लिए ₹62,500 करोड़ के परिव्यय के साथ मंजूरी दी गई (PIB: 2284789)।"],
+      ["86", "As per the 21 July 2026 PIB release, what amount had been sanctioned under PM MUDRA Yojana?\n21 जुलाई 2026 की पीआईबी विज्ञप्ति के अनुसार पीएम मुद्रा योजना के तहत कितनी राशि मंजूर हुई थी?", ["₹41.71 lakh crore / लाख करोड़","₹21.71 lakh crore / लाख करोड़","₹31.71 lakh crore / लाख करोड़","₹51.71 lakh crore / लाख करोड़"], 0, "59.14 करोड़ ऋणों के तहत ₹41.71 लाख करोड़ मंजूर हुए। श्रेणियाँ: शिशु (₹50,000 तक), किशोर (₹5 लाख तक), तरुण (₹10 लाख तक), तरुणप्लस (₹20 लाख तक) (PIB: 2287200)।"],
+      ["87", "How many dedicated chemical parks are envisaged under BHAVYA-Rasayan?\nभव्य-रसायन के तहत कितने समर्पित रासायनिक पार्क प्रस्तावित हैं?", ["3","10","7","5"], 0, "₹3,030 करोड़ के कुल परिव्यय से 5 वर्षों में 3 समर्पित रासायनिक पार्क स्थापित किए जाएँगे (PIB: 2288863)।"],
+      ["88", "How many traditional trades are covered by PM Vishwakarma?\nपीएम विश्वकर्मा के तहत कितने पारंपरिक व्यवसाय शामिल हैं?", ["36","24","18","12"], 2, "17 सितंबर 2023 को लॉन्च PM विश्वकर्मा योजना में 18 पारंपरिक व्यवसाय शामिल हैं (PIB: 2291931)।"],
+      ["90", "What is the approved five-year outlay for continued PM-KISAN from 2026-27?\n2026-27 से जारी पीएम-किसान हेतु पाँच वर्षों का स्वीकृत परिव्यय कितना है?", ["₹1 lakh crore / लाख करोड़","₹2 lakh crore / लाख करोड़","₹4 lakh crore / लाख करोड़","₹3.15 lakh crore / लाख करोड़"], 3, "कैबिनेट ने PM-KISAN को 2026-27 से 2030-31 तक ₹3.15 लाख करोड़ के परिव्यय से जारी रखने की मंजूरी दी (PIB: 2292437)।"],
+      ["91", "What is the combined outlay of revamped Khelo India and enhanced ANSF assistance?\nसंशोधित खेलो इंडिया और राष्ट्रीय खेल महासंघ सहायता का संयुक्त परिव्यय कितना है?", ["₹36,441 crore / करोड़","₹62,500 crore / करोड़","₹10,000 crore / करोड़","₹23,731 crore / करोड़"], 0, "2026-27 से 2030-31 तक विस्तारित खेलो इंडिया और ANSFs सहायता का संयुक्त परिव्यय ₹36,441 करोड़ है (PIB: 2292439)।"],
+      ["92", "Samudra Manthan is a central sector scheme of which Ministry?\nसमुद्र मंथन किस मंत्रालय की केंद्रीय क्षेत्र योजना है?", ["Petroleum and Natural Gas / पेट्रोलियम और प्राकृतिक गैस","Ports, Shipping and Waterways / पत्तन, पोत परिवहन और जलमार्ग","New and Renewable Energy / नवीन और नवीकरणीय ऊर्जा","Earth Sciences / पृथ्वी विज्ञान"], 0, "पेट्रोलियम एवं प्राकृतिक गैस मंत्रालय की इस योजना का परिव्यय FY 2030-31 तक ₹84,084 करोड़ है (PIB: 2292445)।"],
+      ["93", "AB PM-JAY provides annual health coverage per eligible family up to what amount?\nएबी पीएम-जय में प्रति पात्र परिवार वार्षिक स्वास्थ्य कवरेज कितना है?", ["₹1 lakh / लाख","₹2 lakh / लाख","₹5 lakh / लाख","₹10 lakh / लाख"], 2, "AB-PMJAY (23 सितंबर 2018 को रांची से लॉन्च) प्रति पात्र परिवार ₹5 लाख का वार्षिक स्वास्थ्य कवर देती है (PIB: 2294278)।"],
+      ["94", "AB PM-JAY was expanded in October 2024 to cover all senior citizens of which age or above, irrespective of socioeconomic status?\nअक्टूबर 2024 में एबी पीएम-जय को सामाजिक-आर्थिक स्थिति से निरपेक्ष किस आयु या उससे अधिक के वरिष्ठ नागरिकों तक बढ़ाया गया?", ["60 years / वर्ष","70 years / वर्ष","75 years / वर्ष","65 years / वर्ष"], 1, "अक्टूबर 2024 में 70 वर्ष या उससे अधिक आयु के सभी वरिष्ठ नागरिकों को इसमें शामिल किया गया (PIB: 2294278)।"],
+      ["95", "GOBARdhan National Circular Bioenergy Scheme promotes which energy product?\nगोबरधन राष्ट्रीय चक्रीय जैव ऊर्जा योजना किस ऊर्जा उत्पाद को बढ़ावा देती है?", ["Compressed biogas / संपीड़ित बायोगैस","Nuclear fuel / परमाणु ईंधन","Hydrogen from coal only / केवल कोयले से हाइड्रोजन","Aviation turbine fuel / विमानन टरबाइन ईंधन"], 0, "₹23,731 करोड़ की इस योजना (2026–36) का उद्देश्य Compressed Biogas (CBG) उत्पादन को लगभग 10 गुना बढ़ाना है (PIB: 2295494)।"],
+      ["96", "According to the August 2026 PIB update, how many PMAY-G houses had been completed as on 3 August 2026?\nअगस्त 2026 की पीआईबी जानकारी के अनुसार 3 अगस्त 2026 तक पीएमएवाई-जी के कितने घर पूरे हुए थे?", ["3.91 crore / करोड़","2.95 crore / करोड़","3.12 crore / करोड़","4.18 crore / करोड़"], 2, "3 अगस्त 2026 तक PMAY-G के तहत 3.12 करोड़ घर पूरे हो चुके थे (PIB: 2296027)।"],
+      ["97", "What was the approved outlay of the Central Sector Scheme for Development of Makhana?\nमखाना विकास की केंद्रीय क्षेत्र योजना का स्वीकृत परिव्यय कितना था?", ["₹2,000 crore / करोड़","₹500 crore / करोड़","₹1,500 crore / करोड़","₹476.03 crore / करोड़"], 3, "मखाना विकास की केंद्रीय क्षेत्र योजना का परिव्यय ₹476.03 करोड़ है (PIB: 2298038)।"],
+      ["98", "The National Makhana Board was constituted on 14 September 2025 in which state?\nराष्ट्रीय मखाना बोर्ड का गठन 14 सितंबर 2025 को किस राज्य में किया गया?", ["West Bengal / पश्चिम बंगाल","Assam / असम","Bihar / बिहार","Odisha / ओडिशा"], 2, "राष्ट्रीय मखाना बोर्ड का गठन 14 सितंबर 2025 को बिहार में किया गया और इसका केंद्र पूर्णिया में है (PIB: 2298038)।"],
+      ["99", "SMILE is an umbrella scheme administered by which Ministry?\nस्माइल किस मंत्रालय की छत्र योजना है?", ["Labour and Employment / श्रम और रोजगार","Social Justice and Empowerment / सामाजिक न्याय और अधिकारिता","Tribal Affairs / जनजातीय कार्य","Rural Development / ग्रामीण विकास"], 1, "SMILE सामाजिक न्याय और अधिकारिता मंत्रालय की छत्र योजना है (PIB: 2300601)।"],
+      ["100", "GENESIS Entrepreneur-in-Residence is implemented through which body?\nजेनेसिस एंटरप्रेन्योर-इन-रेजिडेंस किस संस्था के माध्यम से लागू है?", ["EPFO / ईपीएफओ","NHAI / एनएचएआई","MeitY Startup Hub / इलेक्ट्रॉनिकी एवं सूचना प्रौद्योगिकी स्टार्टअप हब","NCDC / एनसीडीसी"], 2, "यह MeitY Startup Hub (MSH) के माध्यम से लागू किया जा रहा है (PIB: 2302611)।"],
+      ["101", "On which date was PM Jan Dhan Yojana launched?\nप्रधानमंत्री जन धन योजना कब शुरू हुई थी?", ["17 September 2023 / 17 सितंबर 2023","28 August 2014 / 28 अगस्त 2014","1 April 2016 / 1 अप्रैल 2016","15 August 2015 / 15 अगस्त 2015"], 1, "PMJDY 28 अगस्त 2014 को लॉन्च हुई थी। 27 अगस्त 2026 तक इसमें 59.09 करोड़ खाते खुले हैं (PIB: 2303643)।"],
+      ["102", "PM Fasal Bima Yojana began in which crop season?\nप्रधानमंत्री फसल बीमा योजना किस फसल मौसम में शुरू हुई?", ["Kharif 2018 / खरीफ 2018","Rabi 2020 / रबी 2020","Rabi 2015 / रबी 2015","Kharif 2016 / खरीफ 2016"], 3, "PMFBY 18 फरवरी 2016 को लॉन्च हुई और खरीफ 2016 फसल मौसम से शुरू हुई। बजट 2026-27 आवंटन: ₹12,200 करोड़ (PIB: 2304549)।"],
+      ["103", "Vibrant Villages Programme focuses on which villages?\nवाइब्रेंट विलेजेज कार्यक्रम किन गाँवों पर केंद्रित है?", ["Only tribal villages in central India","Villages along international land borders / अंतरराष्ट्रीय स्थल सीमाओं से लगे गाँव","Villages around metropolitan cities","Only coastal villages"], 1, "VVP-I (2023) उत्तरी सीमा के 5 राज्यों/UT पर केंद्रित था; VVP-II (2026) का विस्तार 17 राज्यों/UT की सभी अंतरराष्ट्रीय स्थल सीमाओं पर किया गया है (PIB: 2307094)।"],
+      ["104", "PM SHRI aims to develop over how many exemplar schools?\nपीएम श्री का लक्ष्य कितने से अधिक आदर्श विद्यालय विकसित करना है?", ["20,000","25,000","10,000","14,500"], 3, "7 सितंबर 2022 को लॉन्च PM SHRI का लक्ष्य 14,500 से अधिक आदर्श विद्यालय विकसित करना है (PIB: 2308156)।"],
+      ["105", "What was the theme of the 9th Rashtriya Poshan Maah 2026?\n9वें राष्ट्रीय पोषण माह 2026 की थीम क्या थी?", ["Hamari Anganwadi, Hamari Jimmedari / हमारी आंगनवाड़ी, हमारी जिम्मेदारी","Har Ghar Jal / हर घर जल","Swasth Bharat, Samriddh Bharat / स्वस्थ भारत, समृद्ध भारत","Ek Ped Maa Ke Naam / एक पेड़ माँ के नाम"], 0, "9वें राष्ट्रीय पोषण माह 2026 की थीम 'Hamari Anganwadi, Hamari Jimmedari' थी (PIB: 2308322)।"],
+      ["106", "The mandatory EPFO wage ceiling was increased in September 2026 to what amount per month?\nसितंबर 2026 में अनिवार्य ईपीएफओ वेतन सीमा बढ़ाकर प्रति माह कितनी की गई?", ["₹20,000","₹25,000","₹30,000","₹15,000"], 1, "अनिवार्य EPFO वेतन सीमा बढ़ाकर ₹25,000 प्रति माह की गई, जो 17 सितंबर 2026 से लागू हुई (PIB: 2310973)।"],
+      ["107", "GEC Phase III aims to enable evacuation of up to how much renewable energy capacity?\nग्रीन एनर्जी कॉरिडोर चरण-III का लक्ष्य कितनी नवीकरणीय ऊर्जा क्षमता का निकास है?", ["135 GW","50 GW","92 GW","100 GW"], 0, "MNRE द्वारा लागू GEC Phase-III का लक्ष्य 135 GW नवीकरणीय ऊर्जा निकासी और 50 GWh BESS तैनती है (PIB: 2316948)।"],
+      ["108", "What government commitment was approved for SME Growth Fund?\nएसएमई ग्रोथ फंड हेतु कितनी सरकारी प्रतिबद्धता मंजूर हुई?", ["₹20,000 crore / करोड़","₹5,000 crore / करोड़","₹15,000 crore / करोड़","₹10,000 crore / करोड़"], 3, "SMEs में प्रत्यक्ष इक्विटी निवेश के लिए ₹10,000 करोड़ की सरकारी प्रतिबद्धता मंजूर की गई (PIB: 2319532)।"],
+      ["109", "What was the approved new name of National Social Assistance Programme?\nराष्ट्रीय सामाजिक सहायता कार्यक्रम का स्वीकृत नया नाम क्या है?", ["Pradhan Mantri Jan Dhan Yojana","Pradhan Mantri Viksit Gram Swaraj Yojana","Atal Vayo Abhyuday Yojana","Pradhan Mantri Samajik Sahayata Yojana / प्रधानमंत्री सामाजिक सहायता योजना"], 3, "NSAP (1995) का नाम बदलकर Pradhan Mantri Samajik Sahayata Yojana (PMSSY) कर दिया गया है (2026-27 से 2030-31 तक जारी, PIB: 2323264)।"],
+      ["110", "Atal Vayo Abhyuday Yojana is mainly for which beneficiaries?\nअटल वयो अभ्युदय योजना मुख्यतः किन लाभार्थियों के लिए है?", ["Small farmers / छोटे किसान","Street vendors / रेहड़ी-पटरी विक्रेता","Senior citizens / वरिष्ठ नागरिक","Adolescent girls / किशोरियाँ"], 2, "AVYAY वरिष्ठ नागरिकों (senior citizens) के जीवन की गुणवत्ता बढ़ाने हेतु एकीकृत व्यवस्था है (PIB: 2328814)।"],
+      ["111", "The Khelo India Sports Goods Manufacturing Scheme has what total outlay?\nखेलो इंडिया खेल सामग्री विनिर्माण योजना का कुल परिव्यय कितना है?", ["₹1,856.67 crore / करोड़","₹10,000 crore / करोड़","₹4,371.10 crore / करोड़","₹7,395.55 crore / करोड़"], 0, "कैबिनेट ने 2026 से 2033-34 तक ₹1,856.67 करोड़ के परिव्यय से इसे मंजूरी दी है (PIB: 2329481)।"],
+      ["112", "PM Viksit Gram Swaraj Yojana is approved for which period?\nपीएम विकसित ग्राम स्वराज योजना किस अवधि के लिए स्वीकृत है?", ["2025-26 to 2029-30","2027-28 to 2031-32","2026-27 to 2030-31","2026-27 to 2035-36"], 2, "पंचायती राज संस्थाओं को मजबूत करने हेतु PM VGSY 2026-27 से 2030-31 तक के लिए स्वीकृत है (PIB: 2329483)।"],
+      ["113", "What is the approved outlay of Container Manufacturing Promotion Scheme?\nकंटेनर विनिर्माण संवर्धन योजना का स्वीकृत परिव्यय कितना है?", ["₹14,500 crore / करोड़","₹2,814 crore / करोड़","₹10,000 crore / करोड़","₹11,000 crore / करोड़"], 2, "CMPS को FY 2039-40 तक के लिए ₹10,000 करोड़ के परिव्यय के साथ मंजूरी दी गई है (PIB: 2329488)।"],
+      ["114", "The VGF scheme for grid-scale energy storage targets what capacity?\nग्रिड-स्केल ऊर्जा भंडारण की वीजीएफ योजना में कितनी क्षमता लक्षित है?", ["135 GWh","50 GWh","100 GWh","92 GWh"], 3, "₹14,500 करोड़ की VGF योजना (2026-31) का लक्ष्य 92 GWh (30 GWh BESS + 60 GWh PSP + 2 GWh अन्य) है (PIB: 2332474)।"],
+      ["115", "The November 2026 capex support scheme specifically promotes processing of which two minerals?\nनवंबर 2026 की पूंजीगत व्यय सहायता योजना किन दो खनिजों के प्रसंस्करण को बढ़ावा देती है?", ["Lithium and nickel / लिथियम और निकेल","Iron and copper / लोहा और तांबा","Gold and silver / सोना और चांदी","Bauxite and manganese / बॉक्साइट और मैंगनीज"], 0, "लिथियम और निकेल के प्रसंस्करण हेतु ₹2,814 करोड़ की Capex Support Scheme को मंजूरी दी गई (PIB: 2332476)।"],
+      ["116", "VISTAR is a central sector scheme primarily related to what?\nविस्तार (VISTAR) केंद्रीय क्षेत्र योजना मुख्यतः किससे संबंधित है?", ["Rural health / ग्रामीण स्वास्थ्य","Statistical transformation, analytics and research / सांख्यिकीय परिवर्तन, विश्लेषण एवं अनुसंधान","Agricultural irrigation / कृषि सिंचाई","Industrial corridors / औद्योगिक गलियारे"], 1, "VISTAR (2026-31) भारत की आधिकारिक सांख्यिकीय प्रणाली को आधुनिक बनाने की योजना है (PIB: 2332480)।"],
+      ["117", "The continuation of Fast Track Special Courts includes exclusive courts under which Act?\nफास्ट ट्रैक विशेष न्यायालयों की निरंतरता में किस अधिनियम के तहत विशेष न्यायालय शामिल हैं?", ["POCSO Act / पॉक्सो अधिनियम","Consumer Protection Act / उपभोक्ता संरक्षण अधिनियम","Forest Rights Act / वन अधिकार अधिनियम","RTI Act / सूचना का अधिकार अधिनियम"], 0, "FTSCs में POCSO Act, 2012 के मामलों के त्वरित निपटारे हेतु विशेष न्यायालय शामिल हैं (FY 2026-27 से 2030-31, PIB: 2332498)।"],
+      ["118", "CGFMU provides guarantee for loans under which major scheme?\nसीजीएफएमयू किस प्रमुख योजना के अंतर्गत ऋणों पर गारंटी देता है?", ["PM-KISAN / पीएम-किसान","PMGSY / पीएमजीएसवाई","PM Ujjwala Yojana / पीएम उज्ज्वला योजना","Pradhan Mantri Mudra Yojana / प्रधानमंत्री मुद्रा योजना"], 3, "CGFMU को ₹5,000 करोड़ के कॉर्पस के साथ जारी रखा गया है, जो PM MUDRA योजना के ऋणों को गारंटी देता है (PIB: 2334976)।"],
+      ["119", "Stand-Up India primarily promotes entrepreneurship among which categories?\nस्टैंड-अप इंडिया मुख्यतः किन वर्गों में उद्यमिता बढ़ाती है?", ["Women, SCs and STs / महिलाएँ, अनुसूचित जातियाँ व जनजातियाँ","Only government employees","Only large corporates","Only foreign investors"], 0, "अप्रैल 2016 में लॉन्च स्टैंड-अप इंडिया को 31 मार्च 2031 तक ₹4,111 करोड़ कॉर्पस के साथ बढ़ाया गया है। ऋण: ₹10 लाख से ₹1 करोड़ (PIB: 2334978)।"],
+      ["120", "Nayi Chetna 5.0 is a gender campaign under which mission?\nनई चेतना 5.0 किस मिशन का लैंगिक अभियान है?", ["Jal Jeevan Mission / जल जीवन मिशन","PM-POSHAN / पीएम-पोषण","DAY-NRLM / दीनदयाल अंत्योदय योजना-राष्ट्रीय ग्रामीण आजीविका मिशन","National Health Mission / राष्ट्रीय स्वास्थ्य मिशन"], 2, "DAY-NRLM के तहत 5वाँ संस्करण 25 नवंबर 2026 को लॉन्च हुआ (PIB: 2340195)।"],
+      ["121", "The CIE Manufacturing Ecosystem scheme is to be implemented by which Ministry?\nसीआईई विनिर्माण पारिस्थितिकी योजना किस मंत्रालय द्वारा लागू होगी?", ["Railways / रेल","Textiles / वस्त्र","Heavy Industries / भारी उद्योग","Coal / कोयला"], 2, "भारी उद्योग मंत्रालय द्वारा लागू ₹11,000 करोड़ की यह योजना भारी मशीनों के घरेलू विनिर्माण से जुड़ी है (PIB: 2341171)।"],
+      ["122", "Postal Operations Scheme was continued for which Finance Commission cycle?\nडाक संचालन योजना किस वित्त आयोग की अवधि के लिए जारी रखी गई?", ["15th / 15वें","14th / 14वें","16th / 16वें","17th / 17वें"], 2, "यह 16वें वित्त आयोग चक्र (FY 2026-27 से 2030-31) के लिए ₹1,141 करोड़ के परिव्यय से जारी है (PIB: 2341179)।"],
+      ["123", "The Estates Management Scheme for Department of Posts has what approved outlay?\nडाक विभाग की संपदा प्रबंधन योजना का स्वीकृत परिव्यय कितना है?", ["₹4,371 crore / करोड़","₹1,491 crore / करोड़","₹1,141 crore / करोड़","₹2,814 crore / करोड़"], 1, "Estates Management Scheme को 16वें वित्त आयोग चक्र के लिए ₹1,491 करोड़ के परिव्यय से मंजूरी मिली है (PIB: 2341181)।"],
+      ["124", "NAVYA 2.0 extends eligibility to what age range?\nनव्या 2.0 में पात्रता किस आयु सीमा तक बढ़ाई गई?", ["18-35 years / वर्ष","14-18 years / वर्ष","16-18 years / वर्ष","16-25 years / वर्ष"], 3, "NAVYA 2.0 में पात्रता बढ़ाकर 16–25 वर्ष कर दी गई है; यह 24 राज्यों/UT के 100 जिलों को कवर करेगी (PIB: 2343144)।"],
+      ["125", "Where was NAVYA 2.0 launched in November 2026?\nनवंबर 2026 में नव्या 2.0 कहाँ शुरू की गई?", ["Sonbhadra / सोनभद्र","Patna / पटना","Haridwar / हरिद्वार","Ranchi / राँची"], 2, "नवंबर 2026 में NAVYA 2.0 का शुभारंभ हरिद्वार (उत्तराखंड) में किया गया (PIB: 2343144)।"],
+      ["126", "PM POSHAN provides hot cooked meals to Bal Vatika and students of which classes?\nपीएम पोषण बाल वाटिका और किन कक्षाओं के विद्यार्थियों को गर्म पका भोजन देता है?", ["VI–X","I–VIII","I–V","IX–XII"], 1, "PM POSHAN बाल वाटिका और कक्षा I–VIII के विद्यार्थियों को गर्म पका भोजन देता है। इसी विज्ञप्ति के अनुसार UNDP HDR 2026 में भारत पहली बार High Human Development Category (0.700) में पहुँचा (PIB: 2344817)।"],
+      ["127", "PM-DevINE and NESIDS components were amalgamated into which scheme?\nपीएम-डिवाइन तथा एनईएसआईडीएस के घटकों को किस योजना में मिलाया गया?", ["Sagarmala 2.0 / सागरमाला 2.0","PM-SETU / पीएम-सेतु","PM-DevINE 2.0 / पीएम-डिवाइन 2.0","BHAVYA / भव्य"], 2, "16वें वित्त आयोग चक्र (2026–31) के लिए इन्हें मिलाकर PM-DevINE 2.0 बनाया गया है (PIB: 2347512)।"],
+      ["128", "Which statement about PM-DevINE 2.0 is correct?\nपीएम-डिवाइन 2.0 के बारे में कौन-सा कथन सही है?", ["It is exclusively for Bihar","It is a state-only scheme","It deals exclusively with pensions","It continues as a 100% centrally funded scheme / यह 100% केंद्रीय वित्तपोषित योजना है"], 3, "PM-DevINE 2.0 100% केंद्रीय वित्तपोषित योजना के रूप में जारी रहेगी (PIB: 2347512)।"],
+      ["129", "Sagarmala 2.0 focuses on which kind of development?\nसागरमाला 2.0 मुख्यतः किस प्रकार के विकास पर केंद्रित है?", ["Solar rooftops / छत पर सौर ऊर्जा","Port-led economic development / पत्तन आधारित आर्थिक विकास","Vocational education / व्यावसायिक शिक्षा","Rural water supply / ग्रामीण जल आपूर्ति"], 1, "₹8,872.85 करोड़ की Sagarmala 2.0 (2026–36) का लक्ष्य 160 MTPA अतिरिक्त पोर्ट क्षमता व 5 पोर्ट-लिंक्ड क्लस्टर बनाना है (PIB: 2347580)।"],
+      ["130", "SMILE-Beggary targets how many begging-free cities by 2031?\nस्माइल-भिक्षावृत्ति योजना में 2031 तक कितने भिक्षावृत्ति-मुक्त शहरों का लक्ष्य है?", ["200","100","50","150"], 1, "'भिक्षा वृत्ति मुक्त भारत' के तहत 2031 तक 100 शहरों को भिक्षावृत्ति-मुक्त बनाने का लक्ष्य है (PIB: 2348875)।"],
+      ["131", "The PM Surya Ghar scheme targets rooftop solar systems for how many households by March 2027?\nपीएम सूर्य घर योजना मार्च 2027 तक कितने परिवारों में रूफटॉप सौर प्रणाली का लक्ष्य रखती है?", ["50 lakh / लाख","2 crore / करोड़","75 lakh / लाख","1 crore / करोड़"], 3, "PM Surya Ghar Muft Bijli Yojana का लक्ष्य मार्च 2027 तक 1 करोड़ परिवारों में रूफटॉप सोलर सिस्टम लगाना है (PIB: 2351419)।"]
+    ];
+
+    let state = PIB_DATA.map((item) => ({
+      num: item[0],
+      q: item[1],
+      options: item[2],
+      correctIdx: item[3],
+      exp: item[4],
+      picked: null,
+      isCorrect: null
+    }));
+
+    let currentFilter = "all";
+    const labels = ["(A)", "(B)", "(C)", "(D)"];
+    const container = document.getElementById("quizContainer");
+
+    function updateStats() {
+      const correct = state.filter(s => s.isCorrect === true).length;
+      const wrong = state.filter(s => s.isCorrect === false).length;
+      const done = correct + wrong;
+      const left = state.length - done;
+
+      document.getElementById("liveScore").textContent = `✅ ${correct} | ❌ ${wrong} | ${done}/${state.length}`;
+      document.getElementById("sCorrect").textContent = correct;
+      document.getElementById("sWrong").textContent = wrong;
+      document.getElementById("sLeft").textContent = left;
+
+      document.querySelector('[data-filter="all"]').textContent = `सभी (${state.length})`;
+      document.querySelector('[data-filter="correct"]').textContent = `✅ सही (${correct})`;
+      document.querySelector('[data-filter="wrong"]').textContent = `❌ गलत (${wrong})`;
+      document.querySelector('[data-filter="unanswered"]').textContent = `⏳ बाकी (${left})`;
+    }
+
+    function render() {
+      container.innerHTML = "";
+      state.forEach((item, idx) => {
+        if (currentFilter === "correct" && item.isCorrect !== true) return;
+        if (currentFilter === "wrong" && item.isCorrect !== false) return;
+        if (currentFilter === "unanswered" && item.picked !== null) return;
+
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        const badgeClass = item.picked === null ? "" : (item.isCorrect ? "ok" : "bad");
+        const badgeText = item.picked === null ? "" : (item.isCorrect ? "सही ✅" : "गलत ❌");
+
+        const optsHtml = item.options.map((opt, oi) => {
+          let cls = "opt-btn";
+          if (item.picked !== null) {
+            if (oi === item.correctIdx) cls += " correct";
+            else if (oi === item.picked && oi !== item.correctIdx) cls += " wrong";
+          }
+          return `<button type="button" class="${cls}" ${item.picked !== null ? "disabled" : ""} onclick="pickAnswer(${idx}, ${oi})"><strong>${labels[oi]}</strong> ${opt}</button>`;
+        }).join("");
+
+        card.innerHTML = `
+          <div class="q-head">
+            <div class="q-text">Q${item.num}. ${item.q}</div>
+            <span class="status-badge ${badgeClass}">${badgeText}</span>
+          </div>
+          <div class="opts">${optsHtml}</div>
+          <div class="exp-box ${item.picked !== null ? "show" : ""}">
+            <strong>व्याख्या (Explanation):</strong> ${item.exp}
+          </div>
+        `;
+        container.appendChild(card);
+      });
+      updateStats();
+    }
+
+    window.pickAnswer = function (qIdx, optIdx) {
+      const item = state[qIdx];
+      if (item.picked !== null) return;
+      item.picked = optIdx;
+      item.isCorrect = (optIdx === item.correctIdx);
+      render();
+    };
+
+    window.applyFilter = function (f) {
+      currentFilter = f;
+      document.querySelectorAll(".filter-btn").forEach(b => b.classList.toggle("active", b.dataset.filter === f));
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    };
+
+    window.resetQuiz = function () {
+      state.forEach(s => { s.picked = null; s.isCorrect = null; });
+      applyFilter("all");
+    };
+
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => applyFilter(btn.dataset.filter));
+    });
+
+    render();
+  </script>
+</body>
+</html>
